@@ -1,0 +1,398 @@
+.gallery-page {
+	h1, h2 { text-transform: uppercase; }
+}
+
+.gallery-hero {
+	position: relative;
+	padding: 80px 0 70px;
+	overflow: hidden;
+
+	&__line {
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		height: 1px;
+		background: $line;
+	}
+
+	&__head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		margin-bottom: 50px;
+	}
+
+	h1 {
+		margin: 0;
+		color: $dark1;
+		font-family: $textFont;
+		font-weight: 500;
+		font-size: 45px;
+		line-height: 50px;
+	}
+
+	&__tools {
+		display: flex;
+		align-items: center;
+		gap: 13px;
+	}
+
+	&__count {
+		margin: 0 28px 0 0;
+		color: rgba(31, 31, 31, 0.68);
+		font-family: $textFont;
+		font-weight: 300;
+		font-size: 25px;
+		line-height: 1;
+		text-transform: uppercase;
+
+		b {
+			color: $red1;
+			font-weight: 300;
+		}
+	}
+
+	&__nav {
+		display: grid;
+		place-items: center;
+		width: 55px;
+		height: 55px;
+		color: $dark1;
+		background: $grey1;
+
+		&--prev {
+			@include chamfer-tl-br(5px, 10px);
+		}
+
+		&--next {
+			color: $white1;
+			background: $red1;
+			@include chamfer-tr-bl(5px, 10px);
+		}
+	}
+
+	&__slider {
+		width: 100%;
+	}
+
+	&__swiper {
+		overflow: visible;
+		width: 100%;
+	}
+
+	swiper-slide {
+		width: 473px;
+		height: 458px;
+	}
+
+	&__card {
+		position: relative;
+		display: block;
+		width: 473px;
+		height: 458px;
+		overflow: hidden;
+
+		img {
+			display: block;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+
+		&:hover {
+			.gallery-hero__shade,
+			.gallery-hero__loupe {
+				opacity: 1;
+			}
+
+			.gallery-hero__caption,
+			.gallery-hero__expand {
+				opacity: 0;
+			}
+		}
+	}
+
+	&__shade {
+		position: absolute;
+		inset: 0;
+		background: rgba(231, 61, 61, 0.93);
+		opacity: 0;
+		transition: opacity 0.25s ease;
+		pointer-events: none;
+	}
+
+	&__caption {
+		position: absolute;
+		left: 0;
+		bottom: 0;
+		z-index: 1;
+		display: flex;
+		align-items: flex-start;
+		width: 333px;
+		height: 50px;
+		padding: 16px 15px 0;
+		background: $white1;
+		color: #000;
+		font-family: $textFont;
+		font-size: 22px;
+		line-height: 1;
+		clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+	}
+
+	&__expand {
+		position: absolute;
+		right: 11px;
+		bottom: 10px;
+		z-index: 2;
+		display: grid;
+		place-items: center;
+		width: 40px;
+		height: 40px;
+		color: $dark1;
+		background: $white1;
+		@include chamfer-tl-br(5px, 8px);
+	}
+
+	&__loupe {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		z-index: 2;
+		display: grid;
+		place-items: center;
+		width: 50px;
+		height: 50px;
+		color: $dark1;
+		background: $white1;
+		border-radius: 50%;
+		transform: translate(-50%, -50%);
+		opacity: 0;
+		transition: opacity 0.25s ease;
+		pointer-events: none;
+	}
+}
+
+.gallery-cats {
+	padding: 50px 0 40px;
+
+	&--album {
+		padding-top: 20px;
+
+		.gallery-cats__head {
+			grid-template-columns: 400px 2px minmax(0, 1fr);
+		}
+	}
+
+	&__head {
+		display: grid;
+		grid-template-columns: 319px 2px minmax(0, 532px) auto;
+		column-gap: 60px;
+		align-items: start;
+
+		h2 {
+			margin: 0;
+			color: $dark1;
+			font-family: $textFont;
+			font-weight: 500;
+			font-size: 45px;
+			line-height: 49px;
+		}
+
+		p {
+			margin: 0;
+			color: $dark2;
+			font-size: 18px;
+			line-height: 23px;
+		}
+
+		.product-btn {
+			justify-self: end;
+			width: 291px;
+		}
+	}
+
+	&__split {
+		width: 2px;
+		height: 69px;
+		background: rgba(72, 72, 72, 0.2);
+	}
+
+	&__grid {
+		display: grid;
+		grid-template-columns: repeat(3, 460px);
+		column-gap: 10px;
+		row-gap: 30px;
+		margin-top: 70px;
+	}
+
+	&__card {
+		position: relative;
+		display: block;
+		width: 460px;
+		height: 311px;
+		overflow: hidden;
+		@include chamfer-tl-br(15px, 30px);
+
+		img {
+			display: block;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+
+		&::after {
+			content: "";
+			position: absolute;
+			inset: 0;
+			background: rgba(72, 72, 72, 0.4);
+		}
+	}
+
+	&__caption {
+		position: absolute;
+		left: 0;
+		bottom: 0;
+		z-index: 1;
+		display: flex;
+		align-items: flex-start;
+		width: 333px;
+		height: 50px;
+		padding: 16px 15px 0;
+		background: $white1;
+		color: #000;
+		font-family: $textFont;
+		font-size: 22px;
+		line-height: 1;
+		clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+	}
+
+	&__add {
+		position: absolute;
+		right: 10px;
+		bottom: 10px;
+		z-index: 2;
+		display: grid;
+		place-items: center;
+		width: 40px;
+		height: 40px;
+		color: #fff;
+		background: $red1;
+	}
+}
+
+.gallery-album {
+	position: relative;
+	padding: 80px 0 60px;
+
+	&__line {
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		height: 1px;
+		background: $line;
+	}
+
+	&__crumb {
+		margin: 0;
+		color: $textMuted;
+		font-family: $textFont;
+		font-weight: 300;
+		font-size: 16px;
+		line-height: 1;
+
+		a {
+			color: rgba(59, 59, 59, 0.39);
+		}
+	}
+
+	&__head {
+		display: flex;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 40px;
+		margin-top: 20px;
+
+		h1 {
+			margin: 0;
+			color: $dark1;
+			font-family: $textFont;
+			font-weight: 500;
+			font-size: 45px;
+			line-height: 1;
+
+			span {
+				color: $red1;
+				font-weight: 300;
+				font-size: 30px;
+			}
+		}
+
+		.product-btn {
+			width: 250px;
+		}
+	}
+
+	&__featured,
+	&__grid {
+		display: grid;
+		grid-template-columns: repeat(3, 460px);
+		justify-content: space-between;
+		gap: 30px;
+	}
+
+	&__featured {
+		margin-top: 50px;
+	}
+
+	&__grid {
+		margin-top: 30px;
+	}
+
+	&__featured a,
+	&__grid a {
+		position: relative;
+		display: block;
+		width: 460px;
+		height: 311px;
+		overflow: hidden;
+		@include chamfer-tl-br(15px, 30px);
+
+		img {
+			display: block;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+
+		&::after {
+			content: "";
+			position: absolute;
+			inset: 0;
+			background: rgba(72, 72, 72, 0.28);
+			opacity: 0;
+			transition: opacity 0.2s ease;
+		}
+
+		&:hover::after,
+		&:hover .gallery-album__expand {
+			opacity: 1;
+		}
+	}
+
+	&__expand {
+		position: absolute;
+		right: 16px;
+		bottom: 16px;
+		z-index: 2;
+		display: grid;
+		place-items: center;
+		width: 40px;
+		height: 40px;
+		color: #fff;
+		background: $red1;
+		opacity: 0;
+		transition: opacity 0.2s ease;
+	}
+}

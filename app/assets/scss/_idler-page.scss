@@ -1,0 +1,238 @@
+.idler-kinds {
+	position: relative;
+	padding: 100px 0;
+
+	&__line {
+		position: absolute;
+		left: 0;
+		right: 0;
+		height: 1px;
+		background: $line;
+
+		&--top { top: 0; }
+		&--bottom { bottom: 0; }
+	}
+
+	&__rail {
+		position: absolute;
+		top: -127px;
+		bottom: 0;
+		left: calc(50% - 960px + 189px);
+		width: 1px;
+		background: $line;
+	}
+
+	&__dot {
+		position: absolute;
+		top: 0;
+		left: calc(50% - 960px + 189px);
+		width: 5px;
+		height: 5px;
+		border-radius: 50%;
+		background: $dark1;
+		transform: translate(-50%, -50%);
+	}
+
+	&__layout {
+		display: grid;
+		grid-template-columns: 464px 912px;
+		column-gap: 64px;
+		align-items: start;
+	}
+
+	&__intro {
+		position: relative;
+		min-height: 444px;
+
+		h2 {
+			width: 464px;
+			font-family: $textFont;
+			font-weight: 500;
+			font-size: 45px;
+			line-height: 49px;
+			text-transform: uppercase;
+			color: $dark1;
+		}
+
+		p {
+			width: 464px;
+			margin-top: 30px;
+			font-family: $textFont;
+			font-size: 18px;
+			line-height: 23px;
+			color: $dark2;
+		}
+
+		.product-btn {
+			position: absolute;
+			top: 373px;
+			left: 0;
+		}
+	}
+
+	&__swiper {
+		display: block;
+		width: 912px;
+		height: 444px;
+		overflow: hidden;
+	}
+
+	&__board {
+		display: grid;
+		grid-template-columns: 446px 446px;
+		gap: 20px;
+	}
+
+	&__shot,
+	&__about {
+		position: relative;
+		width: 446px;
+		height: 444px;
+		overflow: hidden;
+		background: $grey1;
+		@include chamfer-all(18px);
+	}
+
+	&__shot {
+		background-image:
+			linear-gradient(rgba(31, 31, 31, 0.15), rgba(31, 31, 31, 0.15)),
+			linear-gradient(rgba(31, 31, 31, 0.15), rgba(31, 31, 31, 0.15)),
+			linear-gradient(rgba(31, 31, 31, 0.15), rgba(31, 31, 31, 0.15)),
+			linear-gradient(rgba(31, 31, 31, 0.15), rgba(31, 31, 31, 0.15));
+		background-repeat: no-repeat;
+		background-size: 1px 444px, 1px 444px, 446px 1px, 446px 1px;
+		background-position: 20px 0, 426px 0, 0 80px, 0 423px;
+
+		&::before {
+			content: "";
+			position: absolute;
+			z-index: 0;
+			top: 80px;
+			left: 21px;
+			width: 405px;
+			height: 345px;
+			background-image:
+				linear-gradient(to right, rgba(0, 0, 0, 0.1) 1px, transparent 1px),
+				linear-gradient(to bottom, rgba(0, 0, 0, 0.1) 1px, transparent 1px);
+			background-size: 5px 5px;
+			pointer-events: none;
+		}
+
+		h3 {
+			position: absolute;
+			z-index: 2;
+			top: 28px;
+			left: 30px;
+			width: 350px;
+			font-family: $textFont;
+			font-weight: 400;
+			font-size: 24px;
+			line-height: 24px;
+			color: $dark1;
+		}
+
+		span {
+			position: absolute;
+			z-index: 2;
+			top: 15px;
+			right: 30px;
+			font-family: $mainFont;
+			font-size: 16px;
+			line-height: 1;
+			color: $textMuted;
+		}
+
+		img {
+			position: absolute;
+			z-index: 1;
+			top: 116px;
+			left: 29px;
+			width: 389px;
+			height: 274px;
+			object-fit: contain;
+		}
+	}
+
+	&__about {
+		background-image: linear-gradient(rgba(31, 31, 31, 0.15), rgba(31, 31, 31, 0.15));
+		background-repeat: no-repeat;
+		background-size: 446px 1px;
+		background-position: 0 80px;
+
+		h3 {
+			position: absolute;
+			top: 29px;
+			left: 30px;
+			width: 320px;
+			font-family: $textFont;
+			font-weight: 500;
+			font-size: 24px;
+			line-height: 31px;
+			color: $dark1;
+		}
+
+		.ui-icon {
+			position: absolute;
+			top: 33px;
+			right: 30px;
+		}
+
+		> p {
+			position: absolute;
+			top: 100px;
+			left: 30px;
+			width: 386px;
+			font-family: $textFont;
+			font-size: 16px;
+			line-height: 18px;
+			color: $dark2;
+		}
+	}
+
+	&__meta {
+		position: absolute;
+		top: 346px;
+		left: 35px;
+		display: grid;
+		gap: 0;
+		font-family: $textFont;
+		font-size: 20px;
+		line-height: 35px;
+		color: $dark1;
+
+		b {
+			font-family: $mainFont;
+			font-weight: 400;
+			font-size: 24px;
+			color: $red1;
+		}
+	}
+
+	&__nav {
+		position: absolute;
+		top: 258px;
+		left: calc(50% + 754px);
+		z-index: 2;
+		display: grid;
+		gap: 15px;
+
+		button {
+			display: grid;
+			place-items: center;
+			width: 55px;
+			height: 55px;
+			color: $dark1;
+			background: $grey1;
+			transition: background 0.2s ease, color 0.2s ease;
+			@include chamfer-tl-br(8px, 10px);
+
+			@media (hover: hover) {
+				&:hover {
+					color: #fff;
+					background: $red1;
+				}
+			}
+		}
+	}
+}
+

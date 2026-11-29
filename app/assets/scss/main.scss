@@ -1,0 +1,26 @@
+@import "./vars";
+@import "./fonts";
+@import "./mixins";
+
+@import "./sourse";
+
+/* sections */
+
+@import "./components/header";
+
+@import "./components/footer";
+
+// /* components */
+
+// /* pages */
+@import "./_home-page.scss";
+@import "product-page";
+@import "roller-page";
+@import "drum-page";
+@import "idler-page";
+@import "screw-page";
+@import "./_about.scss";
+@import "./_factory-page.scss";
+@import "./_contacts-page.scss";
+@import "./_news-page.scss";
+@import "./_gallery-page.scss";

@@ -1,0 +1,28 @@
+// https://nuxt.com/docs/api/configuration/nuxt-config
+export default defineNuxtConfig({
+  modules: ['nuxt-swiper', '@pinia/nuxt', '@nuxtjs/sitemap'],
+  compatibilityDate: '2025-07-15',
+  devtools: { enabled: true },
+
+  css: ['~/assets/scss/main.scss'],
+  ssr: true,
+
+  sitemap: {
+    sitemaps: {
+      pages: {
+        includeAppSources: true,
+        sources: ['/api/__sitemap__/urls'],
+      },
+      directions: {
+        sources: ['/api/__sitemap__/directions'],
+      },
+      'blog-cat': {
+        sources: ['/api/__sitemap__/blog-cat'],
+      },
+      'blog-post': {
+        sources: ['/api/__sitemap__/blog-post'],
+      },
+    },
+  },
+
+})

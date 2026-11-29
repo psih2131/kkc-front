@@ -1,0 +1,185 @@
+.drum-features {
+	position: relative;
+	padding: 70px 0 100px;
+
+	&__line {
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		height: 1px;
+		background: $line;
+	}
+
+	&__rail {
+		position: absolute;
+		top: -127px;
+		bottom: 0;
+		left: calc(50% - 960px + var(--x));
+		width: 1px;
+		background: $line;
+
+		&--short { top: 0; }
+	}
+
+	&__dot {
+		position: absolute;
+		top: 0;
+		left: calc(50% - 960px + var(--x));
+		width: 5px;
+		height: 5px;
+		border-radius: 50%;
+		background: $dark1;
+		transform: translate(-50%, -50%);
+	}
+
+	&__top {
+		display: grid;
+		grid-template-columns: 466px 781px;
+		column-gap: 143px;
+		align-items: start;
+	}
+
+	&__copy {
+		margin-top: 29px;
+
+		h2 {
+			width: 465px;
+			font-family: $textFont;
+			font-weight: 500;
+			font-size: 45px;
+			line-height: 49px;
+			text-transform: uppercase;
+			color: $dark1;
+		}
+
+		p {
+			width: 395px;
+			margin-top: 30px;
+			font-family: $textFont;
+			font-size: 18px;
+			line-height: 23px;
+			color: $dark2;
+		}
+	}
+
+	&__view {
+		position: relative;
+		width: 781px;
+		height: 346px;
+
+		img {
+			display: block;
+			width: 765px;
+			height: 314px;
+			margin: 20px 0 0 16px;
+			object-fit: contain;
+		}
+	}
+
+	&__pin {
+		position: absolute;
+		display: grid;
+		place-items: center;
+		width: 40px;
+		height: 40px;
+		border: 1px solid #fff;
+		border-radius: 50%;
+		color: #fff;
+		background: $red1;
+		box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+		font-family: $mainFont;
+		font-size: 18px;
+		line-height: 1;
+	}
+
+	&__pill {
+		position: absolute;
+		bottom: 0;
+		left: 0;
+		display: inline-flex;
+		align-items: center;
+		width: 275px;
+		height: 45px;
+		padding: 0 0 0 22px;
+		border-radius: 22px;
+		background: $dark1;
+		color: #fff;
+		font-family: $textFont;
+		font-weight: 500;
+		font-size: 16px;
+		line-height: 1;
+
+		i {
+			display: grid;
+			place-items: center;
+			width: 45px;
+			height: 45px;
+			margin-left: auto;
+			border-radius: 50%;
+			color: $red1;
+			background: #fff;
+			font-family: $mainFont;
+			font-style: normal;
+			font-weight: 500;
+			font-size: 20px;
+		}
+	}
+
+	&__cards {
+		display: grid;
+		grid-template-columns: repeat(5, 278px);
+		gap: 13px;
+		margin-top: 102px;
+	}
+
+	&__card {
+		position: relative;
+		height: 181px;
+		padding: 20px 14px 0;
+		background: $grey1;
+		@include chamfer-all(16px);
+
+		b {
+			display: grid;
+			place-items: center;
+			width: 40px;
+			height: 40px;
+			border-radius: 50%;
+			background: $white1;
+			color: $red1;
+			font-family: $mainFont;
+			font-weight: 500;
+			font-size: 20px;
+			line-height: 1;
+		}
+
+		h3 {
+			margin-top: 20px;
+			font-family: $textFont;
+			font-weight: 500;
+			font-size: 18px;
+			line-height: 18px;
+			color: $dark1;
+		}
+
+		p {
+			margin-top: 10px;
+			font-family: $textFont;
+			font-size: 16px;
+			line-height: 16px;
+			color: $dark2;
+		}
+
+		&--accent {
+			background: $red1;
+
+			b { color: $textMuted; }
+
+			h3 { color: #fff; }
+
+			p { color: $white1; }
+		}
+	}
+}
+

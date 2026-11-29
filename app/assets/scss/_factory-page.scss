@@ -1,0 +1,302 @@
+.factory-page {
+	h1, h2, h3 { text-transform: uppercase; }
+}
+
+.factory-hero {
+	position: relative;
+	padding: 100px 0 97px;
+
+	&__decor {
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		pointer-events: none;
+	}
+
+	&__line {
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		height: 1px;
+		background: $line;
+	}
+
+	&__rail {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		left: calc(50% - 960px + var(--x));
+		width: 1px;
+		background: $line;
+	}
+
+	&__dot {
+		position: absolute;
+		left: calc(50% - 960px + var(--x));
+		top: var(--y);
+		width: 5px;
+		height: 5px;
+		background: $dark1;
+		border-radius: 50%;
+		transform: translate(-50%, -50%);
+	}
+
+	&__layout {
+		position: relative;
+		z-index: 2;
+		display: grid;
+		grid-template-columns: 652px 719px;
+		justify-content: space-between;
+		align-items: stretch;
+		min-height: 425px;
+	}
+
+	&__copy {
+		display: flex;
+		flex-direction: column;
+		max-width: 578px;
+
+		h1 {
+			display: flex;
+			flex-direction: column;
+			align-items: flex-start;
+			margin: 0;
+			color: $dark1;
+			font-family: $mainFont;
+			font-weight: 500;
+			font-size: 45px;
+			line-height: 1.12;
+
+			span {
+				display: inline-flex;
+				align-items: center;
+				height: 47px;
+				margin: 0 0 3px -4px;
+				padding: 0 16px 0 8px;
+				color: $white1;
+				background: $red1;
+				@include chamfer-tl-br(5px, 10px);
+			}
+		}
+
+		p {
+			max-width: 569px;
+			margin: 30px 0 0;
+			color: $dark2;
+			font-size: 20px;
+			line-height: 26px;
+		}
+
+		.product-btn {
+			width: 229px;
+			margin-top: auto;
+		}
+	}
+
+	&__stage {
+		height: 425px;
+		padding: 30px 31px 27px 30px;
+		background: $grey1;
+		@include chamfer-tl-br(15px, 40px);
+
+		img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			@include chamfer-tl-br(15px, 30px);
+		}
+	}
+}
+
+.factory-trust {
+	position: relative;
+	padding: 83px 0 80px;
+	border-top: 1px solid $line;
+	border-bottom: 1px solid $line;
+
+	&__rail {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		left: calc(50% - 960px + 1017px);
+		width: 1px;
+		background: $line;
+	}
+
+	&__dot {
+		position: absolute;
+		left: calc(50% - 960px + 1017px);
+		z-index: 1;
+		width: 5px;
+		height: 5px;
+		background: $dark1;
+		transform: translate(-50%, -50%);
+
+		&--top { top: 0; }
+		&--bottom { top: 100%; }
+	}
+
+	&__layout {
+		display: grid;
+		grid-template-columns: 726px 537px;
+		justify-content: space-between;
+		align-items: start;
+	}
+
+	&__cards {
+		display: grid;
+		grid-template-columns: 358px 358px;
+		gap: 8px;
+		align-items: end;
+		min-height: 295px;
+	}
+
+	&__card {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		width: 358px;
+		height: 202px;
+		padding: 25px 35px;
+		background: $grey1;
+		@include chamfer-tl-br(15px, 25px);
+
+		b {
+			font-family: $mainFont;
+			font-weight: 400;
+			font-size: 45px;
+			line-height: 49px;
+		}
+
+		span {
+			max-width: 300px;
+			font-size: 20px;
+			line-height: 1;
+		}
+
+		&--accent {
+			align-self: start;
+			color: #fff;
+			background: $red1;
+		}
+	}
+
+	&__copy {
+		h2 {
+			margin: 0;
+			color: $dark1;
+			font-family: $textFont;
+			font-weight: 500;
+			font-size: 45px;
+			line-height: 50px;
+		}
+
+		p {
+			margin: 35px 0 0;
+			color: $dark2;
+			font-size: 20px;
+			line-height: 26px;
+		}
+	}
+}
+
+.factory-gallery {
+	padding: 100px 0 90px;
+
+	&__head {
+		display: grid;
+		grid-template-columns: 465px 2px 430px minmax(0, 1fr);
+		column-gap: 60px;
+		align-items: start;
+
+		h2 {
+			margin: 0;
+			width: 465px;
+			color: $dark1;
+			font-family: $textFont;
+			font-weight: 500;
+			font-size: 45px;
+			line-height: 49px;
+			white-space: pre-line;
+		}
+
+		p {
+			width: 430px;
+			margin: 3px 0 0;
+			color: $dark2;
+			font-size: 18px;
+			line-height: 23px;
+		}
+
+		.product-btn {
+			justify-self: end;
+			margin-top: 23px;
+		}
+	}
+
+	&__split {
+		width: 2px;
+		height: 98px;
+		background: rgba(72, 72, 72, 0.2);
+	}
+
+	&__grid {
+		display: grid;
+		grid-template-columns: repeat(3, 460px);
+		gap: 30px;
+		margin-top: 45px;
+
+		a {
+			position: relative;
+			display: block;
+			width: 460px;
+			height: 311px;
+			overflow: hidden;
+			@include chamfer-tl-br(15px, 30px);
+		}
+
+		img {
+			display: block;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+
+		a::after {
+			content: "";
+			position: absolute;
+			inset: 0;
+			background: rgba(72, 72, 72, 0.48);
+		}
+	}
+
+	&__caption {
+		position: absolute;
+		top: 261px;
+		left: 0;
+		z-index: 1;
+		display: flex;
+		align-items: flex-start;
+		width: 333px;
+		height: 50px;
+		padding: 16px 15px 0;
+		background: $white1;
+		color: #000;
+		font-size: 22px;
+		line-height: 1;
+	}
+
+	&__expand {
+		position: absolute;
+		top: 261px;
+		left: 410px;
+		z-index: 2;
+		display: grid;
+		place-items: center;
+		width: 40px;
+		height: 40px;
+		color: #fff;
+		background: $red1;
+	}
+}

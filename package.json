@@ -1,0 +1,26 @@
+{
+  "name": "kkc",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@fancyapps/ui": "^6.1.15",
+    "@nuxtjs/sitemap": "^9.2.0",
+    "@pinia/nuxt": "^1.0.3",
+    "nuxt": "^4.7.0",
+    "nuxt-swiper": "^2.0.2",
+    "pinia": "^4.1.0",
+    "vue": "^3.5.45",
+    "vue-router": "^5.4.0",
+    "vue3-slide-up-down": "^2.1.0"
+  },
+  "devDependencies": {
+    "sass": "^1.108.2"
+  }
+}
