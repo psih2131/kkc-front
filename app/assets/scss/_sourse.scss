@@ -11,18 +11,17 @@ html {
 }
 
 @media only screen and (max-width: 940px) {
-
 	input,
 	textarea,
 	select {
 		font-size: 16px !important;
 	}
+
 }
 
 a {
 	text-decoration: none;
 	font-family: $mainFont;
-
 }
 
 li {
@@ -43,17 +42,14 @@ body::-webkit-scrollbar {
 	width: 5px;
 }
 
-
 body::-webkit-scrollbar-thumb {
 	background-color: darkgrey;
 	border-radius: 100px;
-
 }
 
 input {
 	outline: 0 none !important;
 	font-family: $mainFont;
-
 }
 
 input[type=text] {
@@ -95,7 +91,6 @@ select {
 
 textarea {
 	outline: 0 none !important;
-
 }
 
 svg {
@@ -115,55 +110,56 @@ main {
 ul {
 	margin-bottom: 0;
 }
-.app{
+
+.app {
 	position: relative;
 	overflow-x: clip;
 }
 
 .container {
-    width: 1440px;
+	width: 1440px;
 	margin: 0 auto;
 }
+.main{
+	padding-top: 108px;
+}
+.app{
+	min-width: 350px;
+}
 
-
-
-
-@media only screen and (max-width: 1460px) {
+@media only screen and (max-width: 1480px) {
 	.container {
 		width: 1200px;
 	}
-	main{
-		padding-top: 0;
+	.main{
+		padding-top: 92px;
 	}
-
 }
 
-@media only screen and (max-width: 1240px) {
+@media only screen and (max-width: 1250px) {
 	.container {
-		width: 940px;
+		width: 960px;
 	}
-	main {
-        padding-top: 0;
-    }
 }
 
-@media only screen and (max-width: 940px) {
-
+@media only screen and (max-width: 980px) {
 	.container {
-		width: 750px;
+		width: 720px;
 	}
 }
-
-@media only screen and (max-width: 760px) {
-
+@media only screen and (max-width: 750px) {
 	.container {
-		width: 350px;
+		width: 100%;
+		padding: 0 30px;
 	}
-
-	main {
-        padding-top: 0;
-    }
+	.main{
+		padding-top: 78px;
+	}
 }
 
-
-
+@media only screen and (max-width: 400px) {
+	.container {
+		width: 100%;
+		padding: 0 20px;
+	}
+}

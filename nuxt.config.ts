@@ -7,6 +7,12 @@ export default defineNuxtConfig({
   css: ['~/assets/scss/main.scss'],
   ssr: true,
 
+  app: {
+    head: {
+      viewport: 'width=device-width, initial-scale=1, maximum-scale=1',
+    },
+  },
+
   sitemap: {
     sitemaps: {
       pages: {

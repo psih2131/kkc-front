@@ -1,285 +1,293 @@
 .contacts-page {
-	h1, h2 { text-transform: uppercase; }
+	h1, h2 {
+		text-transform: uppercase;
+	}
+
 }
 
 .contacts-hero {
 	position: relative;
 	padding: 100px 0 85px;
+}
 
-	&__line {
-		position: absolute;
-		top: 0;
-		left: 0;
-		right: 0;
-		height: 1px;
-		background: $line;
-	}
+.contacts-hero__line {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 1px;
+	background: $line;
+}
 
-	&__layout {
-		display: grid;
-		grid-template-columns: 585px 719px;
-		justify-content: space-between;
-		align-items: start;
-	}
+.contacts-hero__layout {
+	display: grid;
+	grid-template-columns: 585px 719px;
+	justify-content: space-between;
+	align-items: start;
+}
 
-	&__copy {
+.contacts-hero__copy {
+	display: flex;
+	flex-direction: column;
+	max-width: 585px;
+	min-height: 371px;
+	h1 {
 		display: flex;
 		flex-direction: column;
-		max-width: 585px;
-		min-height: 371px;
-
-		h1 {
-			display: flex;
-			flex-direction: column;
-			align-items: flex-start;
-			margin: 0;
-			color: $dark1;
-			font-family: $mainFont;
-			font-weight: 500;
-			font-size: 45px;
-			line-height: 1.12;
-			max-width: 578px;
-
-			span {
-				display: inline-flex;
-				align-items: center;
-				width: 250px;
-				height: 47px;
-				margin: 0 0 3px -8px;
-				padding: 0 16px 0 8px;
-				color: $white1;
-				background: $red1;
-				@include chamfer-tl-br(5px, 10px);
-			}
+		align-items: flex-start;
+		margin: 0;
+		color: $dark1;
+		font-family: $mainFont;
+		font-weight: 500;
+		font-size: 45px;
+		line-height: 1.12;
+		max-width: 578px;
+		span {
+			display: inline-flex;
+			align-items: center;
+			width: 250px;
+			height: 47px;
+			margin: 0 0 3px -8px;
+			padding: 0 16px 0 8px;
+			color: $white1;
+			background: $red1;
+			@include chamfer-tl-br(5px, 10px);
 		}
 
-		p {
-			max-width: 536px;
-			margin: 35px 0 0;
-			color: $dark2;
-			font-size: 18px;
-			line-height: 23px;
-		}
-
-		.product-btn {
-			width: 291px;
-			margin-top: auto;
-		}
 	}
 
-	&__stage {
-		height: 366px;
-		padding: 30px;
+	p {
+		max-width: 536px;
+		margin: 35px 0 0;
+		color: $dark2;
+		font-size: 18px;
+		line-height: 23px;
+	}
+
+	.product-btn {
+		width: 291px;
+		margin-top: auto;
+	}
+
+}
+
+.contacts-hero__stage {
+	height: 366px;
+	padding: 30px;
+	border: 1px solid $line;
+	@include chamfer-tl-br(15px, 40px);
+	img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
 		border: 1px solid $line;
-		@include chamfer-tl-br(15px, 40px);
-
-		img {
-			width: 100%;
-			height: 100%;
-			object-fit: cover;
-			border: 1px solid $line;
-			@include chamfer-tl-br(15px, 30px);
-		}
+		@include chamfer-tl-br(15px, 30px);
 	}
+
 }
 
 .contacts-info {
 	padding: 0 0 50px;
+}
 
-	&__grid {
-		display: grid;
-		grid-template-columns: repeat(4, 1fr);
-		border: 1px solid $line;
-		@include chamfer-tl-br(15px, 40px);
+.contacts-info__grid {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	border: 1px solid $line;
+	@include chamfer-tl-br(15px, 40px);
+}
+
+.contacts-info__cell {
+	min-height: 251px;
+	padding: 30px 30px 40px;
+	border-right: 1px solid $line;
+	&:last-child {
+		border-right: 0;
 	}
 
-	&__cell {
-		min-height: 251px;
-		padding: 30px 30px 40px;
-		border-right: 1px solid $line;
-
-		&:last-child {
-			border-right: 0;
-		}
-
-		> a {
-			display: block;
-			color: $red1;
-			font-family: $textFont;
-			font-weight: 500;
-			font-size: 25px;
-			line-height: 1.15;
-		}
-	}
-
-	&__label {
-		display: flex;
-		align-items: flex-start;
-		gap: 10px;
-		max-width: 175px;
-		margin-bottom: 88px;
-		color: $dark1;
+	> a {
+		display: block;
+		color: $red1;
 		font-family: $textFont;
-		font-size: 16px;
-		line-height: 1.25;
-
-		.ui-icon {
-			flex: 0 0 auto;
-			margin-top: 1px;
-		}
+		font-weight: 500;
+		font-size: 25px;
+		line-height: 1.15;
 	}
 
-	&__phones {
-		p {
-			margin: 0;
-			color: $red1;
-			font-family: $textFont;
-			font-weight: 500;
-			font-size: 25px;
-			line-height: 32px;
+}
 
-			& + p { margin-top: 6px; }
-		}
-
-		a { color: inherit; }
-
-		span {
-			color: $dark1;
-			font-size: 16px;
-			font-weight: 500;
-		}
-
-		p:last-child span {
-			color: $textMuted;
-		}
+.contacts-info__label {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	max-width: 175px;
+	margin-bottom: 88px;
+	color: $dark1;
+	font-family: $textFont;
+	font-size: 16px;
+	line-height: 1.25;
+	.ui-icon {
+		flex: 0 0 auto;
+		margin-top: 1px;
 	}
 
-	&__hours {
+}
+
+.contacts-info__phones {
+	p {
 		margin: 0;
-		color: $textMuted;
+		color: $red1;
 		font-family: $textFont;
-		font-size: 18px;
-		line-height: 23px;
-
-		b {
-			color: $red1;
-			font-weight: 400;
+		font-weight: 500;
+		font-size: 25px;
+		line-height: 32px;
+		& + p {
+			margin-top: 6px;
 		}
+
 	}
+
+	a {
+		color: inherit;
+	}
+
+	span {
+		color: $dark1;
+		font-size: 16px;
+		font-weight: 500;
+	}
+
+	p:last-child span {
+		color: $textMuted;
+	}
+
+}
+
+.contacts-info__hours {
+	margin: 0;
+	color: $textMuted;
+	font-family: $textFont;
+	font-size: 18px;
+	line-height: 23px;
+	b {
+		color: $red1;
+		font-weight: 400;
+	}
+
 }
 
 .contacts-map {
 	padding: 0 0 100px;
+}
 
-	&__frame {
-		position: relative;
-		height: 650px;
-		overflow: hidden;
-		background: #eceae6;
-		@include chamfer-tl-br(15px, 40px);
-	}
+.contacts-map__frame {
+	position: relative;
+	height: 650px;
+	overflow: hidden;
+	background: #eceae6;
+	@include chamfer-tl-br(15px, 40px);
+}
 
-	&__canvas {
-		position: absolute;
-		inset: 0;
-		background:
+.contacts-map__canvas {
+	position: absolute;
+	inset: 0;
+	background:
 			linear-gradient(90deg, rgba(196, 195, 192, 0.18) 1px, transparent 1px) 0 0 / 48px 48px,
 			linear-gradient(rgba(196, 195, 192, 0.18) 1px, transparent 1px) 0 0 / 48px 48px,
 			#eceae6;
+}
+
+.contacts-map__card {
+	position: absolute;
+	top: 31px;
+	left: 32px;
+	z-index: 2;
+	width: 327px;
+	min-height: 191px;
+	padding: 25px 27px 30px;
+	background: $white1;
+	@include chamfer-tl-br(20px, 35px);
+}
+
+.contacts-map__label {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0 0 55px;
+	color: $dark1;
+	font-family: $textFont;
+	font-size: 16px;
+	line-height: 1.25;
+	.ui-icon {
+		flex: 0 0 auto;
 	}
 
-	&__card {
-		position: absolute;
-		top: 31px;
-		left: 32px;
-		z-index: 2;
-		width: 327px;
-		min-height: 191px;
-		padding: 25px 27px 30px;
-		background: $white1;
-		@include chamfer-tl-br(20px, 35px);
-	}
+}
 
-	&__label {
-		display: flex;
-		align-items: center;
-		gap: 10px;
-		margin: 0 0 55px;
-		color: $dark1;
-		font-family: $textFont;
-		font-size: 16px;
-		line-height: 1.25;
+.contacts-map__address {
+	margin: 0;
+	max-width: 270px;
+	color: $textMuted;
+	font-family: $textFont;
+	font-size: 18px;
+	line-height: 23px;
+}
 
-		.ui-icon {
-			flex: 0 0 auto;
-		}
-	}
+.contacts-map__search {
+	position: absolute;
+	top: 24px;
+	right: 24px;
+	z-index: 2;
+	display: flex;
+	align-items: center;
+	width: 280px;
+	height: 40px;
+	padding: 0 14px;
+	background: $white1;
+	border-radius: 4px;
+	box-shadow: 0 2px 8px rgba(31, 31, 31, 0.12);
+	color: rgba(59, 59, 59, 0.55);
+	font-family: $textFont;
+	font-size: 14px;
+	pointer-events: none;
+}
 
-	&__address {
-		margin: 0;
-		max-width: 270px;
-		color: $textMuted;
-		font-family: $textFont;
-		font-size: 18px;
-		line-height: 23px;
-	}
-
-	&__search {
-		position: absolute;
-		top: 24px;
-		right: 24px;
-		z-index: 2;
-		display: flex;
-		align-items: center;
-		width: 280px;
-		height: 40px;
-		padding: 0 14px;
-		background: $white1;
-		border-radius: 4px;
-		box-shadow: 0 2px 8px rgba(31, 31, 31, 0.12);
-		color: rgba(59, 59, 59, 0.55);
-		font-family: $textFont;
-		font-size: 14px;
-		pointer-events: none;
-	}
-
-	&__zoom {
-		position: absolute;
-		right: 24px;
-		bottom: 24px;
-		z-index: 2;
+.contacts-map__zoom {
+	position: absolute;
+	right: 24px;
+	bottom: 24px;
+	z-index: 2;
+	display: grid;
+	gap: 0;
+	overflow: hidden;
+	border-radius: 4px;
+	box-shadow: 0 2px 8px rgba(31, 31, 31, 0.12);
+	pointer-events: none;
+	button {
 		display: grid;
-		gap: 0;
-		overflow: hidden;
-		border-radius: 4px;
-		box-shadow: 0 2px 8px rgba(31, 31, 31, 0.12);
-		pointer-events: none;
-
-		button {
-			display: grid;
-			place-items: center;
-			width: 40px;
-			height: 40px;
-			background: $white1;
-			color: $dark1;
-			font-family: $mainFont;
-			font-size: 22px;
-			line-height: 1;
-			border-bottom: 1px solid $line;
-
-			&:last-child {
-				border-bottom: 0;
-			}
+		place-items: center;
+		width: 40px;
+		height: 40px;
+		background: $white1;
+		color: $dark1;
+		font-family: $mainFont;
+		font-size: 22px;
+		line-height: 1;
+		border-bottom: 1px solid $line;
+		&:last-child {
+			border-bottom: 0;
 		}
+
 	}
 
-	&__pin {
-		position: absolute;
-		top: 278px;
-		left: 703px;
-		z-index: 2;
-		width: 77px;
-		height: 77px;
-		pointer-events: none;
-	}
+}
+
+.contacts-map__pin {
+	position: absolute;
+	top: 278px;
+	left: 703px;
+	z-index: 2;
+	width: 77px;
+	height: 77px;
+	pointer-events: none;
 }
