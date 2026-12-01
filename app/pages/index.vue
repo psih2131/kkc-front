@@ -147,6 +147,7 @@
 		</section>
 
 		<HomePartnersSection />
+		
 		<HomePartsSection />
 
 		<section class="faq">
@@ -196,7 +197,7 @@
 			</div>
 		</section>
 
-		<HomeContactsSection />
+		<ContactsSection />
 	</main>
 </template>
 

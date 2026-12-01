@@ -7,7 +7,7 @@
 		<ProductTypes :data="types" />
 		<HomePartsSection />
 		<ProductPlant />
-		<HomeContactsSection />
+		<ContactsSection />
 	</main>
 </template>
 

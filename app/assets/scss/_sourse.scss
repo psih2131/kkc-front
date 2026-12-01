@@ -10,6 +10,21 @@ html {
 	touch-action: manipulation;
 }
 
+::selection {
+	background: $red1;
+	color: $white1;
+}
+
+::-moz-selection {
+	background: $red1;
+	color: $white1;
+}
+
+img {
+	user-select: none;
+	-webkit-user-drag: none;
+}
+
 @media only screen and (max-width: 940px) {
 	input,
 	textarea,

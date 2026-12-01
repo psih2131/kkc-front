@@ -6,7 +6,7 @@
 		<ProductIdlerKinds />
 		<HomePartsSection />
 		<ProductPlant />
-		<HomeContactsSection />
+		<ContactsSection />
 	</main>
 </template>
 

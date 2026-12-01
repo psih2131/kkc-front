@@ -1,0 +1,433 @@
+.modals {
+	position: fixed;
+	inset: 0;
+	z-index: 1000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 24px;
+}
+
+.modal__wrapper {
+	position: relative;
+	z-index: 1;
+}
+.modals__overlay {
+	position: absolute;
+	inset: 0;
+	background: rgba(251, 249, 245, 0.72);
+	backdrop-filter: blur(2px);
+}
+
+.modals__stage {
+	position: relative;
+	z-index: 1;
+	width: 100%;
+	max-width: 560px;
+	max-height: calc(100vh - 48px);
+}
+
+.modals-enter-active,
+.modals-leave-active {
+	transition: opacity 0.28s ease;
+
+	.modal {
+		transition: opacity 0.28s ease, transform 0.28s ease;
+	}
+}
+
+.modals-enter-from,
+.modals-leave-to {
+	opacity: 0;
+
+	.modal {
+		opacity: 0;
+		transform: translateY(16px);
+	}
+}
+
+.modal-panel-enter-active,
+.modal-panel-leave-active {
+	transition: opacity 0.24s ease, transform 0.24s ease;
+}
+
+.modal-panel-enter-from,
+.modal-panel-leave-to {
+	opacity: 0;
+	transform: translateY(16px);
+}
+
+.modal {
+	position: relative;
+	padding: 1px;
+	background: $line;
+	color: $dark1;
+	@include chamfer-tl-br(15px, 30px);
+}
+
+.modal--consultation {
+	max-height: calc(100vh - 48px);
+	overflow: auto;
+	-webkit-overflow-scrolling: touch;
+	scrollbar-width: none;
+
+	&::-webkit-scrollbar {
+		width: 0;
+	}
+}
+
+.modal__wrapper{
+	background: $white1;
+	padding: 36px 36px 32px;
+	@include chamfer-tl-br(15px, 30px);
+}
+
+
+.modal__close {
+	position: absolute;
+	top: 18px;
+	right: 18px;
+	display: grid;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	color: $dark1;
+	background: $grey1;
+	transition: background 0.2s ease, color 0.2s ease;
+	@include chamfer-tr-bl(5px, 10px);
+
+	&:hover {
+		color: $white1;
+		background: $dark1;
+	}
+}
+
+.modal__head {
+	padding-right: 48px;
+	margin-bottom: 28px;
+}
+
+.modal__eyebrow {
+	margin: 0 0 10px;
+	color: $red1;
+	font-family: $textFont;
+	font-size: 14px;
+	line-height: 1;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.modal__head h2 {
+	margin: 0;
+	font-family: $textFont;
+	font-weight: 500;
+	font-size: 32px;
+	line-height: 1.15;
+	text-transform: uppercase;
+}
+
+.modal__lead {
+	margin: 14px 0 0;
+	max-width: 420px;
+	color: $dark2;
+	font-family: $textFont;
+	font-size: 16px;
+	line-height: 1.4;
+}
+
+.modal__form {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 16px 14px;
+}
+
+.modal__field {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+
+	span {
+		color: $dark2;
+		font-family: $textFont;
+		font-size: 14px;
+		line-height: 1;
+	}
+
+	input,
+	textarea {
+		width: 100%;
+		padding: 14px 16px;
+		border: 1px solid $line;
+		background: $fog;
+		color: $dark1;
+		font-family: $mainFont;
+		font-size: 15px;
+		line-height: 1.3;
+		resize: vertical;
+		transition: border-color 0.2s ease, background 0.2s ease;
+
+		&::placeholder {
+			color: rgba(31, 31, 31, 0.4);
+		}
+
+		&:focus {
+			border-color: $dark1;
+			background: $white1;
+		}
+	}
+}
+
+.modal__field--full {
+	grid-column: 1 / -1;
+}
+
+.modal__consent {
+	grid-column: 1 / -1;
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	margin-top: 4px;
+	color: $dark2;
+	font-size: 13px;
+	line-height: 1.35;
+	cursor: pointer;
+
+	input {
+		margin-top: 2px;
+		flex: 0 0 auto;
+		accent-color: $red1;
+	}
+}
+
+.modal__actions {
+	grid-column: 1 / -1;
+	margin-top: 8px;
+
+	.cut-btn {
+		width: 100%;
+		min-width: 0;
+		text-align: center;
+	}
+	.cut-btn__label{
+		text-align: center;
+		width: 100%;
+	}
+	.cut-btn__live{
+		width: 100%;
+		text-align: center;
+	}
+	
+}
+
+.modal__success {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+}
+
+.modal__success-icon {
+	display: grid;
+	place-items: center;
+	width: 56px;
+	height: 56px;
+	margin-bottom: 20px;
+	color: $white1;
+	background: $red1;
+	@include chamfer-tl-br(8px, 14px);
+}
+
+.modal--success {
+	.modal__eyebrow {
+		margin-bottom: 10px;
+	}
+
+	h2 {
+		margin: 0;
+		font-family: $textFont;
+		font-weight: 500;
+		font-size: 32px;
+		line-height: 1.15;
+		text-transform: uppercase;
+	}
+
+	.modal__lead {
+		margin: 14px 0 0;
+		max-width: 380px;
+	}
+}
+
+@media only screen and (max-width: 980px) {
+	.modals__stage {
+		max-width: 520px;
+	}
+
+	.modal--consultation {
+		scrollbar-width: thin;
+		scrollbar-color: $red1 $fog;
+
+		&::-webkit-scrollbar {
+			width: 2px;
+		}
+
+		&::-webkit-scrollbar-track {
+			background: $fog;
+		}
+
+		&::-webkit-scrollbar-thumb {
+			background: $red1;
+			border-radius: 100px;
+		}
+	}
+
+	.modal__wrapper {
+		padding: 32px 28px 28px;
+	}
+
+	.modal__head h2,
+	.modal--success h2 {
+		font-size: 28px;
+	}
+}
+
+@media only screen and (max-width: 750px) {
+	.modals {
+		padding: 16px;
+		align-items: center;
+	}
+
+	.modals__stage {
+		max-width: none;
+		max-height: calc(100dvh - 32px);
+	}
+
+	.modal--consultation {
+		max-height: calc(100dvh - 32px);
+	}
+
+	.modal {
+		@include chamfer-tl-br(12px, 22px);
+	}
+
+	.modal__wrapper {
+		padding: 28px 20px 22px;
+		@include chamfer-tl-br(12px, 22px);
+	}
+
+	.modal__close {
+		top: 14px;
+		right: 14px;
+		width: 36px;
+		height: 36px;
+	}
+
+	.modal__head {
+		padding-right: 40px;
+		margin-bottom: 22px;
+	}
+
+	.modal__head h2,
+	.modal--success h2 {
+		font-size: 24px;
+	}
+
+	.modal__lead {
+		margin-top: 12px;
+		font-size: 15px;
+		max-width: none;
+	}
+
+	.modal__form {
+		grid-template-columns: 1fr;
+		gap: 14px;
+	}
+
+	.modal__field {
+		input,
+		textarea {
+			padding: 13px 14px;
+		}
+	}
+
+	.modal__success-icon {
+		width: 48px;
+		height: 48px;
+		margin-bottom: 16px;
+
+		svg {
+			width: 24px;
+			height: 24px;
+		}
+	}
+
+	.modal--success {
+		.modal__lead {
+			max-width: none;
+		}
+	}
+
+	.modals-enter-from,
+	.modals-leave-to,
+	.modal-panel-enter-from,
+	.modal-panel-leave-to {
+		.modal {
+			transform: translateY(24px);
+		}
+	}
+}
+
+@media only screen and (max-width: 400px) {
+	.modals {
+		padding: 12px;
+	}
+
+	.modals__stage {
+		max-height: calc(100dvh - 24px);
+	}
+
+	.modal--consultation {
+		max-height: calc(100dvh - 24px);
+	}
+
+	.modal__wrapper {
+		padding: 24px 16px 20px;
+	}
+
+	.modal__close {
+		top: 12px;
+		right: 12px;
+		width: 34px;
+		height: 34px;
+	}
+
+	.modal__head {
+		padding-right: 36px;
+		margin-bottom: 18px;
+	}
+
+	.modal__eyebrow {
+		font-size: 12px;
+	}
+
+	.modal__head h2,
+	.modal--success h2 {
+		font-size: 22px;
+	}
+
+	.modal__lead {
+		font-size: 14px;
+		line-height: 1.35;
+	}
+
+	.modal__consent {
+		font-size: 12px;
+	}
+
+	.modal__actions {
+		.cut-btn {
+			height: 54px;
+			padding: 0 16px;
+			font-size: 15px;
+		}
+	}
+}

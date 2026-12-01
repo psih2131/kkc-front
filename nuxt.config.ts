@@ -7,6 +7,12 @@ export default defineNuxtConfig({
   css: ['~/assets/scss/main.scss'],
   ssr: true,
 
+  components: [
+    { path: '~/components/ui', pathPrefix: false },
+    { path: '~/components/modals', pathPrefix: false },
+    { path: '~/components', ignore: ['**/ui/**', '**/modals/**'] },
+  ],
+
   app: {
     head: {
       viewport: 'width=device-width, initial-scale=1, maximum-scale=1',

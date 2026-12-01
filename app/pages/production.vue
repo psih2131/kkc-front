@@ -66,7 +66,7 @@
 
 		<HomePartnersSection />
 
-		<HomeContactsSection />
+		<ContactsSection />
 	</main>
 </template>
 

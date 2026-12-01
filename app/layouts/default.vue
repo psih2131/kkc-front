@@ -1,13 +1,12 @@
 <template>
-    <div class="app-wrapper">
-      <AppHeader />
-      <slot />
-      <AppFooter />
+	<div class="app-wrapper">
+		<AppHeader />
+		<slot />
+		<AppFooter />
+		<ModalsRoot />
+	</div>
+</template>
 
-    </div>
-  </template>
-  
-  <script setup>
-
-  </script>
+<script setup>
+</script>
   

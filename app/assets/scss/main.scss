@@ -10,10 +10,14 @@
 
 @import "./components/footer";
 
+@import "./components/cut-btn";
+@import "./components/modals";
+
 // /* components */
 
 // /* pages */
 @import "./_home-page.scss";
+@import "./components/contacts-section";
 @import "product-page";
 @import "roller-page";
 @import "drum-page";

@@ -1,0 +1,324 @@
+.contacts {
+	position: relative;
+	margin-top: 90px;
+	padding: 35px 0 86px;
+	background: $grey1;
+
+	h2,
+	h3,
+	p {
+		margin: 0;
+	}
+}
+
+.contacts__cap {
+	position: absolute;
+	top: -49px;
+	right: 0;
+	width: 31%;
+	height: 50px;
+	background: $grey1;
+	clip-path: polygon(50px 0, 100% 0, 100% 100%, 0 100%);
+}
+.contacts__offer{
+	padding-top: 25px;
+}
+.contacts__top {
+	display: grid;
+	grid-template-columns: minmax(0, 634px) minmax(0, 719px);
+	gap: 40px 87px;
+	align-items: start;
+}
+
+.contacts__offer h2 {
+	font-family: $textFont;
+	font-weight: 500;
+	font-size: 45px;
+	line-height: 49px;
+	text-transform: uppercase;
+	color: $dark1;
+}
+
+.contacts__offer p {
+	margin: 35px 0 60px;
+	max-width: 536px;
+	font-family: $textFont;
+	font-size: 18px;
+	line-height: 1.30;
+	color: $dark2;
+}
+
+.contacts__photo {
+	height: 366px;
+	padding: 1px;
+	background: $line;
+	@include chamfer-tl-br(15px, 40px);
+
+	img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		border: 1px solid $line;
+		@include chamfer-tl-br(15px, 30px);
+	}
+}
+
+.contacts__photo-wrapper {
+	width: 100%;
+	background: $grey1;
+	height: 100%;
+	padding: 30px;
+	@include chamfer-tl-br(15px, 40px);
+}
+
+.contacts__grid {
+	display: block;
+	margin-top: 78px;
+	padding: 1px;
+	background: $line;
+	@include chamfer-tl-br(15px, 40px);
+}
+
+.contacts__grid-wrapper {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	@include chamfer-tl-br(15px, 40px);
+	background: $grey1;
+
+}
+
+.contacts__cell {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	min-height: 251px;
+	padding: 30px 30px;
+	border-right: 1px solid $line;
+
+	&:last-child {
+		border-right: 0;
+	}
+}
+
+.contacts__cell > a {
+	font-family: $textFont;
+	font-weight: 500;
+	font-size: 25px;
+	line-height: 1.15;
+	color: $red1;
+	transition: all ease 0.2s;
+
+	&:hover {
+		color: $dark1;
+		transition: all ease 0.2s;
+	}
+}
+
+.contacts__cell > p:not(.contacts__label) {
+	font-family: $textFont;
+	font-weight: 400;
+	font-size: 18px;
+	line-height: 1;
+	color: $textMuted;
+
+	b {
+		color: $red1;
+		font-weight: 400;
+	}
+}
+
+.contacts__label {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 88px;
+	font-family: $textFont;
+	font-size: 16px;
+	color: $dark1;
+
+	.ui-icon {
+		flex: 0 0 auto;
+	}
+}
+
+@media only screen and (max-width: 1480px) {
+	.contacts__offer h2{
+		font-size: 40px;
+		line-height: 1.2;
+	}
+	.contacts__photo-wrapper{
+		padding: 25px;
+	}
+	.contacts__cell{
+		padding: 25px;
+	}
+}
+
+@media only screen and (max-width: 1250px) {
+	.contacts__offer h2{
+		font-size: 36px;
+	}
+	.contacts__offer p{
+		margin-top: 30px;
+		margin-bottom: 50px;
+	}
+	.contacts__photo-wrapper{
+		padding: 20px;
+	}
+	.contacts__top{
+		gap: 30px 50px;
+	}
+	.contacts__cell > a{
+		font-size: 18px;
+	}
+	.contacts__cell > p:not(.contacts__label){
+		font-size: 16px;
+	}
+	.contacts__cell{
+		min-height: 226px;
+	}
+	.contacts__cap{
+		height: 40px;
+		top: -39px;
+		clip-path: polygon(40px 0, 100% 0, 100% 100%, 0 100%);
+	}
+	.contacts__photo{
+		height: 280px;
+	}
+	.contacts__grid{
+		margin-top: 60px;
+	}
+}
+
+@media only screen and (max-width: 980px) {
+	.contacts__cap{
+		height: 30px;
+		top: -29px;
+		clip-path: polygon(30px 0, 100% 0, 100% 100%, 0 100%);
+	}
+	.contacts__offer h2{
+		font-size: 32px;
+	}
+	.contacts__offer{
+		padding-top: 0;
+	}
+	.contacts__top{
+		display: flex;
+		flex-wrap: wrap;
+		gap: 30px 0;
+	}
+	.contacts__photo{
+		order: 1;
+		width: 100%;
+		height: 320px;
+	}
+	.contacts__grid{
+		margin-top: 50px;
+	}
+	.contacts__grid-wrapper{
+		grid-template-columns: repeat(2, 1fr);
+	}
+	.contacts__cell{
+		min-height: 140px;
+
+		&:nth-child(1){
+			border-bottom: 1px solid $line;
+		}
+		&:nth-child(2){
+			border-bottom: 1px solid $line;
+		}
+	}
+
+	.contacts__grid {
+		@include chamfer-tl-br(10px, 20px);
+	}
+	.contacts__grid-wrapper{
+		@include chamfer-tl-br(10px, 20px);
+	}
+	.contacts__photo{
+		@include chamfer-tl-br(10px, 20px);
+	}
+
+	.contacts__photo-wrapper{
+		@include chamfer-tl-br(10px, 20px);
+	}
+	.contacts__photo img{
+		@include chamfer-tl-br(10px, 20px);
+	}
+	.contacts__offer p{
+		max-width: 100%;
+		margin-bottom: 0;
+	}
+	.contacts__offer{
+		.cut-btn{
+			display: none;
+		}
+	}
+}
+
+@media only screen and (max-width: 750px) {
+	.contacts{
+		padding-top: 30px;
+		padding-bottom: 60px;
+	}
+	.contacts__offer h2{
+		font-size: 28px;
+	}
+	.contacts__offer p{
+		margin-top: 15px;
+		font-size: 16px;
+	}
+	.contacts__cap{
+		width: 74%;
+	}
+	.contacts__top{
+		gap: 35px;
+	}
+	.contacts__photo{
+		height: 183px;
+		@include chamfer-tl-br(10px, 20px);
+
+	}
+	.contacts__photo-wrapper{
+		padding: 15px;
+		@include chamfer-tl-br(10px, 20px);
+	}
+	.contacts__photo img{
+		@include chamfer-tl-br(8px, 15px);
+	}
+	.contacts__grid{
+		margin-top: 30px;
+		@include chamfer-tl-br(10px, 20px);
+	}
+	.contacts__grid-wrapper{
+		@include chamfer-tl-br(10px, 20px);
+		grid-template-columns: repeat(1, 1fr);
+	}
+	.contacts__cell{
+		min-height: 116px;
+		border-bottom: 1px solid $line;
+		border-right: none;
+		padding: 20px;
+		gap: 15px;
+		flex-direction: row;
+		display: flex;
+		flex-wrap: wrap;
+
+		&:last-child {
+			border-bottom: 0;
+		}
+	}
+	.contacts__cell > a{
+		font-size: 22px;
+	}
+	.contacts__label{
+		width: 100%;
+	}
+
+
+}
+
+@media only screen and (max-width: 400px) {
+
+}

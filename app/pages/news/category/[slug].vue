@@ -25,7 +25,7 @@
 			</div>
 		</section>
 
-		<HomeContactsSection />
+		<ContactsSection />
 	</main>
 </template>
 
