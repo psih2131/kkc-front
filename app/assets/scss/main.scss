@@ -5,14 +5,10 @@
 @import "./sourse";
 
 /* sections */
-
 @import "./components/header";
 
 @import "./components/footer";
 
-@import "./components/cut-btn";
-@import "./components/modals";
-@import "./components/cookie-banner";
 
 // /* components */
 
@@ -29,3 +25,12 @@
 @import "./_contacts-page.scss";
 @import "./_news-page.scss";
 @import "./_gallery-page.scss";
+
+
+
+
+@import "./components/cut-btn";
+@import "./components/cut-link";
+@import "./components/news-card";
+@import "./components/modals";
+@import "./components/cookie-banner";

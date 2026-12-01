@@ -844,7 +844,7 @@
 }
 
 .faq {
-	padding: 80px 0 40px;
+	padding: 80px 0 150px;
 }
 
 .faq__grid {
@@ -877,30 +877,98 @@
 }
 
 .news {
-	padding: 70px 0 20px;
+	padding: 0 0 170px;
 }
 
-.news__head {
+.news__layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	grid-template-areas:
+		"title cta"
+		"slider slider";
+	column-gap: 24px;
+	row-gap: 50px;
+	align-items: center;
+}
+
+.news__title {
+	grid-area: title;
+	font-family: $textFont;
+	font-weight: 500;
+	font-size: 45px;
+	line-height: 1.1;
+	text-transform: uppercase;
+	color: $dark1;
+}
+
+.news__cta {
+	grid-area: cta;
+	justify-self: end;
+}
+
+.news__slider {
+	grid-area: slider;
+	min-width: 0;
+}
+
+.news__swiper {
+	display: block;
+	width: 100%;
+	overflow: hidden;
+
+	swiper-slide {
+		padding-top: 10px;
+	}
+}
+
+.news__controls {
+	display: none;
+}
+
+.news__nav {
+	display: grid;
+	place-items: center;
+	flex: 0 0 auto;
+	width: 55px;
+	height: 55px;
+	color: $dark1;
+	background: $grey1;
+	transition: background 0.2s ease, color 0.2s ease;
+
+	@media (hover: hover) {
+		&:hover {
+			background: $red1;
+			color: $white1;
+		}
+	}
+}
+
+.news__nav--prev {
+	@include chamfer-tr-bl(5px, 10px);
+}
+
+.news__nav--next {
+	@include chamfer-tl-br(5px, 10px);
+}
+
+.news__segments {
 	display: flex;
 	align-items: center;
-	justify-content: space-between;
-	gap: 24px;
-	margin-bottom: 48px;
-	h2 {
-		font-family: $textFont;
-		font-weight: 500;
-		font-size: 45px;
-		line-height: 1.1;
-		text-transform: uppercase;
-		color: $dark1;
+	flex: 1 1 auto;
+	gap: 8px;
+	min-width: 0;
+
+	i {
+		display: block;
+		flex: 1 1 0;
+		height: 2px;
+		background: $grey2;
+		transition: background 0.25s ease;
+
+		&.is-active {
+			background: $red1;
+		}
 	}
-
-}
-
-.news__grid {
-	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: 21px;
 }
 
 .home-page {
@@ -914,127 +982,93 @@
 
 }
 
-@media only screen and (max-width: 1460px) {
-	.hero__rail,
-	.hero__dot,
-	.about__rail,
-	.about__dot,
-	.cycle__rail {
-		display: none;
+@media only screen and (max-width: 1480px) {
+	.news__title{
+		font-size: 40px;
 	}
-
+	.news{
+		padding-bottom: 150px;
+	}
 }
 
-@media only screen and (max-width: 1240px) {
-	.hero {
-		height: auto;
-		padding: 40px 0 48px;
+@media only screen and (max-width: 1250px) {
+	.news__title{
+		font-size: 36px;
+	}
+	.news{
+		padding-bottom: 120px;
+	}
+}
+
+@media only screen and (max-width: 980px) {
+	.news__title {
+		font-size: 32px;
 	}
 
-	.hero__media {
-		position: relative;
-		top: auto;
-		left: 0;
-		right: 0;
-		height: 420px;
-		margin-bottom: 24px;
+	.news {
+		padding-bottom: 100px;
 	}
 
-	.hero__panel, .hero__stat {
-		position: relative;
-		top: auto;
-		right: auto;
-		bottom: auto;
-		left: auto;
-	}
-
-	.hero__panel {
-		width: 100%;
-		h1 {
-			width: auto;
-			font-size: 34px;
-		}
-
-	}
-
-	.hero__accent {
-		min-width: 0;
-	}
-
-	.hero__stat {
+	.news__controls {
+		display: flex;
+		align-items: center;
+		gap: 16px;
 		margin-top: 20px;
 	}
-
-	.mission__inner,
-	.about__grid,
-	.cycle__head,
-	.products__head,
-	.faq__grid,
-	.news__grid {
-		grid-template-columns: 1fr;
-	}
-
-	.mission__word {
-		font-size: 84px;
-	}
-
-	.about__steps {
-		margin-top: 0;
-	}
-
-	.products__split {
-		display: none;
-	}
-
 }
 
-@media only screen and (max-width: 760px) {
-	.hero__panel h1,
-	.about__copy h2,
-	.cycle__head h2,
-	.products__head h2,
-	.faq__intro h2,
-	.news__head h2 {
-		font-size: 30px;
-		line-height: 1.15;
+@media only screen and (max-width: 750px) {
+	.news__title {
+		font-size: 28px;
 	}
 
-	.about__stats,
-	.news__head,
-	.cut-btn--dark {
-		width: 100%;
+	.news {
+		padding-bottom: 110px;
 	}
 
-	.about__stats {
-		flex-direction: column;
-	}
-
-	.about__photos {
+	.news__layout {
 		grid-template-columns: 1fr;
-		row-gap: 24px;
-		justify-content: start;
+		grid-template-areas:
+			"title"
+			"slider"
+			"cta";
+		row-gap: 20px;
+		align-items: stretch;
 	}
 
-	.about__side {
-		height: auto;
-		padding-top: 0;
-		gap: 24px;
-	}
-
-	.about__photo--main,
-	.about__shot,
-	.about__photo--side {
+	.news__cta {
+		justify-self: stretch;
 		width: 100%;
-		height: auto;
 	}
 
-	.about__photo--main {
-		aspect-ratio: 448 / 528;
+	.news__controls {
+		gap: 12px;
+		margin-top: 16px;
 	}
 
-	.about__shot,
-	.about__photo--side {
-		aspect-ratio: 297 / 295;
+	.news__nav {
+		width: 40px;
+		height: 40px;
+
+		.ui-icon,
+		svg {
+			width: 20px;
+			height: 20px;
+		}
 	}
+	.news__layout{
+		gap: 0;
+	}
+	.home-page .news__title{
+		margin-bottom: 25px;
+	}
+	.news{
+		.news__cta{
+			margin-top: 40px;
+		}
+	}
+}
+
+@media only screen and (max-width: 400px) {
 
 }

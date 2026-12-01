@@ -1,0 +1,70 @@
+.cut-link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	height: 60px;
+	padding: 0 22px 0 25px;
+	background: $btnDark;
+	color: $white1;
+	font-family: $mainFont;
+	font-size: 16px;
+	line-height: 1;
+	@include chamfer-tl-br(5px, 10px);
+	transition: background 0.2s ease;
+
+	svg {
+		display: block;
+		flex: 0 0 auto;
+		transition: transform 0.2s ease;
+	}
+
+	&:hover {
+		background: $dark1;
+
+		svg {
+			transform: rotate(45deg);
+		}
+	}
+}
+
+.cut-link__label {
+	position: relative;
+	display: block;
+	white-space: nowrap;
+}
+
+.cut-link__ghost {
+	opacity: 0;
+	pointer-events: none;
+}
+
+.cut-link__live {
+	position: absolute;
+	top: 0;
+	left: 0;
+	white-space: nowrap;
+}
+
+@media only screen and (max-width: 980px) {
+	.cut-link {
+		width: 100%;
+		min-width: 0;
+		height: 54px;
+		gap: 12px;
+		padding: 0 18px 0 20px;
+		font-size: 15px;
+
+		svg {
+			width: 20px;
+			height: 20px;
+		}
+	}
+}
+
+@media only screen and (max-width: 750px) {
+	.cut-link {
+		height: 50px;
+		font-size: 16px;
+	}
+}

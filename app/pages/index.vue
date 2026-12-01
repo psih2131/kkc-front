@@ -65,10 +65,7 @@
 					<h2><img class="cycle__mark" src="~/assets/images/text-logo.svg" alt="" width="87" height="34">Полный цикл<br>производства продукции</h2>
 					<div class="cycle__aside">
 						<p>Продукция KKC широко используется в теплоэнергетике, портах, на цементных заводах, в угольных шахтах и металлургии, а также в лёгкой конвейерной отрасли.</p>
-						<a class="cut-btn cut-btn--dark" href="#production">
-							Подробнее о производстве
-							<UiIcon name="arrow-up" :size="24" />
-						</a>
+						<CutLink text="Подробнее о производстве" to="#production" />
 					</div>
 				</div>
 
@@ -175,24 +172,50 @@
 		</section>
 
 		<section class="news" id="news">
-			<div class="container">
-				<div class="news__head">
-					<h2>Новости нашей компании</h2>
-					<NuxtLink class="cut-btn cut-btn--dark" to="/news">
-						Смотреть все новости
-						<UiIcon name="arrow-up" :size="24" />
-					</NuxtLink>
-				</div>
-				<div class="news__grid">
-					<HomeNewsCard
-						v-for="item in news"
-						:key="item.slug"
-						:title="item.title"
-						:text="item.text"
-						:image="item.image"
-						:to="item.to"
-						tag="СРО"
-					/>
+			<div class="container news__layout">
+				<h2 class="news__title">Новости нашей компании</h2>
+				<CutLink class="news__cta" text="Смотреть все новости" to="/news" />
+
+				<div class="news__slider">
+					<ClientOnly>
+						<swiper-container ref="newsSwiper" class="news__swiper" :init="false">
+							<swiper-slide v-for="item in news" :key="item.slug">
+								<HomeNewsCard
+									:title="item.title"
+									:text="item.text"
+									:image="item.image"
+									:to="item.to"
+									tag="СРО"
+								/>
+							</swiper-slide>
+						</swiper-container>
+					</ClientOnly>
+
+					<div class="news__controls">
+						<button
+							type="button"
+							class="news__nav news__nav--prev"
+							aria-label="Предыдущая новость"
+							@click="newsPrev"
+						>
+							<UiIcon name="arrow-left" :size="20" />
+						</button>
+						<div class="news__segments" aria-hidden="true">
+							<i
+								v-for="(item, index) in news"
+								:key="item.slug"
+								:class="{ 'is-active': newsIndex === index }"
+							/>
+						</div>
+						<button
+							type="button"
+							class="news__nav news__nav--next"
+							aria-label="Следующая новость"
+							@click="newsNext"
+						>
+							<UiIcon name="arrow-right" :size="20" />
+						</button>
+					</div>
 				</div>
 			</div>
 		</section>
@@ -302,7 +325,9 @@ const productSlides = [...products, ...products]
 
 const productSwiper = ref(null)
 const cycleSwiper = ref(null)
+const newsSwiper = ref(null)
 const cycleIndex = ref(1)
+const newsIndex = ref(0)
 
 function bootSwiper(el, options) {
 	if (!el) return
@@ -330,6 +355,32 @@ onMounted(async () => {
 		speed: 650,
 		watchOverflow: true,
 	})
+
+	bootSwiper(newsSwiper.value, {
+		slidesPerView: 1,
+		spaceBetween: 16,
+		speed: 600,
+		watchOverflow: true,
+		breakpoints: {
+			601: {
+				slidesPerView: 2,
+				spaceBetween: 16,
+			},
+			981: {
+				slidesPerView: 3,
+				spaceBetween: 21,
+			},
+		},
+	})
+
+	const newsEl = newsSwiper.value
+	if (newsEl?.swiper) {
+		newsIndex.value = newsEl.swiper.activeIndex
+		newsEl.swiper.on('slideChange', () => {
+			newsIndex.value = newsEl.swiper.activeIndex
+		})
+	}
+
 	await nextTick()
 	cycleSwiper.value?.swiper?.update()
 })
@@ -339,6 +390,12 @@ function productPrev() {
 }
 function productNext() {
 	productSwiper.value?.swiper?.slideNext()
+}
+function newsPrev() {
+	newsSwiper.value?.swiper?.slidePrev()
+}
+function newsNext() {
+	newsSwiper.value?.swiper?.slideNext()
 }
 async function moveCycle(step) {
 	const next = cycleIndex.value + step
