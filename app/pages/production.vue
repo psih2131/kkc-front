@@ -64,7 +64,7 @@
 
 		<FactoryGallery :data="gallery" />
 
-		<HomePartnersSection />
+		<PartnersSection />
 
 		<ContactsSection />
 	</main>

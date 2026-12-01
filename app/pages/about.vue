@@ -65,7 +65,7 @@
 
 		<AboutStructure :data="structure" />
 
-		<HomePartnersSection />
+		<PartnersSection />
 
 		<section class="about-certs" id="certificates">
 			<div class="container">

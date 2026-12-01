@@ -5,7 +5,7 @@
 		<ProductSpecs :data="specs" />
 		<ProductDrumFeatures />
 		<ProductTypes :data="types" />
-		<HomePartsSection />
+		<PartsSection />
 		<ProductPlant />
 		<ContactsSection />
 	</main>

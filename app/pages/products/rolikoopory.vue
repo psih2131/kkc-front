@@ -4,7 +4,7 @@
 		<ProductTrust :data="trust" />
 		<ProductSpecs :data="specs" />
 		<ProductIdlerKinds />
-		<HomePartsSection />
+		<PartsSection />
 		<ProductPlant />
 		<ContactsSection />
 	</main>

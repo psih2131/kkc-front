@@ -5,7 +5,7 @@
 		<ProductSpecs :data="specs" />
 		<ProductRollerCompare />
 		<ProductTypes :data="types" />
-		<HomePartsSection />
+		<PartsSection />
 		<ProductPlant />
 		<ContactsSection />
 	</main>

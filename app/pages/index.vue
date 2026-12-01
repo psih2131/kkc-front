@@ -143,9 +143,9 @@
 			</div>
 		</section>
 
-		<HomePartnersSection />
+		<PartnersSection />
 		
-		<HomePartsSection />
+		<PartsSection />
 
 		<HomeFaqSection />
 

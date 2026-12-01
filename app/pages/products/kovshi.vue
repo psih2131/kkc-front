@@ -3,7 +3,7 @@
 		<ProductHero :data="hero" />
 		<ProductSpecs :data="specs" />
 		<ProductTypes :data="types" />
-		<HomePartsSection />
+		<PartsSection />
 		<ProductPlant />
 		<ContactsSection />
 	</main>
