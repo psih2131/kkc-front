@@ -105,43 +105,7 @@
 			</div>
 		</section>
 
-		<section class="products" id="products">
-			<div class="container">
-				<div class="products__head">
-					<h2>Виды изготавливаемых продукции</h2>
-					<div class="products__split"></div>
-					<p>Продукция KKC широко используется в теплоэнергетике, портах, на цементных заводах, в угольных шахтах и металлургии, а также в лёгкой конвейерной отрасли.</p>
-					<a class="cut-btn" href="#contacts">
-						Получить консультацию
-						<UiIcon name="arrow-up" :size="24" />
-					</a>
-				</div>
-				<div class="products__row">
-					<ClientOnly>
-						<swiper-container ref="productSwiper" class="products__swiper" :init="false">
-							<swiper-slide v-for="(item, index) in productSlides" :key="`${item.title}-${index}`">
-								<NuxtLink class="product-card" :to="item.to">
-									<div class="product-card__grid" aria-hidden="true"></div>
-									<span class="product-card__line product-card__line--top"></span>
-									<span class="product-card__line product-card__line--bottom"></span>
-									<span class="product-card__line product-card__line--left"></span>
-									<span class="product-card__line product-card__line--right"></span>
-									<img :src="item.image" :alt="item.title">
-									<div class="product-card__foot">
-										<h3>{{ item.title }}</h3>
-										<span class="product-card__go"><UiIcon name="arrow-up" :size="18" /></span>
-									</div>
-								</NuxtLink>
-							</swiper-slide>
-						</swiper-container>
-					</ClientOnly>
-					<div class="products__nav">
-						<button type="button" aria-label="Предыдущий товар" @click="productPrev"><UiIcon name="arrow-left" :size="20" /></button>
-						<button type="button" aria-label="Следующий товар" @click="productNext"><UiIcon name="arrow-right" :size="20" /></button>
-					</div>
-				</div>
-			</div>
-		</section>
+		<HomeProductsSection />
 
 		<PartnersSection />
 		
@@ -203,21 +167,10 @@
 </template>
 
 <script setup>
-import roller from '~/assets/images/products/pr-cart-1.png'
-import drum from '~/assets/images/products/pr-cart-2.png'
-import idler from '~/assets/images/products/pr-cart-3.png'
-import screw from '~/assets/images/products/pr-cart-4.png'
 import workshop from '~/assets/images/depart-img-1.jpg'
 import news1 from '~/assets/images/news/post-1.jpg'
 import news2 from '~/assets/images/news/post-2.jpg'
 import news3 from '~/assets/images/news/post-3.jpg'
-
-const products = [
-	{ title: 'Конвеерные ролики', image: roller, to: '/products/konveernye-roliki' },
-	{ title: 'Конвеерные барабаны', image: drum, to: '/products/konveernye-barabany' },
-	{ title: 'Роликоопоры', image: idler, to: '/products/rolikoopory' },
-	{ title: 'Винтовые конвееры', image: screw, to: '/products/vintovye-konveery' },
-]
 
 const cycleText = 'Продукция KKC широко используется в теплоэнергетике, портах, на цементных заводах, в угольных шахтах и металлургии, а также в лёгкой конвейерной отрасли.'
 
@@ -254,9 +207,6 @@ const news = [
 	},
 ]
 
-const productSlides = [...products, ...products]
-
-const productSwiper = ref(null)
 const cycleSwiper = ref(null)
 const newsSwiper = ref(null)
 const cycleIndex = ref(1)
@@ -270,17 +220,6 @@ function bootSwiper(el, options) {
 
 onMounted(async () => {
 	await nextTick()
-	bootSwiper(productSwiper.value, {
-		slidesPerView: 1.15,
-		spaceBetween: 12,
-		speed: 600,
-		loop: true,
-		breakpoints: {
-			760: { slidesPerView: 2, spaceBetween: 12 },
-			1200: { slidesPerView: 3, spaceBetween: 8 },
-			1460: { slidesPerView: 4, spaceBetween: 8 },
-		},
-	})
 
 	bootSwiper(cycleSwiper.value, {
 		slidesPerView: 'auto',
@@ -318,12 +257,6 @@ onMounted(async () => {
 	cycleSwiper.value?.swiper?.update()
 })
 
-function productPrev() {
-	productSwiper.value?.swiper?.slidePrev()
-}
-function productNext() {
-	productSwiper.value?.swiper?.slideNext()
-}
 function newsPrev() {
 	newsSwiper.value?.swiper?.slidePrev()
 }
