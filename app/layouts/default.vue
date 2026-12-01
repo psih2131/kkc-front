@@ -4,6 +4,7 @@
 		<slot />
 		<AppFooter />
 		<ModalsRoot />
+		<CookieBanner />
 	</div>
 </template>
 
