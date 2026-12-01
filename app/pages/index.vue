@@ -57,58 +57,12 @@
 			</div>
 		</section>
 
-		<section class="cycle" id="production">
-			<div class="cycle__rail" aria-hidden="true"></div>
-			<div class="container">
-				<div class="cycle__head">
-					<p class="cycle__index">01</p>
-					<h2><img class="cycle__mark" src="~/assets/images/text-logo.svg" alt="" width="87" height="34">Полный цикл<br>производства продукции</h2>
-					<div class="cycle__aside">
-						<p>Продукция KKC широко используется в теплоэнергетике, портах, на цементных заводах, в угольных шахтах и металлургии, а также в лёгкой конвейерной отрасли.</p>
-						<CutLink text="Подробнее о производстве" to="#production" />
-					</div>
-				</div>
-
-				<ClientOnly>
-					<swiper-container ref="cycleSwiper" class="cycle__swiper" :init="false">
-						<swiper-slide
-							v-for="(item, index) in cycle"
-							:key="item.title"
-							:style="{ width: index === cycleIndex ? '525px' : '289px' }"
-						>
-							<article class="cycle-card" :class="{ 'is-active': index === cycleIndex }">
-								<img v-if="index === cycleIndex" :src="workshop" :alt="item.title">
-								<p class="cycle-card__num">{{ item.num }}</p>
-								<span class="cycle-card__mark" aria-hidden="true">
-									<UiIcon name="develop" :size="23" />
-								</span>
-								<h3>{{ item.title }}</h3>
-								<p v-if="index === cycleIndex" class="cycle-card__text">{{ cycleText }}</p>
-								<svg v-if="index === cycleIndex" class="cycle-card__stroke" viewBox="0 0 525 615" preserveAspectRatio="none" aria-hidden="true">
-									<path d="M20 0H505L525 20V595L505 615H20L0 595V20L20 0Z" />
-								</svg>
-							</article>
-						</swiper-slide>
-					</swiper-container>
-				</ClientOnly>
-
-				<div class="cycle__progress">
-					<span>{{ cycleIndex + 1 }}/{{ cycle.length }}</span>
-					<div class="cycle__track">
-						<i :style="{ width: `${100 / cycle.length}%`, transform: `translateX(${cycleIndex * 100}%)` }"></i>
-					</div>
-				</div>
-				<div class="cycle__nav">
-					<button type="button" aria-label="Предыдущий цех" @click="cyclePrev"><UiIcon name="arrow-left" :size="20" /></button>
-					<button type="button" aria-label="Следующий цех" @click="cycleNext"><UiIcon name="arrow-right" :size="20" /></button>
-				</div>
-			</div>
-		</section>
+		<HomeCycleSection />
 
 		<HomeProductsSection />
 
 		<PartnersSection />
-		
+
 		<PartsSection />
 
 		<HomeFaqSection />
@@ -167,21 +121,9 @@
 </template>
 
 <script setup>
-import workshop from '~/assets/images/depart-img-1.jpg'
 import news1 from '~/assets/images/news/post-1.jpg'
 import news2 from '~/assets/images/news/post-2.jpg'
 import news3 from '~/assets/images/news/post-3.jpg'
-
-const cycleText = 'Продукция KKC широко используется в теплоэнергетике, портах, на цементных заводах, в угольных шахтах и металлургии, а также в лёгкой конвейерной отрасли.'
-
-const cycle = [
-	{ num: '01.', title: 'Конструкторский отдел' },
-	{ num: '02.', title: 'Цех заготовки материалов' },
-	{ num: '03.', title: 'Производственный цех' },
-	{ num: '04.', title: 'Цех проверки качества' },
-	{ num: '05.', title: 'Сборка и отгрузка' },
-	{ num: '06.', title: 'Ремонт и обслуживание' },
-]
 
 const news = [
 	{
@@ -207,9 +149,7 @@ const news = [
 	},
 ]
 
-const cycleSwiper = ref(null)
 const newsSwiper = ref(null)
-const cycleIndex = ref(1)
 const newsIndex = ref(0)
 
 function bootSwiper(el, options) {
@@ -220,13 +160,6 @@ function bootSwiper(el, options) {
 
 onMounted(async () => {
 	await nextTick()
-
-	bootSwiper(cycleSwiper.value, {
-		slidesPerView: 'auto',
-		spaceBetween: 16,
-		speed: 650,
-		watchOverflow: true,
-	})
 
 	bootSwiper(newsSwiper.value, {
 		slidesPerView: 1,
@@ -252,9 +185,6 @@ onMounted(async () => {
 			newsIndex.value = newsEl.swiper.activeIndex
 		})
 	}
-
-	await nextTick()
-	cycleSwiper.value?.swiper?.update()
 })
 
 function newsPrev() {
@@ -262,21 +192,5 @@ function newsPrev() {
 }
 function newsNext() {
 	newsSwiper.value?.swiper?.slideNext()
-}
-async function moveCycle(step) {
-	const next = cycleIndex.value + step
-	if (next < 0 || next >= cycle.length) return
-	cycleIndex.value = next
-	await nextTick()
-	const swiper = cycleSwiper.value?.swiper
-	if (!swiper) return
-	swiper.update()
-	swiper.slideTo(Math.max(0, next - 1), 650)
-}
-function cyclePrev() {
-	moveCycle(-1)
-}
-function cycleNext() {
-	moveCycle(1)
 }
 </script>
