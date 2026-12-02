@@ -1,0 +1,128 @@
+.mission {
+	padding: 80px 0 100px;
+}
+
+.mission__inner {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+}
+
+.mission__word {
+	font-family: $mainFont;
+	font-size: 160px;
+	line-height: 0.9;
+	text-transform: uppercase;
+	position: absolute;
+	left: -108px;
+	color: $red1;
+}
+
+.mission__text {
+	max-width: 861px;
+	padding-top: 8px;
+	font-family: $textFont;
+	font-size: 22px;
+	line-height: 30px;
+	color: $textMuted;
+}
+
+@media only screen and (max-width: 1480px) {
+	.mission {
+		padding: 70px 0 90px;
+	}
+
+	.mission__word {
+		font-size: 130px;
+		left: -80px;
+	}
+
+	.mission__text {
+		max-width: 740px;
+		font-size: 20px;
+		line-height: 28px;
+	}
+}
+
+@media only screen and (max-width: 1250px) {
+	.mission {
+		padding: 60px 0 80px;
+	}
+
+	.mission__word {
+		font-size: 100px;
+		left: -40px;
+	}
+
+	.mission__text {
+		max-width: 580px;
+		font-size: 18px;
+		line-height: 26px;
+	}
+}
+
+@media only screen and (max-width: 980px) {
+	.mission {
+		padding: 50px 0 70px;
+	}
+
+	.mission__inner {
+		justify-content: flex-start;
+		padding-top: 70px;
+	}
+
+	.mission__word {
+		font-size: 80px;
+		left: 0;
+		top: 0;
+	}
+
+	.mission__text {
+		max-width: 100%;
+		font-size: 17px;
+		line-height: 24px;
+	}
+}
+
+@media only screen and (max-width: 750px) {
+	.mission {
+		padding: 50px 0;
+	}
+
+	.mission__inner {
+		flex-direction: column;
+		align-items: flex-start;
+		padding-top: 0;
+	}
+
+	.mission__word {
+		position: relative;
+		left: auto;
+		top: auto;
+		margin-bottom: 16px;
+		font-size: 64px;
+		line-height: 1;
+	}
+
+	.mission__text {
+		max-width: 100%;
+		padding-top: 0;
+		font-size: 16px;
+		line-height: 1.4;
+	}
+}
+
+@media only screen and (max-width: 400px) {
+
+
+	.mission__word {
+		font-size: 48px;
+		margin-bottom: 12px;
+	}
+
+	.mission__text {
+		font-size: 15px;
+		line-height: 1.4;
+	}
+}
