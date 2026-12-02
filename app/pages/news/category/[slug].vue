@@ -1,5 +1,5 @@
 <template>
-	<main class="news-page">
+	<main class="main">
 		<section class="news-catalog">
 			<div class="news-catalog__line" aria-hidden="true"></div>
 			<div class="container">

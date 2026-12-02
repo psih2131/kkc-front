@@ -1,5 +1,5 @@
 <template>
-	<main class="news-page">
+	<main class="main">
 		<article class="news-post">
 			<div class="news-post__line" aria-hidden="true"></div>
 			<div class="container">
