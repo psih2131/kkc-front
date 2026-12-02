@@ -4,58 +4,7 @@
 
 		<HomeMissionSection />
 
-		<section class="about" id="about">
-			<div class="about__decor" aria-hidden="true">
-				<div class="about__line about__line--top"></div>
-				<div class="about__line about__line--bottom"></div>
-				<div class="about__rail" style="--x: 1052px; --h: 123px; --top: 0"></div>
-				<div class="about__rail" style="--x: 1058px; --h: 120px; --top: auto"></div>
-				<div class="about__rail" style="--x: 1735px"></div>
-				<div class="about__rail" style="--x: 1790px"></div>
-				<div class="about__rail" style="--x: 1843px"></div>
-				<i class="about__dot" style="--x: 1052px; --y: 0"></i>
-				<i class="about__dot" style="--x: 1058px; --y: 100%"></i>
-				<i class="about__dot" style="--x: 1735px; --y: 0"></i>
-				<i class="about__dot" style="--x: 1790px; --y: 0"></i>
-				<i class="about__dot" style="--x: 1843px; --y: 0"></i>
-				<i class="about__dot" style="--x: 1735px; --y: 100%"></i>
-				<i class="about__dot" style="--x: 1790px; --y: 100%"></i>
-				<i class="about__dot" style="--x: 1843px; --y: 100%"></i>
-			</div>
-			<div class="container about__grid">
-				<div class="about__copy">
-					<h2>Производим конвейерное оборудование для крупнейших предприятий России и СНГ</h2>
-					<div class="about__rule"></div>
-					<p>Наши производственные мощности позволяют реализовывать проекты любой сложности для предприятий горнодобывающей и перерабатывающей промышленности.</p>
-					<div class="about__stats">
-						<div class="about__stat about__stat--red">
-							<b>11000 м²</b>
-							<span>Площадь производственных мощьностей</span>
-						</div>
-						<div class="about__stat">
-							<b>1000+</b>
-							<span>Реализованных проектов</span>
-						</div>
-					</div>
-				</div>
-				<div class="about__photos">
-					<img class="about__photo about__photo--main" src="~/assets/images/home-about-1.jpg" alt="Производственный цех">
-					<div class="about__side">
-						<ol class="about__steps">
-							<li><b>01</b> Разработка тех решений</li>
-							<li><b>02</b> Производство всех компонентов</li>
-							<li><b>03</b> Сборка и отгрузка продукции</li>
-							<li><b>04</b> Ремонт и обслуживание</li>
-						</ol>
-						<div class="about__shot">
-							<div class="about__bridge"></div>
-							<img class="about__photo about__photo--side" src="~/assets/images/home-about-2.jpg" alt="Конвейер на карьере">
-							<span class="about__next" aria-hidden="true"><UiIcon name="arrow-right" :size="22" /></span>
-						</div>
-					</div>
-				</div>
-			</div>
-		</section>
+		<HomeAboutSection />
 
 		<HomeCycleSection />
 
