@@ -114,6 +114,41 @@
 	}
 }
 
+.contacts__phones {
+	p {
+		margin: 0;
+		color: $red1;
+		font-family: $textFont;
+		font-weight: 500;
+		font-size: 25px;
+		line-height: 1.15;
+
+		& + p {
+			margin-top: 6px;
+		}
+	}
+
+	a {
+		font-family: $textFont;
+		color: inherit;
+		transition: color ease 0.2s;
+
+		&:hover {
+			color: $dark1;
+		}
+	}
+
+	span {
+		color: $dark1;
+		font-size: 16px;
+		font-weight: 500;
+	}
+
+	p:last-child span {
+		color: $textMuted;
+	}
+}
+
 .contacts__cell > p:not(.contacts__label) {
 	font-family: $textFont;
 	font-weight: 400;
@@ -168,7 +203,8 @@
 	.contacts__top{
 		gap: 30px 50px;
 	}
-	.contacts__cell > a{
+	.contacts__cell > a,
+	.contacts__phones p {
 		font-size: 18px;
 	}
 	.contacts__cell > p:not(.contacts__label){
@@ -308,7 +344,8 @@
 			border-bottom: 0;
 		}
 	}
-	.contacts__cell > a{
+	.contacts__cell > a,
+	.contacts__phones p {
 		font-size: 22px;
 	}
 	.contacts__label{

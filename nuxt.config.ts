@@ -1,10 +1,21 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  modules: ['nuxt-swiper', '@pinia/nuxt', '@nuxtjs/sitemap'],
+  modules: [
+    'nuxt-swiper', 
+    '@pinia/nuxt', 
+    '@nuxtjs/sitemap', 
+    'vue-yandex-maps/nuxt'
+  ],
+  yandexMaps: {
+    apikey: 'c2473aeb-08e4-4576-b19d-0224e4a9c6fc',
+  },
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
 
-  css: ['~/assets/scss/main.scss'],
+  css: [
+    '~/assets/scss/main.scss',
+    'vue-yandex-maps/css',
+  ],
   ssr: true,
 
   components: [
