@@ -1,7 +1,7 @@
 import post1 from '~/assets/images/news/post-1.jpg'
 import post2 from '~/assets/images/news/post-2.jpg'
 import post3 from '~/assets/images/news/post-3.jpg'
-import heroImg from '~/assets/images/gallery/ceh-1.jpg'
+import heroImg from '~/assets/images/bg-image/home-hero-img.jpg'
 
 export const newsCategories = [
 	{ slug: 'meropriyatiya', label: 'Мероприятия' },

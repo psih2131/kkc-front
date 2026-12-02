@@ -3,9 +3,11 @@
 		<article class="news-post">
 			<div class="news-post__line" aria-hidden="true"></div>
 			<div class="container">
-				<p class="news-post__crumb">
+				<p class="news-catalog__crumb news-post__crumb">
 					<NuxtLink to="/">Главная</NuxtLink> -
-					<NuxtLink to="/news">Новости</NuxtLink>
+					<NuxtLink to="/news">Новости</NuxtLink> -
+					<span class="news-post__crumb-current news-post__crumb-current--full">{{ post.title }}</span>
+					<span class="news-post__crumb-current news-post__crumb-current--short">{{ shortTitle }}</span>
 				</p>
 
 				<p class="news-post__date">{{ post.date }}</p>
@@ -71,26 +73,55 @@
 					</NuxtLink>
 				</div>
 
-				<NuxtLink class="product-btn news-post__back" to="/news">
-					Вернутся ко всем постам
-					<UiIcon name="enter" :size="24" />
-				</NuxtLink>
+				<div class="news-post__back">
+					<ProductBtn text="Вернуться ко всем постам" to="/news" />
+				</div>
 			</div>
 		</article>
 
 		<section class="news-related">
 			<div class="container">
 				<h2>Похожие новости</h2>
-				<div class="news-related__grid">
-					<HomeNewsCard
-						v-for="item in related"
-						:key="item.slug"
-						:title="item.cardTitle"
-						:text="item.excerpt"
-						:image="item.image"
-						:tag="item.tag"
-						:to="`/news/${item.slug}`"
-					/>
+				<div class="news-related__slider">
+					<ClientOnly>
+						<swiper-container ref="relatedSwiper" class="news-related__swiper" :init="false">
+							<swiper-slide v-for="item in related" :key="item.slug">
+								<HomeNewsCard
+									:title="item.cardTitle"
+									:text="item.excerpt"
+									:image="item.image"
+									:tag="item.tag"
+									:to="`/news/${item.slug}`"
+								/>
+							</swiper-slide>
+						</swiper-container>
+					</ClientOnly>
+
+					<div class="news-related__controls">
+						<button
+							type="button"
+							class="news-related__nav news-related__nav--prev"
+							aria-label="Предыдущая новость"
+							@click="relatedPrev"
+						>
+							<UiIcon name="arrow-left" :size="20" />
+						</button>
+						<div class="news-related__segments" aria-hidden="true">
+							<i
+								v-for="(item, index) in related"
+								:key="item.slug"
+								:class="{ 'is-active': relatedIndex === index }"
+							/>
+						</div>
+						<button
+							type="button"
+							class="news-related__nav news-related__nav--next"
+							aria-label="Следующая новость"
+							@click="relatedNext"
+						>
+							<UiIcon name="arrow-right" :size="20" />
+						</button>
+					</div>
 				</div>
 			</div>
 		</section>
@@ -108,10 +139,60 @@ if (!post) {
 }
 
 const related = getRelatedPosts(post.slug)
+const relatedSwiper = ref(null)
+const relatedIndex = ref(0)
+
+const shortTitle = computed(() => {
+	const title = post.title || ''
+	return title.length > 25 ? `${title.slice(0, 25)}...` : title
+})
 
 function tagLink(label) {
 	const found = newsCategories.find(item => item.label === label)
 	return found ? `/news/category/${found.slug}` : '/news'
+}
+
+function bootSwiper(el, options) {
+	if (!el) return
+	Object.assign(el, options)
+	el.initialize()
+}
+
+onMounted(async () => {
+	await nextTick()
+
+	bootSwiper(relatedSwiper.value, {
+		slidesPerView: 1,
+		spaceBetween: 16,
+		speed: 600,
+		watchOverflow: true,
+		breakpoints: {
+			601: {
+				slidesPerView: 2,
+				spaceBetween: 16,
+			},
+			981: {
+				slidesPerView: 3,
+				spaceBetween: 21,
+			},
+		},
+	})
+
+	const el = relatedSwiper.value
+	if (el?.swiper) {
+		relatedIndex.value = el.swiper.activeIndex
+		el.swiper.on('slideChange', () => {
+			relatedIndex.value = el.swiper.activeIndex
+		})
+	}
+})
+
+function relatedPrev() {
+	relatedSwiper.value?.swiper?.slidePrev()
+}
+
+function relatedNext() {
+	relatedSwiper.value?.swiper?.slideNext()
 }
 
 useSeoMeta({

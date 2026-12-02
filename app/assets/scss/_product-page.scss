@@ -13,10 +13,55 @@
 	line-height: 1;
 	white-space: nowrap;
 	@include chamfer-tl-br(5px, 10px);
+
+	.ui-icon {
+		flex: 0 0 auto;
+	}
 }
 
 .product-btn--dark {
 	background: $btnDark;
+}
+
+.product-btn__label {
+	position: relative;
+	display: block;
+	white-space: nowrap;
+}
+
+.product-btn__ghost {
+	opacity: 0;
+	pointer-events: none;
+}
+
+.product-btn__live {
+	position: absolute;
+	top: 0;
+	left: 0;
+	white-space: nowrap;
+}
+
+@media only screen and (max-width: 980px) {
+	.product-btn {
+		width: 100%;
+		min-width: 0;
+		height: 54px;
+		gap: 12px;
+		padding: 0 18px 0 20px;
+		font-size: 15px;
+
+		.ui-icon,
+		svg {
+			width: 20px;
+			height: 20px;
+		}
+	}
+}
+
+@media only screen and (max-width: 750px) {
+	.product-btn {
+		height: 50px;
+	}
 }
 
 .product-hero {
