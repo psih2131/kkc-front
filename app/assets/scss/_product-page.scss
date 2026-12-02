@@ -23,6 +23,20 @@
 	background: $btnDark;
 }
 
+.download-btn {
+	svg {
+		display: block;
+		flex: 0 0 auto;
+		transition: transform 0.2s ease;
+	}
+
+	@media (hover: hover) {
+		&:hover svg {
+			transform: scale(1.12);
+		}
+	}
+}
+
 .product-btn__label {
 	position: relative;
 	display: block;
@@ -62,275 +76,6 @@
 	.product-btn {
 		height: 50px;
 	}
-}
-
-.product-hero {
-	position: relative;
-	padding: 80px 0 70px;
-}
-
-.product-hero__decor {
-	position: absolute;
-	inset: 0;
-	z-index: 1;
-	pointer-events: none;
-}
-
-.product-hero__line {
-	position: absolute;
-	left: 0;
-	height: 1px;
-	background: $line;
-}
-
-.product-hero__line--top {
-	top: 0;
-	right: 0;
-}
-
-.product-hero__line--mid {
-	top: 81px;
-	width: calc(50% - 960px + 1181px);
-}
-
-.product-hero__rail {
-	position: absolute;
-	top: 0;
-	bottom: 0;
-	left: calc(50% - 960px + var(--x));
-	width: 1px;
-	background: $line;
-}
-
-.product-hero__dot {
-	position: absolute;
-	left: calc(50% - 960px + var(--x));
-	top: var(--y);
-	width: 5px;
-	height: 5px;
-	border-radius: 50%;
-	background: $dark1;
-	transform: translate(-50%, -50%);
-}
-
-.product-hero__grid {
-	position: relative;
-	z-index: 2;
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) 485px;
-	gap: 40px;
-	align-items: center;
-}
-
-.product-hero__copy {
-	max-width: 714px;
-	h1 {
-		display: flex;
-		flex-direction: column;
-		align-items: flex-start;
-		font-family: $mainFont;
-		font-weight: 500;
-		font-size: 45px;
-		line-height: 1.12;
-		text-transform: uppercase;
-		color: $dark1;
-	}
-
-	p {
-		max-width: 551px;
-		margin-top: 24px;
-		font-family: $textFont;
-		font-size: 20px;
-		line-height: 1.3;
-		color: rgba(58, 58, 56, 0.79);
-	}
-
-}
-
-.product-hero__accent {
-	display: inline-flex;
-	align-items: center;
-	min-height: 63px;
-	margin: 4px 0;
-	padding: 0 18px;
-	font-size: 50px;
-	line-height: 1;
-	color: #fff;
-	background: $red1;
-	@include chamfer-tl-br(5px, 10px);
-}
-
-.product-hero__actions {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 30px;
-	margin-top: 48px;
-	.product-btn {
-		width: 229px;
-	}
-
-	.product-btn--dark {
-		width: 220px;
-	}
-
-}
-
-.product-hero__stage {
-	position: relative;
-	height: 558px;
-	padding: 30px 24px 24px;
-	background: $grey1;
-	@include chamfer-all(18px);
-}
-
-.product-hero__name {
-	position: relative;
-	z-index: 2;
-	font-family: $mainFont;
-	font-size: 31px;
-	line-height: 1;
-	color: $dark1;
-	b {
-		color: $red1;
-		font-weight: 400;
-	}
-
-}
-
-.product-hero__swiper {
-	display: block;
-	height: 390px;
-	margin-top: -20px;
-	img {
-		display: block;
-		width: 100%;
-		height: 390px;
-		object-fit: contain;
-		mix-blend-mode: multiply;
-	}
-
-}
-
-.product-hero__thumbs {
-	position: absolute;
-	right: 24px;
-	bottom: 24px;
-	left: 24px;
-	z-index: 2;
-	display: flex;
-	align-items: center;
-	gap: 15px;
-	button {
-		display: grid;
-		place-items: center;
-		width: 82px;
-		height: 82px;
-		padding: 8px;
-		background: transparent;
-		border: 1px solid #cecece;
-		@include chamfer-all(8px);
-		img {
-			width: 100%;
-			height: 100%;
-			object-fit: contain;
-			mix-blend-mode: multiply;
-		}
-
-		&.is-active {
-			background: $white1;
-			border-color: transparent;
-		}
-
-	}
-
-}
-
-.product-hero__next {
-	width: 55px !important;
-	height: 55px !important;
-	margin-left: auto;
-	padding: 0 !important;
-	color: $dark1;
-	background: $white1 !important;
-	border: 0 !important;
-	transition: background 0.2s ease, color 0.2s ease;
-	@include chamfer-tl-br(8px, 10px);
-	@media (hover: hover) {
-		&:hover {
-			color: #fff;
-			background: $red1 !important;
-		}
-
-	}
-
-}
-
-.product-hero__index {
-	position: absolute;
-	top: 80px;
-	left: calc(50% - 960px + 1685px);
-	z-index: 3;
-	display: flex;
-	gap: 10px;
-	a {
-		position: relative;
-		display: block;
-		width: 62px;
-		height: 560px;
-		color: $textMuted;
-		font-family: $textFont;
-		font-size: 18px;
-		line-height: 1.15;
-		text-align: center;
-		@include chamfer-all(12px);
-		span {
-			position: absolute;
-			top: 140px;
-			left: 50%;
-			writing-mode: vertical-rl;
-			transform: translateX(-50%);
-		}
-
-		b {
-			position: absolute;
-			bottom: 30px;
-			left: 50%;
-			font-family: $mainFont;
-			font-size: 18px;
-			font-weight: 400;
-			line-height: 1;
-			transform: translateX(-50%);
-		}
-
-	}
-
-	.is-specs {
-		color: $textMuted;
-		background: $grey1;
-		b {
-			color: #000;
-		}
-
-	}
-
-	.is-compare {
-		color: $dark1;
-		background: #cfcfcf;
-		b {
-			color: $red1;
-		}
-
-	}
-
-	.is-types {
-		color: #fff;
-		background: $red1;
-		b {
-			color: #fff;
-		}
-
-	}
-
 }
 
 .product-trust {
@@ -1013,15 +758,7 @@
 
 }
 
-@media (max-width: 1700px) {
-	.product-hero__index {
-		display: none;
-	}
-
-}
-
 @media (max-width: 1460px) {
-	.product-hero__decor,
 	.product-trust__rail,
 	.product-compare__rail,
 	.product-plant__rail,
@@ -1032,17 +769,12 @@
 }
 
 @media (max-width: 1240px) {
-	.product-hero__grid,
 	.product-trust__grid,
 	.product-specs__grid,
 	.product-compare__grid,
 	.product-types__layout,
 	.product-plant__head {
 		grid-template-columns: 1fr;
-	}
-
-	.product-hero__stage {
-		max-width: 485px;
 	}
 
 	.product-trust__cards {
@@ -1077,7 +809,6 @@
 }
 
 @media (max-width: 760px) {
-	.product-hero,
 	.product-trust,
 	.product-specs,
 	.product-compare,
@@ -1086,8 +817,6 @@
 		padding: 48px 0;
 	}
 
-	.product-hero__copy h1,
-	.product-hero__accent,
 	.product-trust__copy h2,
 	.product-specs__view h2,
 	.product-compare__grid h2,
@@ -1095,25 +824,6 @@
 	.product-plant__head h2 {
 		font-size: 30px;
 		line-height: 1.15;
-	}
-
-	.product-hero__accent {
-		min-height: 48px;
-	}
-
-	.product-hero__stage,
-	.product-hero__swiper,
-	.product-hero__swiper img {
-		height: auto;
-	}
-
-	.product-hero__stage {
-		height: auto;
-		padding-bottom: 120px;
-	}
-
-	.product-hero__swiper img {
-		height: 240px;
 	}
 
 	.product-trust__cards {
@@ -1138,27 +848,6 @@
 	.product-btn,
 	.product-btn--dark {
 		width: 100%;
-	}
-
-}
-
-.product-hero--wide .product-hero__copy {
-	max-width: 800px;
-}
-
-.product-hero--wide .product-hero__copy p {
-	max-width: 569px;
-}
-
-.product-hero--lg .product-hero__copy h1 {
-	font-size: 50px;
-}
-
-.product-hero__index .is-features {
-	color: $dark1;
-	background: #cfcfcf;
-	b {
-		color: $red1;
 	}
 
 }

@@ -1,5 +1,6 @@
 <template>
 	<NuxtLink
+		v-if="to"
 		class="product-btn"
 		:class="dark && 'product-btn--dark'"
 		:to="to"
@@ -15,6 +16,23 @@
 		</span>
 		<UiIcon :name="icon" :size="24" />
 	</NuxtLink>
+	<button
+		v-else
+		type="button"
+		class="product-btn"
+		:class="dark && 'product-btn--dark'"
+		:aria-label="text"
+		@mouseenter="scramble"
+		@mouseleave="scramble"
+		@focus="scramble"
+		@blur="scramble"
+	>
+		<span class="product-btn__label">
+			<span class="product-btn__ghost">{{ text }}</span>
+			<span class="product-btn__live">{{ display }}</span>
+		</span>
+		<UiIcon :name="icon" :size="24" />
+	</button>
 </template>
 
 <script setup>
@@ -25,7 +43,7 @@ const props = defineProps({
 	},
 	to: {
 		type: [String, Object],
-		required: true,
+		default: null,
 	},
 	icon: {
 		type: String,

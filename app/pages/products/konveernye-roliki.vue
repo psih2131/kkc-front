@@ -1,5 +1,5 @@
 <template>
-	<main class="product-page">
+	<main class="main">
 		<ProductHero :data="hero" />
 		<ProductTrust :data="trust" />
 		<ProductSpecs :data="specs" />
