@@ -18,7 +18,7 @@
 	background: $pageBg;
 	left: 0;
 	width: 40%;
-	bottom: 0;
+	bottom: -1px;
 	@include chamfer-tr-bl(54px, 1px);
 }
 .product-specs__wrapper{
@@ -513,5 +513,13 @@
 }
 
 @media only screen and (max-width: 400px) {
-
+	.product-specs__value{
+		font-size: 20px;
+	}
+	.product-specs__value small{
+		font-size: 20px;
+	}
+	.product-specs__label{
+		font-size: 14px;
+	}
 }
