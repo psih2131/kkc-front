@@ -67,11 +67,11 @@ const specs = {
 	image: cutaway,
 	imageAlt: 'Конструкция ролика 2RS',
 	hots: [
-		{ left: '24%', top: '32%' },
-		{ left: '47%', top: '41%' },
-		{ left: '2%', top: '55%' },
+		{ left: '12%', top: '58%', label: 'Ось' },
+		{ left: '30%', top: '36%', label: 'Лабиринтное уплотнение' },
+		{ left: '46%', top: '48%', label: 'Подшипник 2RS' },
+		{ left: '62%', top: '60%', label: 'Стальной корпус' },
 	],
-	pillLabel: 'Стальной корпус',
 }
 
 const types = {
