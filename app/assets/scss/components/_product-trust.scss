@@ -188,7 +188,8 @@
 	.product-trust__copy h2{
 		font-size: 36px;
 	}
-	.product-trust__card p{
+	.product-trust__card p,
+	.product-trust__card--accent b {
 		font-size: 32px;
 	}
 	.product-trust__card{
@@ -245,7 +246,8 @@
 
 		@include chamfer-tl-br(10px, 15px);
 	}
-	.product-trust__card p{
+	.product-trust__card p,
+	.product-trust__card--accent b {
 		font-size: 28px;
 	}
 	.product-trust__card span{
