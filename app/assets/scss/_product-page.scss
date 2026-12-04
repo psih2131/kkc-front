@@ -97,6 +97,17 @@
 	.product-compare__rail {
 		display: none;
 	}
+	.role-roller-page{
+		.product-hero__accent{
+			font-size: 40px;
+		}
+		.product-trust__card p{
+			font-size: 30px;
+		}
+		.product-trust__card{
+			padding: 20px;
+		}
+	}
 }
 
 @media (max-width: 1250px) {
@@ -119,6 +130,36 @@
 			font-size: 15px;
 		}
 	}
+
+
+
+
+	.role-roller-page{
+		.product-hero__copy h1{
+			font-size: 34px;
+		}
+		.product-hero__accent{
+			font-size: 32px;
+			padding: 5px 10px;
+			height: auto;
+			min-height: auto;
+		}
+		.product-trust__card p{
+			font-size: 30px;
+		}
+		.product-trust__card{
+			padding: 20px;
+		}
+
+		.product-trust__card:first-child{
+			p{
+				font-size: 22px;
+			}
+		}
+		.product-trust__card span{
+			font-size: 16px;
+		}
+	}
 }
 
 @media only screen and (max-width: 980px) {
@@ -127,6 +168,18 @@
 			font-size: 32px;
 		}
 	}
+
+
+	.role-roller-page{
+		.product-hero__copy h1{
+			font-size: 32px;
+		}
+		.product-trust__card p{
+			font-size: 30px;
+		}
+
+	}
+
 }
 
 
@@ -152,6 +205,30 @@
 			padding: 4px 6px;
 		}
 	}
+
+
+	.role-roller-page {
+		.product-hero__copy {
+			h1{
+				font-size: 28px;
+			}
+			.product-hero__accent{
+				font-size: 22px;
+				padding: 4px 6px;
+				
+			}
+		}
+
+		.product-hero__name{
+			font-size: 22px;
+		}
+		.product-trust__card:first-child{
+			p{
+				line-height: 1.1;
+				font-size: 24px;
+			}
+		}
+	}
 }
 
 
@@ -165,5 +242,40 @@
 		.product-hero__copy h1{
 			font-size: 26pxgi;
 		}
+	}
+}
+
+@media only screen and (max-width: 380px) {
+	.role-roller-page {
+		.product-hero__copy {
+			h1{
+				font-size: 25px;
+			}
+			.product-hero__accent{
+				font-size: 21px;
+				padding: 4px 6px;
+				
+			}
+		}
+
+		.product-hero__name{
+			font-size: 20px;
+		}
+	}
+}
+
+@media only screen and (max-width: 370px) {
+	.role-roller-page {
+		.product-hero__copy {
+			h1{
+				font-size: 24px;
+			}
+			.product-hero__accent{
+				font-size: 20px;
+				padding: 4px 6px;
+				
+			}
+		}
+
 	}
 }
