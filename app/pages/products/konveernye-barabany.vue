@@ -1,5 +1,5 @@
 <template>
-	<main class="product-page">
+	<main class="main conveyer-baraban-page">
 		<ProductHero :data="hero" />
 		<ProductTrust :data="trust" />
 		<ProductSpecs :data="specs" />
@@ -15,6 +15,7 @@
 import slide1 from '~/assets/images/products/baraban/hero-slider-img.png'
 import slide2 from '~/assets/images/products/baraban/characteristik-img.png'
 import slide3 from '~/assets/images/products/baraban/features.png'
+import slide4 from '~/assets/images/products/pr-cart-2.png'
 import type1 from '~/assets/images/products/baraban/features.png'
 import type2 from '~/assets/images/products/baraban/characteristik-img.png'
 import type3 from '~/assets/images/products/baraban/hero-slider-img.png'
@@ -29,7 +30,7 @@ const hero = {
 	text: 'Усиленная конструкция конвейерных барабанов обеспечивает надёжную работу под высокими нагрузками и в тяжёлых условиях эксплуатации. Прочная обечайка, усиленные элементы и надёжные узлы крепления повышают устойчивость к деформациям, продлевают срок службы оборудования и снижают затраты на обслуживание',
 	name: 'Барабан',
 	imageAlt: 'Конвеерный барабан',
-	slides: [slide1, slide2, slide3],
+	slides: [slide1, slide2, slide3, slide4],
 	tabs: [
 		{ href: '#specs', label: 'Технические характеристики', num: '01', tone: 'specs' },
 		{ href: '#features', label: 'Особенности конструктива', num: '02', tone: 'features' },

@@ -763,6 +763,9 @@
 	.product-hero__thumb {
 		@include chamfer-tr-bl(5px, 10px);
 	}
+	.product-hero__copy h1{
+		width: 100%;
+	}
 }
 
 @media only screen and (max-width: 400px) {
