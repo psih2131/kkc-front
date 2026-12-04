@@ -10,6 +10,7 @@
 		id="specs"
 	>
 		<div class="product-specs__bar" aria-hidden="true"></div>
+		<div class="product-specs__line product-specs__line--bottom" aria-hidden="true"></div>
 		<div class="product-specs__wrapper">
 			<div class="container product-specs__grid">
 				<div class="product-specs__board">

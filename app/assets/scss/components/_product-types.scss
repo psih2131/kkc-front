@@ -32,6 +32,14 @@
 	display: none;
 }
 
+.product-types__rail--extra {
+	display: none;
+	top: -126px;
+	bottom: auto;
+	height: 126px;
+	left: calc(50% - 310px);
+}
+
 .product-types__dot {
 	position: absolute;
 	left: calc(50% - 960px + var(--x));
@@ -46,6 +54,12 @@
 
 .product-types__dot--rail {
 	left: calc(50% - 960px + 190px);
+}
+
+.product-types__dot--extra {
+	display: none;
+	top: 0;
+	left: calc(50% - 310px);
 }
 
 .product-types__dot--rail-right {
@@ -293,6 +307,11 @@
 		width: calc(100% - 370px - 30px);
 	}
 
+	.kovsh-page .product-types__rail--extra,
+	.kovsh-page .product-types__dot--extra {
+		left: calc(50% - 300px);
+	}
+
 	.product-type__card {
 		background-size: 1px 100%, 1px 100%, 100% 1px, 100% 1px;
 		background-position: 6.9% 0, 92.76% 0, 0 83px, 0 334px;
@@ -482,6 +501,15 @@
 	.product-types__dot--rail {
 		left: calc(50% - 360px - 30px);
 	}
+
+	.kovsh-page .product-types__rail--extra{
+		left: calc(50% - 200px);
+		height: 113px;
+		top: -113px;
+	}
+	.kovsh-page .product-types__dot--extra {
+		left: calc(50% - 200px);
+	}
 }
 
 @media only screen and (max-width: 750px) {
@@ -582,11 +610,28 @@
 		transform: translate(50%, -50%);
 	}
 
-	.product-types__dot:not(.product-types__dot--rail):not(.product-types__dot--rail-right) {
+	.product-types__dot:not(.product-types__dot--rail):not(.product-types__dot--rail-right):not(.product-types__dot--extra) {
 		display: none;
 	}
-}
 
+	.kovsh-page .product-types__rail--extra{
+		left: calc(50% - 200px);
+		height: 80px;
+		top: -80px;
+	}
+	.kovsh-page .product-types__dot--extra {
+		left: calc(50% - 200px);
+	}
+	.kovsh-page .product-types{
+		margin-top: 50px;
+	}
+}
+@media only screen and (max-width: 500px) {
+	.kovsh-page .product-types__rail--extra,
+	.kovsh-page .product-types__dot--extra {
+		left: 30px;
+	}
+}
 @media only screen and (max-width: 400px) {
 	.product-types__rail,
 	.product-types__dot--rail {
@@ -597,5 +642,10 @@
 	.product-types__dot--rail-right {
 		left: auto;
 		right: 20px;
+	}
+
+	.kovsh-page .product-types__rail--extra,
+	.kovsh-page .product-types__dot--extra {
+		left: 20px;
 	}
 }

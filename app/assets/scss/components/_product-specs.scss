@@ -3,6 +3,16 @@
 	
 }
 
+.product-specs__line--bottom {
+	display: none;
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 1px;
+	background: $line;
+}
+
 .product-specs__bar {
 	position: absolute;
 	top: -51px;

@@ -1,6 +1,7 @@
 <template>
 	<section class="contacts" id="contacts">
 		<div class="contacts__cap" aria-hidden="true"></div>
+		<div class="contacts__line contacts__line--bottom" aria-hidden="true"></div>
 		<div class="container">
 			<div class="contacts__top">
 				<div class="contacts__offer">

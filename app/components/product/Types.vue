@@ -2,6 +2,8 @@
 	<section class="product-types" id="types">
 		<div class="product-types__line product-types__line--top" aria-hidden="true"></div>
 		<div class="product-types__rail" aria-hidden="true"></div>
+		<div class="product-types__rail product-types__rail--extra" aria-hidden="true"></div>
+		<i class="product-types__dot product-types__dot--extra" aria-hidden="true"></i>
 		<div class="product-types__rail product-types__rail--right" aria-hidden="true"></div>
 		<i class="product-types__dot product-types__dot--rail" style="--y: 0" aria-hidden="true"></i>
 		<i class="product-types__dot product-types__dot--rail" style="--y: 100%" aria-hidden="true"></i>

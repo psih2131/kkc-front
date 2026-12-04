@@ -26,6 +26,13 @@
 	width: calc(50% - 960px + 1181px);
 }
 
+.product-hero__line--bottom {
+	display: none;
+	top: auto;
+	right: 0;
+	bottom: 0;
+}
+
 .product-hero__rail {
 	position: absolute;
 	top: 0;

@@ -3,6 +3,7 @@
 		<div class="product-hero__decor" aria-hidden="true">
 			<div class="product-hero__line product-hero__line--top"></div>
 			<div class="product-hero__line product-hero__line--mid"></div>
+			<div class="product-hero__line product-hero__line--bottom"></div>
 			<div class="product-hero__rail product-hero__rail--165"></div>
 			<div class="product-hero__rail product-hero__rail--1180"></div>
 			<div class="product-hero__rail product-hero__rail--1680"></div>

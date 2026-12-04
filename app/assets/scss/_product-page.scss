@@ -93,6 +93,36 @@
 		calc(50% - 960px + 1838px) 0;
 }
 
+
+.kovsh-page{
+	.product-hero{
+		margin-bottom: 124px;
+	}
+	.product-hero{
+		.product-hero__line--bottom,
+		.product-specs__line--bottom,
+		.contacts__line--bottom,
+		.product-plant__line--bottom {
+			display: block;
+		}
+	}
+	
+
+	.product-types{
+		margin-top: 73px;
+	}
+
+	.product-types__rail--extra,
+	.product-types__dot--extra {
+		display: block;
+	}
+	.product-types__line--bottom{
+		display: none;
+	}
+	.product-types__dot--rail{
+		display: none;
+	}
+}
 @media (max-width: 1460px) {
 	.product-compare__rail {
 		display: none;
@@ -160,6 +190,24 @@
 			font-size: 16px;
 		}
 	}
+
+
+	.kovsh-page{
+		.product-hero__accent{
+			font-size: 36px;
+			padding: 5px 10px;
+			line-height: 1.1;
+			min-height: 0;
+		}
+	}
+
+
+	.kovsh-page{
+		.product-hero{
+			margin-bottom: 100px;
+		}
+
+	}
 }
 
 @media only screen and (max-width: 980px) {
@@ -178,6 +226,12 @@
 			font-size: 30px;
 		}
 
+	}
+
+	.kovsh-page{
+		.product-hero__accent{
+			font-size: 32px;
+		}
 	}
 
 }
@@ -229,9 +283,35 @@
 			}
 		}
 	}
+
+	.kovsh-page{
+
+		.product-hero__line--bottom{
+			display: none;
+		}
+		.product-hero{
+			margin-bottom: 40px;
+		}
+
+	}
+
+	.kovsh-page{
+		.product-hero__accent{
+			font-size: 28px;
+		}
+	}
 }
 
-
+@media only screen and (max-width: 450px) {
+	.kovsh-page{
+		h1{
+			font-size: 26px;
+		}
+		.product-hero__accent{
+			font-size: 26px;
+		}
+	}
+}
 @media only screen and (max-width: 400px) {
 	.conveyer-baraban-page{
 		.product-hero__accent{
@@ -246,6 +326,16 @@
 }
 
 @media only screen and (max-width: 380px) {
+
+	.kovsh-page{
+		h1{
+			font-size: 24px;
+		}
+		.product-hero__accent{
+			font-size: 24px;
+		}
+	}
+
 	.role-roller-page {
 		.product-hero__copy {
 			h1{

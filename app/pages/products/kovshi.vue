@@ -1,5 +1,5 @@
 <template>
-	<main class="product-page">
+	<main class="main kovsh-page">
 		<ProductHero :data="hero" />
 		<ProductSpecs :data="specs" />
 		<ProductTypes :data="types" />
