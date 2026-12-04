@@ -29,6 +29,17 @@
 			</div>
 			<div class="about-hero__stage">
 				<img :src="hero" alt="Производство ККС">
+				<img class="about-hero__logo" src="~/assets/images/logo-white.svg" alt="" width="141" height="55">
+				<div class="about-hero__frame" aria-hidden="true">
+					<div class="about-hero__frame-line about-hero__frame-line--top"></div>
+					<div class="about-hero__frame-line about-hero__frame-line--bottom"></div>
+					<div class="about-hero__frame-rail about-hero__frame-rail--left"></div>
+					<div class="about-hero__frame-rail about-hero__frame-rail--right"></div>
+					<i class="about-hero__frame-dot about-hero__frame-dot--tl"></i>
+					<i class="about-hero__frame-dot about-hero__frame-dot--tr"></i>
+					<i class="about-hero__frame-dot about-hero__frame-dot--bl"></i>
+					<i class="about-hero__frame-dot about-hero__frame-dot--br"></i>
+				</div>
 			</div>
 		</div>
 	</section>
