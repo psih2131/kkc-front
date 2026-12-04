@@ -78,220 +78,6 @@
 	}
 }
 
-.product-types {
-	position: relative;
-	padding: 80px 0 70px;
-}
-
-.product-types__line {
-	position: absolute;
-	left: 0;
-	right: 0;
-	height: 1px;
-	background: $line;
-}
-
-.product-types__line--top {
-	top: 0;
-}
-
-.product-types__line--bottom {
-	bottom: 0;
-}
-
-.product-types__rail {
-	position: absolute;
-	top: 0;
-	bottom: 0;
-	left: calc(50% - 960px + 190px);
-	width: 1px;
-	background: $line;
-}
-
-.product-types__dot {
-	position: absolute;
-	left: calc(50% - 960px + var(--x));
-	top: var(--y);
-	z-index: 2;
-	width: 5px;
-	height: 5px;
-	border-radius: 50%;
-	background: $dark1;
-	transform: translate(-50%, -50%);
-}
-
-.product-types__layout {
-	position: relative;
-	display: grid;
-	grid-template-columns: 510px 910px;
-	column-gap: 20px;
-	align-items: start;
-}
-
-.product-types__intro {
-	position: relative;
-	display: flex;
-	flex-direction: column;
-	min-height: 441px;
-	h2 {
-		max-width: 439px;
-		font-family: $textFont;
-		font-weight: 500;
-		font-size: 45px;
-		line-height: 49px;
-		text-transform: uppercase;
-		color: $dark1;
-	}
-
-	p {
-		width: 395px;
-		margin-top: 30px;
-		font-family: $textFont;
-		font-size: 18px;
-		line-height: 20px;
-		color: $dark2;
-		b {
-			font-weight: 400;
-			color: $dark1;
-		}
-
-	}
-
-	.product-btn {
-		position: absolute;
-		top: 373px;
-		left: 0;
-	}
-
-}
-
-.product-types__swiper {
-	display: block;
-	width: 910px;
-	overflow: hidden;
-}
-
-.product-types__nav {
-	position: absolute;
-	top: 197px;
-	left: calc(50% + 754px);
-	z-index: 2;
-	display: grid;
-	gap: 15px;
-	button {
-		display: grid;
-		place-items: center;
-		width: 55px;
-		height: 55px;
-		color: $dark1;
-		background: $grey1;
-		transition: background 0.2s ease, color 0.2s ease;
-		@include chamfer-tl-br(8px, 10px);
-		@media (hover: hover) {
-			&:hover {
-				color: #fff;
-				background: $red1;
-			}
-
-		}
-
-	}
-
-}
-
-.product-type {
-	width: 290px;
-	h3 {
-		position: absolute;
-		z-index: 2;
-		top: 23px;
-		left: 33px;
-		width: 227px;
-		font-family: $textFont;
-		font-size: 18px;
-		font-weight: 400;
-		line-height: 19px;
-		white-space: pre-line;
-		color: $dark1;
-	}
-
-	img {
-		position: absolute;
-		z-index: 1;
-		top: 132px;
-		left: 45px;
-		width: 200px;
-		height: 160px;
-		object-fit: contain;
-	}
-
-}
-
-.product-type__card {
-	position: relative;
-	width: 290px;
-	height: 356px;
-	overflow: hidden;
-	background-color: $grey1;
-	background-image:
-			linear-gradient(rgba(31, 31, 31, 0.15), rgba(31, 31, 31, 0.15)),
-			linear-gradient(rgba(31, 31, 31, 0.15), rgba(31, 31, 31, 0.15)),
-			linear-gradient(rgba(31, 31, 31, 0.15), rgba(31, 31, 31, 0.15)),
-			linear-gradient(rgba(31, 31, 31, 0.15), rgba(31, 31, 31, 0.15));
-	background-repeat: no-repeat;
-	background-size: 1px 356px, 1px 356px, 290px 1px, 290px 1px;
-	background-position: 20px 0, 269px 0, 0 83px, 0 334px;
-	@include chamfer-all(16px);
-	&::before {
-		content: "";
-		position: absolute;
-		z-index: 0;
-		top: 83px;
-		left: 21px;
-		width: 248px;
-		height: 251px;
-		background-image:
-				linear-gradient(to right, rgba(0, 0, 0, 0.1) 1px, transparent 1px),
-				linear-gradient(to bottom, rgba(0, 0, 0, 0.1) 1px, transparent 1px);
-		background-size: 5px 5px;
-		pointer-events: none;
-	}
-
-}
-
-.product-type__num {
-	position: absolute;
-	z-index: 2;
-	top: 10px;
-	right: 26px;
-	font-family: $mainFont;
-	font-size: 14px;
-	line-height: 1;
-	color: $line;
-}
-
-.product-type__meta {
-	display: flex;
-	align-items: flex-start;
-	width: 290px;
-	height: 74px;
-	margin-top: 10px;
-	padding: 19px 30px 0 33px;
-	background-color: $grey1;
-	background-image:
-			linear-gradient($line, $line),
-			linear-gradient($line, $line);
-	background-repeat: no-repeat;
-	background-size: 1px 74px, 1px 74px;
-	background-position: 20px 0, 269px 0;
-	font-family: $textFont;
-	font-size: 15px;
-	line-height: 19px;
-	white-space: pre-line;
-	color: $dark1;
-	@include chamfer-all(12px);
-}
-
 .product-page .parts {
 	background-image:
 		linear-gradient($line, $line),
@@ -447,21 +233,8 @@
 
 @media (max-width: 1240px) {
 	.product-compare__grid,
-	.product-types__layout,
 	.product-plant__head {
 		grid-template-columns: 1fr;
-	}
-
-	.product-types__intro {
-		min-height: 0;
-	}
-
-	.product-types__intro .product-btn {
-		margin-top: 28px;
-	}
-
-	.product-types__nav {
-		margin-top: 0;
 	}
 
 	.product-plant__split {
@@ -476,13 +249,11 @@
 
 @media (max-width: 760px) {
 	.product-compare,
-	.product-types,
 	.product-plant {
 		padding: 48px 0;
 	}
 
 	.product-compare__grid h2,
-	.product-types__intro h2,
 	.product-plant__head h2 {
 		font-size: 30px;
 		line-height: 1.15;
