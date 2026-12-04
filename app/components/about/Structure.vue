@@ -44,6 +44,9 @@
 							:key="item.id"
 							class="about-structure__panel"
 						>
+							<div class="about-structure__label-frame">
+								<h3 class="about-structure__label">{{ item.label }}</h3>
+							</div>
 							<div class="about-structure__photos">
 								<a
 									v-for="(photo, photoIndex) in item.photos"
