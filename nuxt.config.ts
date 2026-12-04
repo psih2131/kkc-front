@@ -27,6 +27,16 @@ export default defineNuxtConfig({
   app: {
     head: {
       viewport: 'width=device-width, initial-scale=1, maximum-scale=1',
+      link: [
+        { rel: 'icon', type: 'image/png', href: '/favicon-main.png' },
+      ],
+      script: [
+        {
+          key: 'kkc-intro',
+          innerHTML: `(function(){try{if(!sessionStorage.getItem('kkc-intro'))document.documentElement.classList.add('is-intro')}catch(e){}})()`,
+          tagPriority: 'critical',
+        },
+      ],
     },
   },
 

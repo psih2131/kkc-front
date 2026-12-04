@@ -1,0 +1,258 @@
+html.is-intro {
+	overflow: hidden;
+	background: $pageBg;
+}
+
+html.is-intro .app-wrapper {
+	opacity: 0;
+}
+
+html.is-intro.is-reveal .app-wrapper {
+	opacity: 1;
+	transition: opacity 0.65s ease;
+}
+
+.intro {
+	display: none;
+}
+
+html.is-intro .intro {
+	position: fixed;
+	inset: 0;
+	z-index: 950;
+	display: block;
+	pointer-events: auto;
+}
+
+.intro__sheet {
+	position: absolute;
+	inset: 0;
+	background: $pageBg;
+	transition: opacity 0.65s ease;
+}
+
+.intro.is-reveal .intro__sheet {
+	opacity: 0;
+}
+
+.intro__logo {
+	position: fixed;
+	z-index: 2;
+	left: 50%;
+	top: calc(50% - 36px);
+	width: min(160px, calc(100% - 80px));
+	height: auto;
+	transform: translate(-50%, -50%);
+	transform-origin: center center;
+	overflow: visible;
+	opacity: 0;
+	clip-path: inset(0 100% 0 0);
+}
+
+.intro__logo.is-placed {
+	animation: intro-wipe 0.8s cubic-bezier(0.76, 0, 0.24, 1) 0.05s both;
+}
+
+.intro__frame {
+	position: fixed;
+	z-index: 2;
+	top: calc(50% + 14px);
+	left: 50%;
+	width: min(640px, calc(100% - 28px));
+	height: 200px;
+	transform: translate(-50%, -50%);
+	pointer-events: none;
+	transition: opacity 0.3s ease;
+
+	i {
+		position: absolute;
+		width: 16px;
+		height: 16px;
+		opacity: 0;
+
+		&::before,
+		&::after {
+			content: "";
+			position: absolute;
+			background: rgba(231, 61, 61, 0.85);
+		}
+
+		&::before {
+			width: 100%;
+			height: 1px;
+		}
+
+		&::after {
+			width: 1px;
+			height: 100%;
+		}
+
+		&:nth-child(1) {
+			top: 0;
+			left: 0;
+			animation: intro-fade 0.4s ease 0.08s both;
+
+			&::before { top: 0; left: 0; }
+			&::after { top: 0; left: 0; }
+		}
+
+		&:nth-child(2) {
+			top: 0;
+			right: 0;
+			animation: intro-fade 0.4s ease 0.18s both;
+
+			&::before { top: 0; right: 0; }
+			&::after { top: 0; right: 0; }
+		}
+
+		&:nth-child(3) {
+			right: 0;
+			bottom: 0;
+			animation: intro-fade 0.4s ease 0.28s both;
+
+			&::before { right: 0; bottom: 0; }
+			&::after { right: 0; bottom: 0; }
+		}
+
+		&:nth-child(4) {
+			bottom: 0;
+			left: 0;
+			animation: intro-fade 0.4s ease 0.38s both;
+
+			&::before { bottom: 0; left: 0; }
+			&::after { bottom: 0; left: 0; }
+		}
+	}
+}
+
+.intro.is-fly .intro__frame {
+	opacity: 0;
+}
+
+.intro__rule {
+	position: fixed;
+	z-index: 2;
+	top: calc(50% + 18px);
+	left: 50%;
+	width: min(168px, 46vw);
+	height: 2px;
+	background: $red1;
+	transform: translateX(-50%) scaleX(0);
+	transform-origin: center;
+	animation: intro-rule 0.55s cubic-bezier(0.76, 0, 0.24, 1) 0.55s both;
+	transition: opacity 0.3s ease;
+}
+
+.intro__caption {
+	position: fixed;
+	top: calc(50% + 40px);
+	left: 50%;
+	z-index: 2;
+	width: max-content;
+	max-width: calc(100% - 48px);
+	margin: 0;
+	color: rgba(31, 31, 31, 0.78);
+	font-family: $mainFont;
+	font-size: 22px;
+	font-weight: 500;
+	line-height: 1.2;
+	text-align: center;
+	text-transform: uppercase;
+	transform: translateX(-50%);
+	transition: opacity 0.3s ease;
+}
+
+.intro.is-fly .intro__caption,
+.intro.is-fly .intro__rule {
+	opacity: 0;
+}
+
+.intro__word {
+	display: inline-block;
+	white-space: nowrap;
+}
+
+.intro__word + .intro__word {
+	margin-left: 0.38em;
+}
+
+.intro__char {
+	position: relative;
+	display: inline-block;
+}
+
+.intro__char + .intro__char {
+	margin-left: 0.08em;
+}
+
+.intro__char-ghost {
+	opacity: 0;
+	pointer-events: none;
+}
+
+.intro__char-live {
+	position: absolute;
+	top: 0;
+	left: 0;
+	color: rgba(31, 31, 31, 0.28);
+	white-space: nowrap;
+	transform: translateY(0.45em);
+	transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), color 0.28s ease;
+}
+
+.intro__char.is-set .intro__char-live {
+	color: rgba(31, 31, 31, 0.84);
+	transform: translateY(0);
+}
+
+.intro__char.is-fresh .intro__char-live {
+	color: $red1;
+}
+
+.intro__char.is-fresh .intro__char-live::after {
+	content: "";
+	position: absolute;
+	right: 0;
+	bottom: -4px;
+	left: 0;
+	height: 2px;
+	background: $red1;
+}
+
+@keyframes intro-wipe {
+	from {
+		opacity: 1;
+		clip-path: inset(0 100% 0 0);
+	}
+
+	to {
+		opacity: 1;
+		clip-path: inset(0 0 0 0);
+	}
+}
+
+@keyframes intro-fade {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+
+@keyframes intro-rule {
+	from { transform: translateX(-50%) scaleX(0); }
+	to { transform: translateX(-50%) scaleX(1); }
+}
+
+@media only screen and (max-width: 750px) {
+	.intro__caption {
+		font-size: 16px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html.is-intro .app-wrapper {
+		opacity: 1;
+	}
+
+	.intro {
+		display: none;
+	}
+}

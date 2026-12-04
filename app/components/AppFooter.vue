@@ -90,9 +90,9 @@
 				</div>
 				<nav class="app-footer__legal" aria-label="Документы">
 					<ul>
-						<li><NuxtLink to="/">Политика конфиденциальности</NuxtLink></li>
-						<li><NuxtLink to="/">Публичная оферта</NuxtLink></li>
-						<li><NuxtLink to="/">Куки</NuxtLink></li>
+						<li><NuxtLink to="/docs/privacy">Политика конфиденциальности</NuxtLink></li>
+						<li><NuxtLink to="/docs/personal-data">Обработка персональных данных</NuxtLink></li>
+						<li><NuxtLink to="/docs/cookies">Куки</NuxtLink></li>
 					</ul>
 				</nav>
 				<p class="app-footer__credit">Дизайн и разработка: <a href="https://kuzmich-agency.com/" target="_blank">kuzmich-agency</a></p>

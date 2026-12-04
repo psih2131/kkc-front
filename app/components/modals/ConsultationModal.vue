@@ -59,7 +59,7 @@
 
 				<label class="modal__consent">
 					<input v-model="form.consent" type="checkbox" name="consent">
-					<span>Согласен на обработку персональных данных</span>
+					<span>Согласен на <NuxtLink to="/docs/personal-data" @click.stop="modal.closeModal()">обработку персональных данных</NuxtLink></span>
 				</label>
 
 				<div class="modal__actions">

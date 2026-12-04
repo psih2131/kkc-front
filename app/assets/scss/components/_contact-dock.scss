@@ -1,0 +1,247 @@
+.contact-dock__shade {
+	position: fixed;
+	inset: 0;
+	z-index: 910;
+	padding: 0;
+	border: 0;
+	background: rgba(31, 31, 31, 0.34);
+	cursor: pointer;
+}
+
+.contact-dock-shade-enter-active,
+.contact-dock-shade-leave-active {
+	transition: opacity 0.28s ease;
+}
+
+.contact-dock-shade-enter-from,
+.contact-dock-shade-leave-to {
+	opacity: 0;
+}
+
+.contact-dock {
+	position: fixed;
+	right: 40px;
+	bottom: calc(40px + env(safe-area-inset-bottom, 0px));
+	z-index: 920;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 12px;
+	pointer-events: none;
+}
+
+.contact-dock__btn,
+.contact-dock__panel,
+.contact-dock__link {
+	pointer-events: auto;
+}
+
+.contact-dock__trigger {
+	position: relative;
+	width: 64px;
+	height: 64px;
+}
+
+.contact-dock__btn {
+	position: relative;
+	z-index: 1;
+	display: grid;
+	place-items: center;
+	width: 100%;
+	height: 100%;
+	padding: 0;
+	color: $white1;
+	background: $red1;
+	@include chamfer-tr-bl(5px, 12px);
+	transition: background 0.2s ease;
+
+	&:not(.is-open) {
+		animation: contact-dock-beat 4.8s ease-in-out infinite;
+	}
+
+	svg {
+		position: relative;
+		z-index: 1;
+		display: block;
+	}
+
+	&:hover {
+		background: $dark1;
+	}
+
+	&.is-open {
+		background: $red1;
+	}
+}
+
+.contact-dock__pulse {
+	position: absolute;
+	inset: 0;
+	background: rgba($red1, 0.55);
+	@include chamfer-tr-bl(5px, 12px);
+	animation: contact-dock-pulse 4.8s ease-out infinite;
+	pointer-events: none;
+}
+
+.contact-dock__pulse--late {
+	animation-delay: 0.7s;
+}
+
+.contact-dock__pulse.is-off {
+	animation: none;
+	opacity: 0;
+}
+
+.contact-dock__panel {
+	display: flex;
+	flex-direction: column;
+	width: 286px;
+	padding: 10px;
+	background: $white1;
+	color: $dark1;
+	border: 1px solid $line;
+	box-shadow: 0 16px 40px rgba(31, 31, 31, 0.12);
+	transform-origin: bottom right;
+	@include chamfer-tl-br(8px, 18px);
+}
+
+.contact-dock__link {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	min-height: 60px;
+	padding: 10px 12px;
+	color: $dark1;
+	transition: background 0.2s ease, color 0.2s ease;
+
+	&:hover {
+		background: $fog;
+		color: $dark1;
+
+		.contact-dock__icon {
+			color: $white1;
+			background: $red1;
+		}
+	}
+}
+
+.contact-dock__icon {
+	display: grid;
+	place-items: center;
+	flex: 0 0 42px;
+	width: 42px;
+	height: 42px;
+	color: $dark1;
+	background: $grey1;
+	transition: background 0.2s ease, color 0.2s ease;
+	@include chamfer-tr-bl(3px, 8px);
+
+	:deep(svg) {
+		display: block;
+	}
+}
+
+.contact-dock__meta {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	min-width: 0;
+}
+
+.contact-dock__label {
+	color: $textMuted;
+	font-family: $textFont;
+	font-size: 11px;
+	line-height: 1;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.contact-dock__value {
+	overflow: hidden;
+	color: $dark1;
+	font-family: $mainFont;
+	font-size: 16px;
+	line-height: 1.15;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.contact-dock-panel-enter-active,
+.contact-dock-panel-leave-active {
+	transition: opacity 0.22s ease, transform 0.28s ease;
+}
+
+.contact-dock-panel-enter-from,
+.contact-dock-panel-leave-to {
+	opacity: 0;
+	transform: translateY(14px) scale(0.96);
+}
+
+@keyframes contact-dock-beat {
+	0%,
+	14%,
+	100% {
+		transform: scale(1);
+	}
+
+	7% {
+		transform: scale(1.08);
+	}
+}
+
+@keyframes contact-dock-pulse {
+	0% {
+		transform: scale(1);
+		opacity: 0.9;
+	}
+
+	32% {
+		transform: scale(1.9);
+		opacity: 0;
+	}
+
+	100% {
+		transform: scale(1.9);
+		opacity: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.contact-dock__btn:not(.is-open),
+	.contact-dock__pulse {
+		animation: none;
+	}
+
+	.contact-dock__pulse {
+		opacity: 0;
+	}
+
+	.contact-dock-shade-enter-active,
+	.contact-dock-shade-leave-active,
+	.contact-dock-panel-enter-active,
+	.contact-dock-panel-leave-active {
+		transition: opacity 0.15s ease;
+	}
+
+	.contact-dock-panel-enter-from,
+	.contact-dock-panel-leave-to {
+		transform: none;
+	}
+}
+
+@media only screen and (max-width: 750px) {
+	.contact-dock {
+		right: 28px;
+		bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+	}
+
+	.contact-dock__trigger {
+		width: 56px;
+		height: 56px;
+	}
+
+	.contact-dock__panel {
+		width: min(286px, calc(100vw - 56px));
+	}
+}

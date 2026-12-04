@@ -1,0 +1,56 @@
+.route-loader {
+	position: fixed;
+	inset: 0;
+	z-index: 210;
+	display: grid;
+	place-items: center;
+	background: rgba(251, 249, 245, 0.78);
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transition: opacity 0.2s ease, visibility 0.2s ease;
+
+	&.is-on {
+		opacity: 1;
+		visibility: visible;
+		pointer-events: auto;
+	}
+}
+
+.route-loader__mark {
+	width: 56px;
+	height: 56px;
+}
+
+.route-loader__track,
+.route-loader__arc {
+	fill: none;
+	stroke-width: 2.5;
+}
+
+.route-loader__track {
+	stroke: $line;
+}
+
+.route-loader__arc {
+	stroke: $red1;
+	stroke-linecap: round;
+	stroke-dasharray: 28 86;
+	transform-origin: 24px 24px;
+}
+
+.route-loader.is-on .route-loader__arc {
+	animation: route-loader-spin 0.7s linear infinite;
+}
+
+@keyframes route-loader-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.route-loader.is-on .route-loader__arc {
+		animation: none;
+	}
+}

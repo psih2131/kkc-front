@@ -140,9 +140,18 @@
 	gap: 10px;
 	margin-left: 24px;
 	flex: 0 0 auto;
+	position: relative;
+	z-index: 5;
+}
+
+.app-header__action-slot {
+	position: relative;
+	z-index: 1;
 }
 
 .app-header__action {
+	position: relative;
+	z-index: 1;
 	display: grid;
 	place-items: center;
 	width: 55px;
@@ -153,6 +162,44 @@
 
 	svg{
 		display: block;
+	}
+}
+
+.app-header__action-text {
+	position: absolute;
+	top: 0;
+	right: 100%;
+	left: auto;
+	z-index: 0;
+	display: none;
+	justify-content: flex-end;
+	width: 0;
+	height: 100%;
+	overflow: hidden;
+	font-family: $textFont;
+	font-size: 16px;
+	transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+
+	span {
+		display: flex;
+		align-items: center;
+		height: 100%;
+		padding: 0 12px 0 18px;
+		font-weight: 400;
+		line-height: 1;
+		white-space: nowrap;
+		user-select: text;
+		cursor: text;
+	}
+}
+
+@media (min-width: 1251px) and (hover: hover) and (pointer: fine) {
+	.app-header__action-text {
+		display: flex;
+	}
+
+	.app-header__action-slot:hover .app-header__action-text {
+		width: var(--label);
 	}
 }
 
@@ -170,9 +217,23 @@
 	&:hover {
 		background: $dark1;
 		transition: all ease 0.2s;
-		
+	}
+
+	& + .app-header__action-text {
+		--label: calc(16ch + 30px);
+
+		span {
+			color: $white1;
+			background: $red1;
+			@include chamfer-tr-bl(0px, 10px);
+		}
 	}
 }
+
+.app-header__action-slot:hover .app-header__action--call + .app-header__action-text span {
+	background: $dark1;
+}
+
 
 .app-header__action--mail {
 	@include chamfer-tl-br(5px, 10px);
@@ -180,7 +241,27 @@
 	&:hover {
 		background: $grey2;
 		transition: all ease 0.2s;
-	
+	}
+
+	& + .app-header__action-text {
+		--label: calc(18ch + 30px);
+
+		span {
+			color: $dark1;
+			background: $grey1;
+			@include chamfer-tl-br(5px, 0px);
+		}
+	}
+}
+
+.app-header__action-slot:hover .app-header__action--mail + .app-header__action-text span {
+	background: $grey2;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+	.app-header__action-text {
+		transition: none;
 	}
 }
 
@@ -316,6 +397,9 @@
 			width: 20px;
 			height: auto;
 		}
+	}
+	.app-header__action-text {
+		font-size: 15px;
 	}
 	.app-header__link{
 		font-size: 19px;

@@ -28,6 +28,8 @@
 @import "./_contacts-page.scss";
 @import "./_news-page.scss";
 @import "./_gallery-page.scss";
+@import "./_docs-page.scss";
+@import "./_error-page.scss";
 
 
 
@@ -53,3 +55,6 @@
 @import "./components/screw-compare";
 @import "./components/modals";
 @import "./components/cookie-banner";
+@import "./components/contact-dock";
+@import "./components/preloader";
+@import "./components/intro";

@@ -5,6 +5,9 @@
 		<AppFooter />
 		<ModalsRoot />
 		<CookieBanner />
+		<ContactDock />
+		<AppIntro />
+		<AppPreloader />
 	</div>
 </template>
 
