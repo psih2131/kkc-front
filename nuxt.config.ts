@@ -10,6 +10,12 @@ export default defineNuxtConfig({
     apikey: 'c2473aeb-08e4-4576-b19d-0224e4a9c6fc',
   },
   compatibilityDate: '2025-07-15',
+
+  runtimeConfig: {
+    public: {
+      strapiUrl: '',
+    },
+  },
   devtools: { enabled: true },
 
   css: [

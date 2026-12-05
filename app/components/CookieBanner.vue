@@ -12,8 +12,8 @@
 					<div class="cookie-banner__copy">
 						<p class="cookie-banner__eyebrow">Конфиденциальность</p>
 						<p class="cookie-banner__text">
-							Мы используем <NuxtLink to="/docs/cookies">cookies</NuxtLink> и обрабатываем персональные данные, чтобы сайт работал корректно и заявки доходили до нас.
-							Продолжая пользоваться сайтом, вы соглашаетесь с <NuxtLink to="/docs/privacy">политикой конфиденциальности</NuxtLink>.
+							Мы используем <NuxtLink to="/docs/cookie-policy">cookies</NuxtLink> и обрабатываем персональные данные, чтобы сайт работал корректно и заявки доходили до нас.
+							Продолжая пользоваться сайтом, вы соглашаетесь с <NuxtLink to="/docs/privacy-policy">политикой конфиденциальности</NuxtLink>.
 						</p>
 					</div>
 

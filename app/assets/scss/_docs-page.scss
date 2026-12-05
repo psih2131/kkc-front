@@ -1,5 +1,5 @@
 .docs-page {
-	h1, h2 {
+	h1, h2, h3 {
 		text-transform: uppercase;
 	}
 }
@@ -103,13 +103,12 @@
 	line-height: 1.4;
 }
 
-.docs__block {
-	margin-top: 36px;
-	padding-top: 28px;
-	border-top: 1px solid $line;
-
-	h2 {
-		margin: 0;
+.docs__text {
+	h2,
+	h3 {
+		margin: 36px 0 0;
+		padding-top: 28px;
+		border-top: 1px solid $line;
 		color: $dark1;
 		font-family: $textFont;
 		font-weight: 500;
@@ -117,13 +116,46 @@
 		line-height: 1.25;
 	}
 
-	p {
+	h3 {
+		font-size: 20px;
+	}
+
+	p,
+	ul,
+	ol {
 		margin: 16px 0 0;
 		color: $dark2;
 		font-family: $textFont;
 		font-size: 18px;
 		line-height: 1.45;
 		overflow-wrap: break-word;
+	}
+
+	ul,
+	ol {
+		padding-left: 1.2em;
+	}
+
+	li + li {
+		margin-top: 8px;
+	}
+
+	a {
+		color: $red1;
+	
+		text-decoration: underline;
+	}
+
+	ul{
+		li{
+			list-style-type: disc ;
+		}
+	}
+
+	ol{
+		li{
+			list-style-type: decimal;
+		}
 	}
 }
 
@@ -164,12 +196,19 @@
 		font-size: 36px;
 	}
 
-	.docs__block {
-		h2 {
+	.docs__text {
+		h2,
+		h3 {
 			font-size: 22px;
 		}
 
-		p {
+		h3 {
+			font-size: 18px;
+		}
+
+		p,
+		ul,
+		ol {
 			font-size: 16px;
 		}
 	}
@@ -234,19 +273,27 @@
 		line-height: 1.15;
 	}
 
-	.docs__block {
-		margin-top: 28px;
-		padding-top: 22px;
-
-		h2 {
+	.docs__text {
+		h2,
+		h3 {
+			margin-top: 28px;
+			padding-top: 22px;
 			font-size: 20px;
 		}
 
-		p {
+		h3 {
+			font-size: 17px;
+		}
+
+		p,
+		ul,
+		ol {
 			margin-top: 12px;
 			font-size: 15px;
 			line-height: 1.4;
 		}
+
+		
 	}
 }
 
@@ -263,7 +310,11 @@
 		font-size: 13px;
 	}
 
-	.docs__block h2 {
+	.docs__text h2 {
 		font-size: 18px;
+	}
+
+	.docs__text h3 {
+		font-size: 16px;
 	}
 }

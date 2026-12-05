@@ -90,9 +90,9 @@
 				</div>
 				<nav class="app-footer__legal" aria-label="Документы">
 					<ul>
-						<li><NuxtLink to="/docs/privacy">Политика конфиденциальности</NuxtLink></li>
-						<li><NuxtLink to="/docs/personal-data">Обработка персональных данных</NuxtLink></li>
-						<li><NuxtLink to="/docs/cookies">Куки</NuxtLink></li>
+						<li v-for="item in docsPages?.data || []" :key="item.id">
+							<NuxtLink :to="`/docs/${item.slug}`">{{ item.page_title_for_nav_meny || item.page_title }}</NuxtLink>
+						</li>
 					</ul>
 				</nav>
 				<p class="app-footer__credit">Дизайн и разработка: <a href="https://kuzmich-agency.com/" target="_blank">kuzmich-agency</a></p>
@@ -104,4 +104,12 @@
 
 <script setup>
 import footerLogo from '~/assets/images/footer-logo.svg';
+
+const config = useRuntimeConfig()
+const strapiUrl = String(config.public.strapiUrl || '').replace(/\/$/, '')
+
+const { data: docsPages } = await useFetch('/api/docs-pages', {
+	baseURL: strapiUrl,
+	key: 'docs-pages-footer',
+})
 </script>

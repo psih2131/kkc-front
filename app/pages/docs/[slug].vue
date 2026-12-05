@@ -6,28 +6,17 @@
 				<p class="docs__crumb">
 					<NuxtLink to="/">Главная</NuxtLink> -
 					Документы -
-					<span class="docs__crumb-current docs__crumb-current--full">{{ doc.title }}</span>
+					<span class="docs__crumb-current docs__crumb-current--full">{{ doc.page_title }}</span>
 					<span class="docs__crumb-current docs__crumb-current--short">{{ shortTitle }}</span>
 				</p>
 
 				<div class="docs__layout">
-					<nav class="docs__nav" aria-label="Документы">
-						<NuxtLink
-							v-for="item in docs"
-							:key="item.slug"
-							:to="`/docs/${item.slug}`"
-						>
-							{{ item.title }}
-						</NuxtLink>
-					</nav>
+					<DocsNav />
 
 					<article class="docs__article">
-						<h1>{{ doc.title }}</h1>
-						<p class="docs__updated">Редакция от {{ doc.updated }}</p>
-						<section v-for="block in doc.blocks" :key="block.title" class="docs__block">
-							<h2>{{ block.title }}</h2>
-							<p v-for="(paragraph, index) in block.paragraphs" :key="index">{{ paragraph }}</p>
-						</section>
+						<h1>{{ doc.page_title }}</h1>
+						<p v-if="doc.updatedAt" class="docs__updated">Редакция от {{ formatDate(doc.updatedAt) }}</p>
+						<MarkdownText class="docs__text" :text="doc.text_page" />
 					</article>
 				</div>
 			</div>
@@ -36,10 +25,18 @@
 </template>
 
 <script setup>
-import { docs, getDoc } from '~/data/docs'
-
 const route = useRoute()
-const doc = computed(() => getDoc(String(route.params.slug)))
+const config = useRuntimeConfig()
+const strapiUrl = String(config.public.strapiUrl || '').replace(/\/$/, '')
+
+const { data } = await useFetch('/api/docs-pages', {
+	baseURL: strapiUrl,
+	query: computed(() => ({
+		'filters[slug][$eq]': route.params.slug,
+	})),
+})
+
+const doc = computed(() => data.value?.data?.[0] || null)
 
 if (!doc.value) {
 	throw createError({ statusCode: 404, statusMessage: 'Документ не найден' })
@@ -50,12 +47,20 @@ watch(doc, (value) => {
 })
 
 const shortTitle = computed(() => {
-	const title = doc.value?.title || ''
+	const title = doc.value?.page_title || ''
 	return title.length > 25 ? `${title.slice(0, 25)}...` : title
 })
 
+function formatDate(value) {
+	return new Date(value).toLocaleDateString('ru-RU', {
+		day: 'numeric',
+		month: 'long',
+		year: 'numeric',
+	})
+}
+
 useSeoMeta({
-	title: () => doc.value ? `${doc.value.title} — Калужские конвеерные системы` : 'Документ — ККС',
-	description: () => doc.value?.description || '',
+	title: () => doc.value ? `${doc.value.page_title} — Калужские конвеерные системы` : 'Документ — ККС',
+	description: () => doc.value?.page_title || '',
 })
 </script>
