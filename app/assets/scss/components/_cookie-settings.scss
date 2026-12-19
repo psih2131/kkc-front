@@ -1,0 +1,241 @@
+.cookie-settings {
+	position: fixed;
+	right: 40px;
+	bottom: calc(40px + 64px + 20px + env(safe-area-inset-bottom, 0px));
+	z-index: 940;
+	width: min(420px, calc(100vw - 32px));
+	max-height: min(78vh, 680px);
+	overflow: auto;
+	background: #fff;
+	color: $dark1;
+	border-radius: 18px;
+	box-shadow: 0 16px 48px rgba(31, 31, 31, 0.18);
+}
+
+.cookie-settings__bar {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	padding: 14px 18px;
+	background: #fff;
+	border-bottom: 1px solid $line;
+}
+
+.cookie-settings__back {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: #8a8a8a;
+	font-family: $textFont;
+	font-size: 15px;
+	line-height: 1;
+	cursor: pointer;
+
+	&:hover {
+		color: $dark1;
+	}
+}
+
+.cookie-settings__body {
+	padding: 22px 22px 18px;
+}
+
+.cookie-settings__title {
+	margin: 0;
+	color: $dark1;
+	font-family: $textFont;
+	font-weight: 500;
+	font-size: 28px;
+	line-height: 1.15;
+	text-transform: none;
+}
+
+.cookie-settings__lead,
+.cookie-settings__note,
+.cookie-settings__desc {
+	margin: 14px 0 0;
+	color: #6f6f6f;
+	font-family: $textFont;
+	font-size: 15px;
+	line-height: 1.45;
+}
+
+.cookie-settings__note a {
+	color: $red1;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.cookie-settings__list {
+	margin: 18px 0 0;
+	padding: 0;
+	list-style: none;
+	border-top: 1px solid $line;
+}
+
+.cookie-settings__item {
+	border-bottom: 1px solid $line;
+}
+
+.cookie-settings__row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	min-height: 58px;
+}
+
+.cookie-settings__expand {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: $dark1;
+	font-family: $textFont;
+	font-size: 16px;
+	line-height: 1.3;
+	text-align: left;
+	cursor: pointer;
+}
+
+.cookie-settings__plus {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 16px;
+	color: #8a8a8a;
+	font-size: 22px;
+	line-height: 1;
+}
+
+.cookie-settings__always {
+	flex: 0 0 auto;
+	color: #3b6fe0;
+	font-family: $textFont;
+	font-size: 14px;
+	line-height: 1;
+}
+
+.cookie-settings__switch {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	flex: 0 0 auto;
+	cursor: pointer;
+
+	input {
+		position: absolute;
+		opacity: 0;
+		pointer-events: none;
+	}
+}
+
+.cookie-settings__state {
+	color: #8a8a8a;
+	font-family: $textFont;
+	font-size: 14px;
+	line-height: 1;
+}
+
+.cookie-settings__toggle {
+	position: relative;
+	width: 46px;
+	height: 28px;
+	border-radius: 999px;
+	background: #e4e4e4;
+	transition: background 0.2s ease;
+
+	&::after {
+		content: "";
+		position: absolute;
+		top: 3px;
+		left: 3px;
+		width: 22px;
+		height: 22px;
+		border-radius: 50%;
+		background: #fff;
+		box-shadow: 0 1px 3px rgba(31, 31, 31, 0.25);
+		transition: transform 0.2s ease;
+	}
+}
+
+.cookie-settings__switch input:checked + .cookie-settings__toggle {
+	background: #3b6fe0;
+}
+
+.cookie-settings__switch input:checked + .cookie-settings__toggle::after {
+	transform: translateX(18px);
+}
+
+.cookie-settings__switch input:focus-visible + .cookie-settings__toggle {
+	outline: 2px solid $dark1;
+	outline-offset: 2px;
+}
+
+.cookie-settings__desc {
+	padding: 0 0 16px 26px;
+}
+
+.cookie-settings__actions {
+	position: sticky;
+	bottom: 0;
+	padding: 14px 22px 18px;
+	background: #fff;
+	border-top: 1px solid $line;
+}
+
+.cookie-settings__save {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 48px;
+	padding: 0 22px;
+	border: 0;
+	color: $white1;
+	background: $red1;
+	font-family: $mainFont;
+	font-size: 15px;
+	line-height: 1;
+	cursor: pointer;
+	@include chamfer-tl-br(5px, 10px);
+
+	&:hover {
+		background: $dark1;
+	}
+}
+
+.cookie-settings-enter-active,
+.cookie-settings-leave-active {
+	transition: opacity 0.24s ease, transform 0.24s ease;
+}
+
+.cookie-settings-enter-from,
+.cookie-settings-leave-to {
+	opacity: 0;
+	transform: translateY(16px);
+}
+
+@media only screen and (max-width: 750px) {
+	.cookie-settings {
+		right: 16px;
+		bottom: calc(28px + 56px + 16px + env(safe-area-inset-bottom, 0px));
+		width: min(420px, calc(100vw - 24px));
+	}
+
+	.cookie-settings__title {
+		font-size: 24px;
+	}
+
+	.cookie-settings__lead,
+	.cookie-settings__note,
+	.cookie-settings__desc,
+	.cookie-settings__expand {
+		font-size: 14px;
+	}
+}

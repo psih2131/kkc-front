@@ -2,9 +2,16 @@
 	<section class="mission">
 		<div class="container mission__inner">
 			<p class="mission__word">Миссия</p>
-			<p class="mission__text">
-				Мы гордимся тем, что смогли существенно снизить себестоимость продукции за счет оптимизации технологических процессов и закупок комплектующих напрямую у производителей. Успешная работа с 1997 года позволила нам наработать мощный производственный потенциал и создать прочную базу для выпуска качественной продукции, востребованной рынком
-			</p>
+			<p class="mission__text">{{ mission.text }}</p>
 		</div>
 	</section>
 </template>
+
+<script setup>
+defineProps({
+	mission: {
+		type: Object,
+		default: () => ({}),
+	},
+})
+</script>

@@ -1,17 +1,17 @@
 <template>
-	<section class="about-story">
+	<section class="about-story" id="story">
 		<div class="container about-story__layout">
-			<img class="about-story__media" :src="team" alt="Команда ККС">
+			<img class="about-story__media" :src="imageSrc" :alt="story.image?.alternativeText || story.title || 'Команда ККС'">
 			<div class="about-story__copy" :class="{ 'is-open': open }">
-				<h2>Мы динамично развиваемся и идем в ногу со временем</h2>
+				<h2>{{ story.title }}</h2>
 				<div class="about-story__text">
-					<p>Успешная работа с 1997 года позволила нам наработать мощный производственный потенциал и создать прочную базу для выпуска качественной продукции, востребованной рынком. Мы гордимся тем, что смогли существенно снизить себестоимость продукции за счет оптимизации технологических процессов и закупок комплектующих напрямую у производителей.</p>
-					<Vue3SlideUpDown v-model="open" :duration="280" eager class="about-story__rest">
-						<p>С 2013 года планомерно развиваются отношения с зарубежными партнёрами. Налажено совместное производство мотор-редукторов с китайскими производителями. Наша продукция полностью соответствует международному стандарту качества ISO 9001, который в 2011 году был введён на нашем предприятии. Постоянно участвуем в отраслевых международных выставках в России и странах ЕС. Растут объемы выпуска, расширяются производственные площади, обновляется станочный парк.</p>
-						<p>На предприятии работают настоящие профессионалы своего дела — опытный инженерно-технический персонал и квалифицированные рабочие кадры. Специалисты регулярно стажируются у европейских коллег, перенимая новейшие достижения для внедрения в производство.</p>
+					<p>{{ lead }}</p>
+					<Vue3SlideUpDown v-if="rest.length" v-model="open" :duration="280" eager class="about-story__rest">
+						<p v-for="(paragraph, index) in rest" :key="index">{{ paragraph }}</p>
 					</Vue3SlideUpDown>
 				</div>
 				<button
+					v-if="rest.length"
 					type="button"
 					class="about-story__more"
 					:aria-expanded="open"
@@ -31,7 +31,27 @@
 
 <script setup>
 import { Vue3SlideUpDown } from 'vue3-slide-up-down'
-import team from '~/assets/images/about-page/team.jpg'
+import { newsImage } from '~/utils/news'
+
+const props = defineProps({
+	story: {
+		type: Object,
+		default: () => ({}),
+	},
+})
+
+const config = useRuntimeConfig()
+const strapiUrl = String(config.public.strapiUrl || '').replace(/\/$/, '')
+const story = computed(() => props.story || {})
+const imageSrc = computed(() => newsImage(strapiUrl, story.value.image))
+
+const paragraphs = computed(() => String(story.value.text || '')
+	.split(/\n\s*\n/)
+	.map((paragraph) => paragraph.trim())
+	.filter(Boolean))
+
+const lead = computed(() => paragraphs.value[0] || '')
+const rest = computed(() => paragraphs.value.slice(1))
 
 const open = ref(false)
 </script>

@@ -17,10 +17,12 @@
 			<div class="cycle__head">
 				<h2>
 					<img class="cycle__mark" src="~/assets/images/text-logo.svg" alt="" width="87" height="34">
-					Полный цикл<br>производства продукции
+					<template v-for="(line, index) in cycleTitleLines" :key="index">
+						<br v-if="index">{{ line }}
+					</template>
 				</h2>
 				<div class="cycle__aside">
-					<p>Продукция KKC широко используется в теплоэнергетике, портах, на цементных заводах, в угольных шахтах и металлургии, а также в лёгкой конвейерной отрасли.</p>
+					<p>{{ cycleSection.text }}</p>
 					<CutLink text="Подробнее о производстве" to="/production" />
 				</div>
 			</div>
@@ -30,7 +32,7 @@
 					<swiper-container ref="cycleSwiper" class="cycle__swiper" :init="false">
 						<swiper-slide
 							v-for="(item, index) in cycle"
-							:key="item.title"
+							:key="item.id"
 							:class="{ 'is-active-slide': isSingleSlide || index === cycleIndex }"
 							:style="slideStyle(index)"
 						>
@@ -39,13 +41,14 @@
 								:class="{ 'is-active': isSingleSlide || index === cycleIndex }"
 								@click="goToCycle(index, { scroll: isSingleSlide })"
 							>
-								<img :src="workshop" :alt="item.title">
+								<img :src="item.image" :alt="item.title">
 								<p class="cycle-card__num">{{ item.num }}</p>
 								<span class="cycle-card__mark" aria-hidden="true">
-									<UiIcon name="develop" :size="23" />
+									<span v-if="item.icon" class="cycle-card__icon" v-html="item.icon"></span>
+									<UiIcon v-else name="develop" :size="23" />
 								</span>
 								<h3>{{ item.title }}</h3>
-								<p class="cycle-card__text">{{ cycleText }}</p>
+								<p class="cycle-card__text">{{ item.text }}</p>
 								<svg class="cycle-card__stroke" viewBox="0 0 525 615" preserveAspectRatio="none" aria-hidden="true">
 									<path d="M20 0H505L525 20V595L505 615H20L0 595V20L20 0Z" />
 								</svg>
@@ -69,7 +72,7 @@
 					<div class="cycle__segments" aria-hidden="true">
 						<i
 							v-for="(item, index) in cycle"
-							:key="item.title"
+							:key="item.id"
 							:class="{ 'is-active': cycleIndex === index }"
 						/>
 					</div>
@@ -99,17 +102,32 @@
 
 <script setup>
 import workshop from '~/assets/images/depart-img-1.jpg'
+import { newsImage } from '~/utils/news'
 
-const cycleText = 'Продукция KKC широко используется в теплоэнергетике, портах, на цементных заводах, в угольных шахтах и металлургии, а также в лёгкой конвейерной отрасли.'
+const props = defineProps({
+	section: {
+		type: Object,
+		default: () => ({}),
+	},
+})
 
-const cycle = [
-	{ num: '01.', title: 'Конструкторский отдел' },
-	{ num: '02.', title: 'Цех заготовки материалов' },
-	{ num: '03.', title: 'Производственный цех' },
-	{ num: '04.', title: 'Цех проверки качества' },
-	{ num: '05.', title: 'Сборка и отгрузка' },
-	{ num: '06.', title: 'Ремонт и обслуживание' },
-]
+const config = useRuntimeConfig()
+const strapiUrl = String(config.public.strapiUrl || '').replace(/\/$/, '')
+const cycleSection = computed(() => props.section || {})
+
+const cycleTitleLines = computed(() => {
+	const title = cycleSection.value.title || ''
+	return title.split(/(?=производства)/i).map((line) => line.trim()).filter(Boolean)
+})
+
+const cycle = computed(() => (cycleSection.value.cycle_slider || []).map((item, index) => ({
+	id: item.id || index,
+	num: `${String(index + 1).padStart(2, '0')}.`,
+	title: item.title || '',
+	text: item.text || cycleSection.value.text || '',
+	image: newsImage(strapiUrl, item.image, workshop),
+	icon: item.svg_icon || '',
+})))
 
 const SINGLE_MQ = '(max-width: 750px)'
 const CYCLE_ANIM_MS = 400
@@ -208,7 +226,7 @@ async function goToCycle(index, opts = {}) {
 	const swiper = cycleSwiper.value?.swiper
 	if (!swiper) return
 
-	const next = Math.max(0, Math.min(index, cycle.length - 1))
+	const next = Math.max(0, Math.min(index, cycle.value.length - 1))
 	if (next === cycleIndex.value) return
 
 	if (cycleBusy.value) {

@@ -153,6 +153,19 @@
 		line-height: 1;
 	}
 
+	small {
+		color: $red1;
+		font-size: 12px;
+		line-height: 1.3;
+	}
+
+	&.is-error {
+		input,
+		textarea {
+			border-color: $red1;
+		}
+	}
+
 	input,
 	textarea {
 		width: 100%;
@@ -198,6 +211,14 @@
 		accent-color: $red1;
 	}
 
+	p {
+		margin: 0;
+	}
+
+	label {
+		cursor: pointer;
+	}
+
 	a {
 		color: $red1;
 		text-decoration: underline;
@@ -207,6 +228,18 @@
 			color: $dark1;
 		}
 	}
+
+	&.is-error {
+		color: $red1;
+	}
+}
+
+.modal__error {
+	grid-column: 1 / -1;
+	margin: -8px 0 0;
+	color: $red1;
+	font-size: 13px;
+	line-height: 1.35;
 }
 
 .modal__actions {

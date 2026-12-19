@@ -4,18 +4,13 @@
 			<div class="contacts-hero__line" aria-hidden="true"></div>
 			<div class="container contacts-hero__layout">
 				<div class="contacts-hero__copy">
-					<h1>
-						<span>Контакты</span>
-						нашего предприятия
-					</h1>
-					<p>
-						Наши специалисты с радостью ответят на ваши вопросы, помогут подобрать необходимое решение и предоставят подробную информацию о продукции и условиях сотрудничества. Свяжитесь с нами удобным для вас способом — мы всегда открыты к диалогу и новым партнёрствам.
-					</p>
+					<h1 v-html="page?.title"></h1>
+					<p>{{ page?.text }}</p>
 					<CutBtn text="Получить консультацию" @click="modal.openModal('consultation')" />
 				</div>
 				<div class="contacts-hero__stage">
 					<div class="contacts-hero__stage-wrapper">
-						<img :src="hero" alt="Предприятие ККС">
+						<img :src="heroSrc" :alt="page?.image?.alternativeText || 'Предприятие ККС'">
 					</div>
 					
 				</div>
@@ -34,13 +29,9 @@
 								Номера телефона (основные)
 							</p>
 							<div class="contacts-info__phones">
-								<p>
-									<a href="tel:+75521345266">+7 552 134-52-66</a>
-									<span> - зам</span>
-								</p>
-								<p>
-									<a href="tel:+74842551119">+7 484 255-11-19</a>
-									<span> - директор</span>
+								<p v-for="item in mainPhones" :key="item.id">
+									<a :href="item.link">{{ item.value }}</a>
+									<span v-if="item.description"> - {{ item.description }}</span>
 								</p>
 							</div>
 						</div>
@@ -51,7 +42,12 @@
 								</svg>
 								Номер телефона (Отдел продаж)
 							</p>
-							<a href="tel:+74842551119">+7 484 255-11-19</a>
+							<div class="contacts-info__phones">
+								<p v-for="item in salePhones" :key="item.id">
+									<a :href="item.link">{{ item.value }}</a>
+									<span v-if="item.description"> - {{ item.description }}</span>
+								</p>
+							</div>
 						</div>
 						<div class="contacts-info__cell">
 							<p class="contacts-info__label">
@@ -60,7 +56,12 @@
 								</svg>
 								Электронная почта
 							</p>
-							<a href="mailto:info@kks-kaluga.ru">info@kks-kaluga.ru</a>
+							<div class="contacts-info__phones">
+								<p v-for="item in emails" :key="item.id">
+									<a :href="item.link">{{ item.value }}</a>
+									<span v-if="item.description"> - {{ item.description }}</span>
+								</p>
+							</div>
 						</div>
 						<div class="contacts-info__cell">
 							<p class="contacts-info__label">
@@ -70,8 +71,9 @@
 								Время работы
 							</p>
 							<p class="contacts-info__hours">
-								Будни - <b>08:30–17:30</b><br>
-								Выходные - <b>Закрыто</b>
+								<template v-for="(item, index) in timeWork" :key="item.id">
+									<br v-if="index">{{ item.name }} - <b>{{ item.value }}</b>
+								</template>
 							</p>
 						</div>
 					</div>
@@ -118,7 +120,7 @@
 							Юредичесский адрес предприятия
 						</p>
 						<p class="contacts-map__address">
-							ул. Железняки, 20, Калуга, Калужская обл., Россия, 248010
+							{{ page?.address_text }}
 						</p>
 					</article>
 				</div>
@@ -139,10 +141,44 @@ import pin from '~/assets/images/contacts-page/map-pin.svg'
 import mapCustomization from '~/assets/maps/yandex-gray-day.json'
 
 const modal = useModalStore()
-const officeCoords = [36.25194, 54.54889]
+const config = useRuntimeConfig()
+const strapiUrl = String(config.public.strapiUrl || '').replace(/\/$/, '')
+
+const { data: contactsData } = await useFetch('/api/contacts-page', {
+	baseURL: strapiUrl,
+	key: 'contacts-page',
+	query: {
+		'populate[image]': true,
+		'populate[contacts][populate]': '*',
+	},
+})
+
+const page = computed(() => contactsData.value?.data || null)
+const contacts = computed(() => page.value?.contacts || {})
+const mainPhones = computed(() => contacts.value.main_phones || [])
+const salePhones = computed(() => contacts.value.sale_phones || [])
+const emails = computed(() => contacts.value.emails || [])
+const timeWork = computed(() => contacts.value.time_work || [])
+
+const heroSrc = computed(() => {
+	const url = page.value?.image?.url
+	if (!url) return hero
+	if (/^https?:\/\//i.test(url)) return url
+	return `${strapiUrl}${url}`
+})
+
+const officeCoords = computed(() => {
+	const parts = String(page.value?.map_coordinates_yandex || '')
+		.split(',')
+		.map((part) => Number(part.trim()))
+		.filter((value) => Number.isFinite(value))
+
+	if (parts.length >= 2) return [parts[0], parts[1]]
+	return [36.25194, 54.54889]
+})
 
 useSeoMeta({
 	title: 'Контакты — Калужские конвеерные системы',
-	description: 'Контакты предприятия Калужские конвеерные системы',
+	description: () => page.value?.text || 'Контакты предприятия Калужские конвеерные системы',
 })
 </script>

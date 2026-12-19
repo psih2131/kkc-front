@@ -36,6 +36,7 @@
 	img {
 		display: block;
 		width: 100%;
+		height: auto;
 	}
 }
 
@@ -126,6 +127,10 @@
 		margin-bottom: 0;
 	}
 
+	> span[aria-hidden="true"] {
+		display: contents;
+	}
+
 	svg{
 		display: block;
 		transition: all ease 0.2s;
@@ -188,10 +193,12 @@
 .app-footer__legal {
 	ul {
 		display: flex;
+		align-items: center;
 		gap: 40px;
 	}
 
-	a {
+	a,
+	button {
 		font-size: 14px;
 		font-family: $textFont;
 		color: rgba(255, 255, 255, 0.6);
@@ -200,6 +207,27 @@
 		&:hover,
 		&.is-active {
 			color: $white1;
+		}
+	}
+
+	button {
+		padding: 1px;
+		border: 0;
+		background: rgba(255, 255, 255, 0.45);
+		color: $white1;
+		line-height: 1;
+		cursor: pointer;
+		@include chamfer-tl-br(6px, 12px);
+
+		span {
+			display: block;
+			padding: 7px 12px;
+			background: $dark1;
+			@include chamfer-tl-br(6px, 12px);
+		}
+
+		&:hover {
+			background: $white1;
 		}
 	}
 
@@ -428,7 +456,8 @@
 			justify-content: space-between;
 			gap: 10px;
 		}
-		a{
+		a,
+		button {
 			font-size: 12px;
 		}
 	}

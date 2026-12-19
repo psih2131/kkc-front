@@ -2,6 +2,10 @@
 	h1, h2, h3 {
 		text-transform: uppercase;
 	}
+	.about-certs{
+		padding-top: 120px;
+		padding-bottom: 0;
+	}
 }
 
 .product-plant.factory-plant {
@@ -18,6 +22,36 @@
 
 .factory-plant h2 {
 	white-space: pre-line;
+}
+
+@media only screen and (max-width: 1480px){
+	.factory-page {
+
+		.about-certs{
+			padding-top: 120px;
+			padding-bottom: 0;
+		}
+	}
+}
+
+@media only screen and (max-width: 1250px){
+	.factory-page {
+
+		.about-certs{
+			padding-top: 100px;
+			padding-bottom: 0;
+		}
+	}
+}
+
+@media only screen and (max-width: 980px){
+	.factory-page {
+
+		.about-certs{
+			padding-top: 80px;
+			padding-bottom: 0;
+		}
+	}
 }
 
 @media only screen and (max-width: 750px) {
@@ -45,6 +79,10 @@
 	.factory-page{
 		.partners{
 			padding-bottom: 90px;
+		}
+		.about-certs{
+			padding-top: 60px;
+			padding-bottom: 0;
 		}
 	}
 }

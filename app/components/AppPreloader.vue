@@ -87,8 +87,13 @@ onBeforeUnmount(() => {
 })
 
 nuxtApp.hook('page:finish', finish)
+nuxtApp.hook('page:loading:end', finish)
 
 router.afterEach((to, from, failure) => {
-	if (failure) hide()
+	if (failure) {
+		hide()
+		return
+	}
+	if (to.path === from.path) finish()
 })
 </script>

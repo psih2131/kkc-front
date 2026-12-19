@@ -89,6 +89,10 @@
 			background: $red1;
 			@include chamfer-tl-br(5px, 10px);
 		}
+
+		i {
+			font-style: normal;
+		}
 	}
 
 	p {
@@ -123,6 +127,82 @@
 		object-fit: cover;
 		@include chamfer-tl-br(15px, 30px);
 	}
+}
+
+.factory-hero__media {
+	position: relative;
+	height: 100%;
+}
+
+.factory-hero__swiper {
+	display: block;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+
+	swiper-slide {
+		height: 100%;
+	}
+
+	img {
+		display: block;
+	}
+}
+
+.factory-hero__controls {
+	position: absolute;
+	z-index: 2;
+	right: 16px;
+	bottom: 40px;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+
+	button {
+		display: grid;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+		color: $dark1;
+		background: rgba(255, 255, 255, 0.92);
+		@include chamfer-tl-br(6px, 10px);
+		transition: background 0.2s ease, color 0.2s ease;
+
+		svg {
+			display: block;
+		}
+
+		@media (hover: hover) {
+			&:hover {
+				color: $white1;
+				background: $red1;
+			}
+		}
+	}
+}
+
+.factory-hero__timer {
+	display: block;
+	width: 44px;
+	height: 44px;
+}
+
+.factory-hero__timer-track,
+.factory-hero__timer-value {
+	fill: none;
+	stroke-width: 2.5;
+	transform: rotate(-90deg);
+	transform-origin: center;
+}
+
+.factory-hero__timer-track {
+	stroke: rgba(58, 58, 56, 0.18);
+}
+
+.factory-hero__timer-value {
+	stroke: $red1;
+	stroke-linecap: round;
+	stroke-dasharray: 100;
 }
 
 @media only screen and (max-width: 1600px) {
@@ -342,6 +422,11 @@
 		img {
 			clip-path: none;
 		}
+	}
+
+	.factory-hero__controls {
+		right: 16px;
+		bottom: 16px;
 	}
 
 	.factory-hero__stage img.factory-hero__logo {

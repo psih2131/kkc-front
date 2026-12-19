@@ -8,21 +8,37 @@
 		<i class="factory-trust__dot factory-trust__dot--right factory-trust__dot--bottom" aria-hidden="true"></i>
 		<div class="container factory-trust__layout">
 			<div class="factory-trust__cards">
-				<article class="factory-trust__card">
-					<b>11000 м²</b>
-					<span>Площадь производственных мощьностей</span>
-				</article>
-				<article class="factory-trust__card factory-trust__card--accent">
-					<b>&gt;120 человек</b>
-					<span>Задействовано в отделе производства</span>
+				<article
+					v-for="(item, index) in stats"
+					:key="index"
+					class="factory-trust__card"
+					:class="{ 'factory-trust__card--accent': item.accent }"
+				>
+					<b>{{ item.value }}</b>
+					<span>{{ item.label }}</span>
 				</article>
 			</div>
 			<div class="factory-trust__copy">
-				<h2>Надежность начинается с защиты подшипника!</h2>
-				<p>
-					В условиях пыли, влаги и абразивных материалов основной причиной выхода ролика из строя становится загрязнение и повреждение подшипникового узла. Лабиринтная система уплотнений ККС создаёт многоступенчатую защиту и снижает риск попадания загрязнений внутрь ролика
-				</p>
+				<h2>{{ section.title }}</h2>
+				<p>{{ section.text }}</p>
 			</div>
 		</div>
 	</section>
 </template>
+
+<script setup>
+const props = defineProps({
+	section: {
+		type: Object,
+		default: () => ({}),
+	},
+})
+
+const section = computed(() => props.section || {})
+
+const stats = computed(() => (section.value.stats || []).map((item) => ({
+	value: item.value_text || '',
+	label: item.description || '',
+	accent: !!item.is_accent,
+})))
+</script>

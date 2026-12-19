@@ -142,8 +142,33 @@
 
 	a {
 		color: $red1;
-	
 		text-decoration: underline;
+	}
+
+	table {
+		width: 100%;
+		margin: 16px 0 0;
+		border-collapse: collapse;
+		border: 1px solid $line;
+		font-family: $textFont;
+		font-size: 16px;
+		line-height: 1.4;
+		color: $dark2;
+	}
+
+	th,
+	td {
+		padding: 12px 14px;
+		border: 1px solid $line;
+		text-align: left;
+		vertical-align: top;
+		overflow-wrap: break-word;
+	}
+
+	th {
+		color: $dark1;
+		font-weight: 500;
+		background: $fog;
 	}
 
 	ul{
@@ -208,7 +233,8 @@
 
 		p,
 		ul,
-		ol {
+		ol,
+		table {
 			font-size: 16px;
 		}
 	}
@@ -287,10 +313,16 @@
 
 		p,
 		ul,
-		ol {
+		ol,
+		table {
 			margin-top: 12px;
 			font-size: 15px;
 			line-height: 1.4;
+		}
+
+		th,
+		td {
+			padding: 10px 12px;
 		}
 
 		

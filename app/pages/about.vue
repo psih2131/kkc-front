@@ -1,10 +1,10 @@
 <template>
 	<main class="about-page main">
-		<AboutHero />
+		<AboutHero :hero="about?.about_hero_sec || {}" />
 
-		<AboutStats />
+		<AboutStats :stats="about?.about_stats_sec?.stats || []" />
 
-		<AboutStory />
+		<AboutStory :story="about?.about_story_sec || {}" />
 
 		<AboutStructure :data="structure" />
 
@@ -17,31 +17,52 @@
 </template>
 
 <script setup>
-import st1 from '~/assets/images/about-page/st1.jpg'
-import st2 from '~/assets/images/about-page/st2.jpg'
-import st3 from '~/assets/images/about-page/st3.jpg'
-import st4 from '~/assets/images/about-page/st4.jpg'
-import st5 from '~/assets/images/about-page/st5.jpg'
-import st6 from '~/assets/images/about-page/st6.jpg'
+import { newsImage } from '~/utils/news'
 
 useSeoMeta({
 	title: 'О компании — Калужские конвеерные системы',
 	description: 'Калужские конвейерные системы: 30 лет на рынке, собственное производство, сертификаты и лицензии.',
 })
 
-const structure = {
-	logo: true,
-	title: 'Структура предприятия',
-	paragraphs: [
-		'Успешная работа с 1997 года позволила нам наработать мощный производственный потенциал и создать прочную базу для выпуска качественной продукции, востребованной рынком. Мы гордимся тем, что смогли существенно снизить себестоимость продукции за счет оптимизации технологических процессов и закупок комплектующих напрямую у производителей.',
-		'С 2013 года планомерно развиваются отношения с зарубежными партнёрами. Налажено совместное производство мотор-редукторов с китайскими производителями. Наша продукция полностью соответствует международному стандарту качества ISO 9001, который в 2011 году был введён на нашем предприятии. Постоянно участвуем в отраслевых международных выставках в России и странах ЕС. Растут объемы выпуска, расширяются производственные площади, обновляется станочный парк.',
-	],
-	button: { href: '/production', label: 'Экскурсия по производству' },
-	items: [
-		{ id: 'sales', label: 'Отдел Продаж', photos: [st1, st2] },
-		{ id: 'design', label: 'Конструкторский Отдел', photos: [st3, st4] },
-		{ id: 'plant', label: 'Отдел Производства', photos: [st5, st6] },
-	],
+const config = useRuntimeConfig()
+const strapiUrl = String(config.public.strapiUrl || '').replace(/\/$/, '')
+
+const { data: aboutData } = await useFetch('/api/about-page', {
+	baseURL: strapiUrl,
+	key: 'about-page',
+	query: {
+		'populate[about_hero_sec][populate]': '*',
+		'populate[about_stats_sec][populate]': '*',
+		'populate[about_story_sec][populate]': '*',
+		'populate[structure_sec][populate][items][populate]': '*',
+	},
+})
+
+const about = computed(() => aboutData.value?.data || null)
+
+function structureId(value, index) {
+	const id = String(value || '').trim().replace(/\s+/g, '-')
+	return id || `structure-${index}`
 }
 
+const structure = computed(() => {
+	const section = about.value?.structure_sec || {}
+	return {
+		logo: !!section.show_logo,
+		title: section.title || '',
+		items: (section.items || []).map((item, index) => ({
+			id: structureId(item.anchor || item.title, index),
+			label: item.title || '',
+			photos: (item.photos || []).map((photo) => newsImage(strapiUrl, photo)).filter(Boolean),
+			facts: (item.facts || []).map((fact) => ({
+				value: fact.value_text || '',
+				label: fact.description || '',
+			})),
+			text: item.text || '',
+			button: item.button_text && item.button_link
+				? { label: item.button_text, href: item.button_link }
+				: null,
+		})),
+	}
+})
 </script>

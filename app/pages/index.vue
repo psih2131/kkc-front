@@ -1,12 +1,12 @@
 <template>
 	<main class="home-page main">
-		<HomeHeroSection />
+		<HomeHeroSection :hero="home?.home_hero_sec || {}" />
 
-		<HomeMissionSection />
+		<HomeMissionSection :mission="home?.mission_sec || {}" />
 
-		<HomeAboutSection />
+		<HomeAboutSection :about="home?.hero_about_sec || {}" />
 
-		<HomeCycleSection />
+		<HomeCycleSection :section="home?.home_cycle_sec || {}" />
 
 		<HomeProductsSection />
 
@@ -14,11 +14,11 @@
 
 		<PartsSection />
 
-		<HomeFaqSection />
+		<HomeFaqSection :section="home?.home_faq_sec || {}" />
 
 		<section class="news" id="news">
 			<div class="container news__layout">
-				<h2 class="news__title">Новости нашей компании</h2>
+				<h2 class="news__title">{{ newsTitle }}</h2>
 				<CutLink class="news__cta" text="Смотреть все новости" to="/news" />
 
 				<div class="news__slider">
@@ -29,8 +29,8 @@
 									:title="item.title"
 									:text="item.text"
 									:image="item.image"
+									:tag="item.tag"
 									:to="item.to"
-									tag="СРО"
 								/>
 							</swiper-slide>
 						</swiper-container>
@@ -70,33 +70,32 @@
 </template>
 
 <script setup>
-import news1 from '~/assets/images/news/post-1.jpg'
-import news2 from '~/assets/images/news/post-2.jpg'
-import news3 from '~/assets/images/news/post-3.jpg'
+import newsFallback from '~/assets/images/news/post-1.jpg'
+import { mapNewsCard } from '~/utils/news'
 
-const news = [
-	{
-		slug: 'novostrojki-moskvy',
-		title: 'Когда требуется обучение по международным перевозкам и СПК',
-		text: 'Размышляя над проблемой, автор приводит слова старого мастера о том, что истинное ремесло требует терпения.',
-		image: news1,
-		to: '/news/novostrojki-moskvy',
+const config = useRuntimeConfig()
+const strapiUrl = String(config.public.strapiUrl || '').replace(/\/$/, '')
+
+const { data: homeData } = await useFetch('/api/home-page', {
+	baseURL: strapiUrl,
+	key: 'home-page',
+	query: {
+		'populate[home_hero_sec][populate]': '*',
+		'populate[mission_sec][populate]': '*',
+		'populate[hero_about_sec][populate]': '*',
+		'populate[home_cycle_sec][populate][cycle_slider][populate]': '*',
+		'populate[home_faq_sec][populate]': '*',
+		'populate[home_news_sec][populate][news_slider][populate]': '*',
 	},
-	{
-		slug: 'obuchenie-spk-2',
-		title: 'Когда требуется обучение по международным перевозкам и СПК',
-		text: 'Размышляя над проблемой, автор приводит слова старого мастера о том, что истинное ремесло требует терпения.',
-		image: news2,
-		to: '/news/obuchenie-spk-2',
-	},
-	{
-		slug: 'obuchenie-spk-3',
-		title: 'Когда требуется обучение по международным перевозкам и СПК',
-		text: 'Размышляя над проблемой, автор приводит слова старого мастера о том, что истинное ремесло требует терпения.',
-		image: news3,
-		to: '/news/obuchenie-spk-3',
-	},
-]
+})
+
+const home = computed(() => homeData.value?.data || null)
+const newsSection = computed(() => home.value?.home_news_sec || {})
+const newsTitle = computed(() => newsSection.value.title || 'Новости нашей компании')
+
+const news = computed(() => (newsSection.value.news_slider || [])
+	.map((item) => mapNewsCard(item, strapiUrl, newsFallback))
+	.filter(Boolean))
 
 const newsSwiper = ref(null)
 const newsIndex = ref(0)

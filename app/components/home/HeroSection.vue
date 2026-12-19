@@ -21,7 +21,7 @@
 		</div>
 
 		<div class="hero__media">
-			<img src="~/assets/images/bg-image/home-hero-img.jpg" alt="Конвейерная линия на промышленной площадке">
+			<img :src="backgroundSrc" alt="Конвейерная линия на промышленной площадке">
 			<img class="hero__media-logo" src="~/assets/images/logo-white.svg" alt="" width="141" height="55">
 			<div class="hero__media-decor" aria-hidden="true">
 				<div class="hero__media-line hero__media-line--top"></div>
@@ -38,18 +38,14 @@
 		<div class="container hero__content">
 			<div class="hero__row-wrapper">
 				<div class="hero__panel">
-					<h1>
-						<span>Изготавлеваем</span>
-						<span class="hero__accent">Комплектующие</span>
-						<span>для конвееров</span>
-					</h1>
-					<p class="hero__lead">Мы проектируем, производим и поставляем конвейерное оборудование для предприятий добывающей, металлургической и перерабатывающей промышленности, обеспечивая высокое качество на каждом этапе производства.</p>
-					<CutBtn text="Получить консультацию" @click="modal.openModal('consultation')" />
+					<h1 v-html="titleHtml"></h1>
+					<p class="hero__lead">{{ hero.subtitle }}</p>
+					<CutBtn :text="hero.button_text || 'Получить консультацию'" @click="modal.openModal('consultation')" />
 				</div>
 				<div class="hero__stat-wrapper">
 					<div class="hero__stat">
-						<p>30 лет</p>
-						<span>В конвеерной отрасли</span>
+						<p>{{ hero.title_2 }}</p>
+						<span>{{ hero.subtitle_2 }}</span>
 					</div>
 				</div>
 			</div>
@@ -58,5 +54,24 @@
 </template>
 
 <script setup>
+import heroFallback from '~/assets/images/bg-image/home-hero-img.jpg'
+import { newsImage } from '~/utils/news'
+
+const props = defineProps({
+	hero: {
+		type: Object,
+		default: () => ({}),
+	},
+})
+
 const modal = useModalStore()
+const config = useRuntimeConfig()
+const strapiUrl = String(config.public.strapiUrl || '').replace(/\/$/, '')
+
+const hero = computed(() => props.hero || {})
+
+const titleHtml = computed(() => String(hero.value.title || '')
+	.replace(/\s*\n\s*/g, ''))
+
+const backgroundSrc = computed(() => newsImage(strapiUrl, hero.value.background_image, heroFallback))
 </script>

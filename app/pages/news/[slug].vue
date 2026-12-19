@@ -1,5 +1,5 @@
 <template>
-	<main class="main">
+	<main v-if="post" class="main">
 		<article class="news-post">
 			<div class="news-post__line" aria-hidden="true"></div>
 			<div class="container">
@@ -10,66 +10,24 @@
 					<span class="news-post__crumb-current news-post__crumb-current--short">{{ shortTitle }}</span>
 				</p>
 
-				<p class="news-post__date">{{ post.date }}</p>
+				<p v-if="publishedLabel" class="news-post__date">{{ publishedLabel }}</p>
 				<h1>{{ post.title }}</h1>
-				<p class="news-post__lead">{{ post.lead }}</p>
+				<p v-if="post.small_descriotion" class="news-post__lead">{{ post.small_descriotion }}</p>
 
-				<figure class="news-post__cover">
-					<img :src="post.cover" :alt="post.title">
+				<figure v-if="coverSrc" class="news-post__cover">
+					<img :src="coverSrc" :alt="post.preview_image?.alternativeText || post.title">
 				</figure>
 
-				<div class="news-post__content">
-					<h2>Как правильно выбрать новостройку: советы для будущих владельцев</h2>
-					<p>
-						Самым верным решение при выборе новостройки является обращение к брокеру по недвижимости. При работе с профессионалам, Ваш выбор квартиры в новостройке окажется приятным занятием и вы сможете подобрать лучший вариант как для жизни, так и для инвестирования.
-					</p>
+				<MarkdownText v-if="post.text" class="news-post__content" :text="post.text" />
 
-					<h3>Преимущества работы с брокером:</h3>
-					<ul>
-						<li>Вам не нужно самостоятельно искать что-то подходящее среди сотен новостроек страны, брокер сам пришлет вам наилучшие варианты под ваш запрос</li>
-						<li>Брокер может договориться о получении скидок от застройщика.</li>
-						<li>Вы не работаете с перекупами, брокер помогает подобрать квартиру, но сделка происходит между покупателем и застройщиком.</li>
-						<li>
-							Самое главное.
-							<b>Брокер</b> не берет с покупателя <b>НИКАКИХ</b> денег. За работу брокеру оплачивает застройщик, но никак не покупатель.
-						</li>
-						<li>С брокером недвижимости квартиры дешевле, тк брокерам доступны спец предложения на покупку квартир</li>
-					</ul>
-
-					<p>
-						Выбор новостройки — важный и ответственный шаг. От того, насколько правильно вы сделаете свой выбор, зависит ваше будущее комфортное проживание. Чтобы не ошибиться и сделать правильный выбор, следует учесть множество важных аспектов.
-					</p>
-
-					<h2>Топ 5 Новостроек Москвы на 2023 год</h2>
-					<p>
-						Описание: Жилой комплекс «Бадаевский» на Кутузовском проспекте представляет собой уникальное место для жизни, которое получило широкое признание как на местном, так и на международном уровне. Этот проект, разработанный швейцарским архитектурным бюро Herzog &amp; de Meuron, стал первым московским проектом в категории «Жилищное строительство», победившим на World Architecture Festival. Ответственный за разработку проекта — девелопер Capital Group.
-					</p>
-
-					<h3>Преимущества работы с брокером:</h3>
-					<ul>
-						<li>Вам не нужно самостоятельно искать что-то подходящее среди сотен новостроек страны, брокер сам пришлет вам наилучшие варианты под ваш запрос</li>
-						<li>Брокер может договориться о получении скидок от застройщика.</li>
-						<li>Вы не работаете с перекупами, брокер помогает подобрать квартиру, но сделка происходит между покупателем и застройщиком.</li>
-						<li>
-							Самое главное.
-							<b>Брокер</b> не берет с покупателя <b>НИКАКИХ</b> денег. За работу брокеру оплачивает застройщик, но никак не покупатель.
-						</li>
-						<li>С брокером недвижимости квартиры дешевле, тк брокерам доступны спец предложения на покупку квартир</li>
-					</ul>
-
-					<p>
-						Выбор новостройки — важный и ответственный шаг. От того, насколько правильно вы сделаете свой выбор, зависит ваше будущее комфортное проживание. Чтобы не ошибиться и сделать правильный выбор, следует учесть множество важных аспектов.
-					</p>
-				</div>
-
-				<div class="news-post__tags">
+				<div v-if="post.news_categories?.length" class="news-post__tags">
 					<NuxtLink
-						v-for="tag in post.tags"
-						:key="tag"
+						v-for="tag in post.news_categories"
+						:key="tag.id || tag.slug"
 						class="news-post__tag"
-						:to="tagLink(tag)"
+						:to="`/news/category/${tag.slug}`"
 					>
-						{{ tag }}
+						{{ tag.title }}
 					</NuxtLink>
 				</div>
 
@@ -79,7 +37,7 @@
 			</div>
 		</article>
 
-		<section class="news-related">
+		<section v-if="related.length" class="news-related">
 			<div class="container">
 				<h2>Похожие новости</h2>
 				<div class="news-related__slider">
@@ -87,11 +45,11 @@
 						<swiper-container ref="relatedSwiper" class="news-related__swiper" :init="false">
 							<swiper-slide v-for="item in related" :key="item.slug">
 								<HomeNewsCard
-									:title="item.cardTitle"
-									:text="item.excerpt"
+									:title="item.title"
+									:text="item.text"
 									:image="item.image"
 									:tag="item.tag"
-									:to="`/news/${item.slug}`"
+									:to="item.to"
 								/>
 							</swiper-slide>
 						</swiper-container>
@@ -129,39 +87,78 @@
 </template>
 
 <script setup>
-import { getPostBySlug, getRelatedPosts, newsCategories } from '~/data/news'
+import newsFallback from '~/assets/images/news/post-1.jpg'
+import { mapNewsCard, newsImage, newsPublishedLabel } from '~/utils/news'
 
 const route = useRoute()
-const post = getPostBySlug(String(route.params.slug))
+const config = useRuntimeConfig()
+const strapiUrl = String(config.public.strapiUrl || '').replace(/\/$/, '')
+const slug = computed(() => String(route.params.slug || ''))
 
-if (!post) {
-	throw createError({ statusCode: 404, statusMessage: 'Post not found' })
+const { data: newsData } = await useFetch('/api/news', {
+	baseURL: strapiUrl,
+	key: computed(() => `news-post-${slug.value}`),
+	query: computed(() => ({
+		'filters[slug][$eq]': slug.value,
+		'populate[preview_image]': true,
+		'populate[news_categories]': true,
+		'populate[news][populate][0]': 'preview_image',
+		'populate[news][populate][1]': 'news_categories',
+		'populate[recommended_news][populate][0]': 'preview_image',
+		'populate[recommended_news][populate][1]': 'news_categories',
+	})),
+})
+
+const { data: latestData } = await useFetch('/api/news', {
+	baseURL: strapiUrl,
+	key: 'news-related-latest',
+	query: {
+		sort: 'updatedAt:desc',
+		'pagination[pageSize]': 4,
+		'populate[preview_image]': true,
+		'populate[news_categories]': true,
+	},
+})
+
+const post = computed(() => newsData.value?.data?.[0] || null)
+
+function ensurePost() {
+	if (newsData.value && !post.value) {
+		throw createError({ statusCode: 404, statusMessage: 'Новость не найдена', fatal: true })
+	}
 }
 
-const related = getRelatedPosts(post.slug)
+ensurePost()
+watch(post, ensurePost)
+
+const publishedLabel = computed(() => newsPublishedLabel(post.value?.publishedAt || post.value?.updatedAt))
+const coverSrc = computed(() => newsImage(strapiUrl, post.value?.preview_image, ''))
+
+const related = computed(() => {
+	const current = post.value
+	if (!current) return []
+
+	const picked = current.news?.length ? current.news : current.recommended_news
+	const source = Array.isArray(picked) && picked.length
+		? picked
+		: (latestData.value?.data || []).filter((item) => item.slug !== current.slug).slice(0, 3)
+
+	return source
+		.map((item) => mapNewsCard(item, strapiUrl, newsFallback))
+		.filter(Boolean)
+})
+
 const relatedSwiper = ref(null)
 const relatedIndex = ref(0)
 
 const shortTitle = computed(() => {
-	const title = post.title || ''
+	const title = post.value?.title || ''
 	return title.length > 25 ? `${title.slice(0, 25)}...` : title
 })
 
-function tagLink(label) {
-	const found = newsCategories.find(item => item.label === label)
-	return found ? `/news/category/${found.slug}` : '/news'
-}
-
-function bootSwiper(el, options) {
-	if (!el) return
-	Object.assign(el, options)
-	el.initialize()
-}
-
-onMounted(async () => {
-	await nextTick()
-
-	bootSwiper(relatedSwiper.value, {
+function bootSwiper(el) {
+	if (!el || el.swiper) return
+	Object.assign(el, {
 		slidesPerView: 1,
 		spaceBetween: 16,
 		speed: 600,
@@ -177,15 +174,30 @@ onMounted(async () => {
 			},
 		},
 	})
-
-	const el = relatedSwiper.value
-	if (el?.swiper) {
+	el.initialize()
+	if (el.swiper) {
 		relatedIndex.value = el.swiper.activeIndex
 		el.swiper.on('slideChange', () => {
 			relatedIndex.value = el.swiper.activeIndex
 		})
 	}
-})
+}
+
+async function refreshSwiper() {
+	await nextTick()
+	const el = relatedSwiper.value
+	if (!el) return
+	if (el.swiper) {
+		el.swiper.update()
+		el.swiper.slideTo(0, 0)
+		relatedIndex.value = 0
+		return
+	}
+	bootSwiper(el)
+}
+
+onMounted(refreshSwiper)
+watch(slug, refreshSwiper)
 
 function relatedPrev() {
 	relatedSwiper.value?.swiper?.slidePrev()
@@ -196,7 +208,7 @@ function relatedNext() {
 }
 
 useSeoMeta({
-	title: `${post.title} — Новости ККС`,
-	description: post.lead,
+	title: () => post.value ? `${post.value.title} — Новости ККС` : 'Новости ККС',
+	description: () => post.value?.small_descriotion || post.value?.title || '',
 })
 </script>

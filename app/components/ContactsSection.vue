@@ -5,13 +5,13 @@
 		<div class="container">
 			<div class="contacts__top">
 				<div class="contacts__offer">
-					<h2>Подберем оптимальное решение под ваши задачи</h2>
-					<p>Конвейерный ролик является важной частью ленточного конвейера и основной опорой конвейерной ленты, служащей для её поддержки и перемещения грузов. Лотковый ролик, плоский ролик, центрирующий ролик, ударный ролик</p>
+					<h2>{{ section?.title }}</h2>
+					<p>{{ section?.text }}</p>
 					<CutBtn text="Получить консультацию" @click="modal.openModal('consultation')" />
 				</div>
 				<div class="contacts__photo">
 					<div class="contacts__photo-wrapper">
-						<img :src="contactsImage" alt="Офис Калужских конвейерных систем">
+						<img :src="photoSrc" :alt="section?.image?.alternativeText || 'Офис Калужских конвейерных систем'">
 					</div>
 				</div>
 			</div>
@@ -26,13 +26,9 @@
 							Номера телефона (основные)
 						</p>
 						<div class="contacts__phones">
-							<p>
-								<a href="tel:+75521345266">+7 552 134-52-66</a>
-								<span> - зам</span>
-							</p>
-							<p>
-								<a href="tel:+74842551119">+7 484 255-11-19</a>
-								<span> - директор</span>
+							<p v-for="item in phones" :key="item.id">
+								<a :href="item.link">{{ item.value }}</a>
+								<span v-if="item.description"> - {{ item.description }}</span>
 							</p>
 						</div>
 					</div>
@@ -44,7 +40,7 @@
 
 							Электронная почта
 						</p>
-						<a href="mailto:info@kks-kaluga.ru">info@kks-kaluga.ru</a>
+						<a v-for="item in emails" :key="item.id" :href="item.link">{{ item.value }}</a>
 					</div>
 					<div class="contacts__cell">
 						<p class="contacts__label">
@@ -54,7 +50,7 @@
 
 							Адрес
 						</p>
-						<p>ул. Железняки, 20, Калуга, Калужская обл., Россия, 248010</p>
+						<p>{{ list.address }}</p>
 					</div>
 					<div class="contacts__cell">
 						<p class="contacts__label">
@@ -64,7 +60,11 @@
 
 							Время работы
 						</p>
-						<p>Будни - <b>08:30–17:30</b><br>Выходные - <b>Закрыто</b></p>
+						<p>
+							<template v-for="(item, index) in timeWork" :key="item.id">
+								<br v-if="index">{{ item.name }} - <b>{{ item.value }}</b>
+							</template>
+						</p>
 					</div>
 				</div>
 			</div>
@@ -77,4 +77,28 @@
 import contactsImage from '~/assets/images/contacts-sec-image.jpg'
 
 const modal = useModalStore()
+const config = useRuntimeConfig()
+const strapiUrl = String(config.public.strapiUrl || '').replace(/\/$/, '')
+
+const { data: contactsData } = await useFetch('/api/contacts-sec-component', {
+	baseURL: strapiUrl,
+	key: 'contacts-sec-component',
+	query: {
+		'populate[image]': true,
+		'populate[consacts_list][populate]': '*',
+	},
+})
+
+const section = computed(() => contactsData.value?.data || null)
+const list = computed(() => section.value?.consacts_list || {})
+const phones = computed(() => list.value.phones || [])
+const emails = computed(() => list.value.emails || [])
+const timeWork = computed(() => list.value.time_work || [])
+
+const photoSrc = computed(() => {
+	const url = section.value?.image?.url
+	if (!url) return contactsImage
+	if (/^https?:\/\//i.test(url)) return url
+	return `${strapiUrl}${url}`
+})
 </script>

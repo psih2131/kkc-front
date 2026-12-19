@@ -43,7 +43,7 @@
 			</div>
 		</section>
 
-		<section class="gallery-cats gallery-cats--album">
+		<section v-if="otherCategories.length" class="gallery-cats gallery-cats--album">
 			<div class="container">
 				<div class="gallery-cats__head">
 					<div class="gallery-cats__head-wrapper">
@@ -63,7 +63,7 @@
 									class="gallery-cats__card"
 									:to="`/gallery/${item.slug}`"
 								>
-									<img :src="item.image" :alt="item.title">
+									<img v-if="item.image" :src="item.image" :alt="item.title">
 									<span class="gallery-cats__caption">{{ item.title }}</span>
 									<span class="gallery-cats__add">
 										<UiIcon name="arrow-up" :size="24" />
@@ -107,14 +107,44 @@
 </template>
 
 <script setup>
-import { galleryCategories, getGalleryCategory } from '~/data/gallery'
+import { newsImage } from '~/utils/news'
 
 const route = useRoute()
-const category = computed(() => getGalleryCategory(String(route.params.slug)))
+const config = useRuntimeConfig()
+const strapiUrl = String(config.public.strapiUrl || '').replace(/\/$/, '')
 
-if (!category.value) {
+const { data: galleriesData } = await useFetch('/api/galleries', {
+	baseURL: strapiUrl,
+	key: 'galleries',
+	query: {
+		populate: '*',
+		'pagination[pageSize]': 100,
+	},
+})
+
+const galleries = computed(() => galleriesData.value?.data || [])
+
+const current = computed(() => {
+	const slug = String(route.params.slug || '')
+	return galleries.value.find((item) => item.slug === slug || item.documentId === slug) || null
+})
+
+if (!current.value) {
 	throw createError({ statusCode: 404, statusMessage: 'Category not found' })
 }
+
+function galleryCard(item) {
+	return {
+		slug: item.slug || item.documentId,
+		title: item.title || '',
+		image: newsImage(strapiUrl, item.images?.[0]),
+	}
+}
+
+const category = computed(() => ({
+	title: current.value?.title || '',
+	photos: (current.value?.images || []).map((photo) => newsImage(strapiUrl, photo)).filter(Boolean),
+}))
 
 const pageSize = 8
 const visibleCount = ref(pageSize)
@@ -125,9 +155,23 @@ function loadMore() {
 	visibleCount.value = Math.min(visibleCount.value + 4, category.value.photos.length)
 }
 
-const otherCategories = computed(() =>
-	galleryCategories.filter(item => item.slug !== category.value.slug),
-)
+const otherCategories = computed(() => {
+	const item = current.value
+	if (!item) return []
+
+	const seen = new Set()
+	const cards = []
+
+	for (const rel of item.other_galleries || []) {
+		if (!rel?.documentId || seen.has(rel.documentId) || rel.documentId === item.documentId) continue
+		seen.add(rel.documentId)
+		const full = galleries.value.find((entry) => entry.documentId === rel.documentId) || rel
+		const card = galleryCard(full)
+		if (card.slug && card.title) cards.push(card)
+	}
+
+	return cards
+})
 
 const catsSwiper = ref(null)
 const catsIndex = ref(0)
@@ -171,13 +215,17 @@ function catsNext() {
 	catsSwiper.value?.swiper?.slideNext()
 }
 
-watch(() => route.params.slug, () => {
+watch(() => route.params.slug, async () => {
 	visibleCount.value = pageSize
 	catsIndex.value = 0
-	nextTick(() => {
-		catsSwiper.value?.swiper?.slideTo(0)
-		catsSwiper.value?.swiper?.update()
-	})
+	await nextTick()
+	const el = catsSwiper.value
+	if (!el) return
+	if (!el.swiper) bootCatsSwiper()
+	else {
+		el.swiper.slideTo(0)
+		el.swiper.update()
+	}
 })
 
 onMounted(async () => {

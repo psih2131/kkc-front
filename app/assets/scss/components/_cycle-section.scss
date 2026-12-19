@@ -228,15 +228,16 @@
 	img {
 		position: absolute;
 		z-index: 1;
-		top: 11px;
+		top: 80px;
 		left: 13px;
 		display: block;
 		width: calc(100% - 26px);
-		height: 241px;
+		height: 160px;
 		object-fit: cover;
-		opacity: 0;
+		opacity: 0.6;
+		filter: grayscale(1);
 		pointer-events: none;
-		transition: opacity 0.3s ease;
+		transition: opacity 0.3s ease, filter 0.35s ease, height 0.4s ease, top 0.4s ease;
 		@include chamfer-all(16px);
 	}
 
@@ -283,7 +284,10 @@
 		cursor: default;
 
 		img {
+			top: 11px;
+			height: 241px;
 			opacity: 1;
+			filter: none;
 		}
 
 		.cycle-card__num {
@@ -318,10 +322,11 @@
 
 .cycle-card__num {
 	position: absolute;
+	z-index: 2;
 	top: 38px;
 	left: 43px;
 	font-family: $mainFont;
-	font-size: 45px;
+	font-size: 31.5px;
 	line-height: 1;
 	color: $textMuted;
 	transition: opacity 0.35s ease, color 0.3s ease;
@@ -338,6 +343,19 @@
 	border-radius: 50%;
 	background: $white1;
 	color: $dark1;
+
+	.cycle-card__icon {
+		display: grid;
+		place-items: center;
+		width: 23px;
+		height: 23px;
+
+		svg {
+			display: block;
+			width: 23px;
+			height: 23px;
+		}
+	}
 	transition:
 		top 0.4s ease,
 		left 0.4s ease,
@@ -441,6 +459,10 @@
 		margin-top: 50px;
 		@include chamfer-all(16px);
 
+		img {
+			height: 140px;
+		}
+
 		h3 {
 			top: 370px;
 			font-size: 18px;
@@ -450,6 +472,7 @@
 			height: 560px;
 
 			img {
+				top: 11px;
 				height: 210px;
 			}
 
@@ -471,7 +494,7 @@
 	}
 
 	.cycle-card__num {
-		font-size: 40px;
+		font-size: 28px;
 	}
 
 	.cycle-card__mark {
@@ -584,6 +607,13 @@
 		height: 420px;
 		margin-top: 40px;
 
+		img {
+			left: 12px;
+			top: 68px;
+			width: calc(100% - 24px);
+			height: 130px;
+		}
+
 		h3 {
 			top: 340px;
 			left: 28px;
@@ -594,9 +624,7 @@
 			height: 520px;
 
 			img {
-				left: 12px;
 				top: 10px;
-				width: calc(100% - 24px);
 				height: 190px;
 			}
 
@@ -624,7 +652,7 @@
 	.cycle-card__num {
 		top: 28px;
 		left: 28px;
-		font-size: 36px;
+		font-size: 25.2px;
 	}
 
 	.cycle-card__mark {
@@ -695,10 +723,15 @@
 		margin-top: 36px;
 		@include chamfer-all(14px);
 
+		img {
+			height: 110px;
+		}
+
 		&.is-active {
 			height: 480px;
 
 			img {
+				top: 10px;
 				height: 170px;
 			}
 
@@ -803,6 +836,7 @@
 			height: 180px;
 			margin: 0;
 			opacity: 1;
+			filter: none;
 			pointer-events: none;
 			transition: none;
 			object-fit: cover;
@@ -863,7 +897,7 @@
 	.cycle-card__num {
 		top: 20px;
 		left: 20px;
-		font-size: 32px;
+		font-size: 22.4px;
 	}
 	.cycle__head .cut-link{
 		width: 100%;

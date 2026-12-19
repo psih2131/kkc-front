@@ -1,7 +1,7 @@
 <template>
 	<NuxtLink class="news-card" :to="to">
 		<div class="news-card__body">
-			<span class="news-card__tag">{{ tag }}</span>
+			<span v-if="tag" class="news-card__tag">{{ tag }}</span>
 			<p class="news-card__title">{{ title }}</p>
 			<p class="news-card__text">{{ text }}</p>
 			<span class="news-card__more" aria-hidden="true">
@@ -28,7 +28,7 @@
 defineProps({
 	tag: {
 		type: String,
-		default: 'СРО',
+		default: '',
 	},
 	title: {
 		type: String,

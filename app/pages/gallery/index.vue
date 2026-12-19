@@ -3,7 +3,7 @@
 		<section class="gallery-hero">
 			<div class="gallery-hero__line" aria-hidden="true"></div>
 			<div class="container gallery-hero__head">
-				<h1>Наше производство</h1>
+				<h1>{{ heroTitle }}</h1>
 				<div class="gallery-hero__tools">
 					<button type="button" class="gallery-hero__nav gallery-hero__nav--prev" aria-label="Назад" @click="prev">
 						<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -64,10 +64,10 @@
 
 					<div class="gallery-cats__head-wrapper">
 						<h2>Наша продукция</h2>
-						<span class="gallery-cats__split" aria-hidden="true"></span>
+						<!-- <span class="gallery-cats__split" aria-hidden="true"></span>
 						<p>
 							Продукция KKC широко используется в теплоэнергетике, портах, на цементных заводах, в угольных шахтах и металлургии, а также в лёгкой конвейерной отрасли.
-						</p>
+						</p> -->
 					</div>
 					
 					<ProductBtn text="Подробнее о компании" to="/about" icon="arrow-up" />
@@ -80,7 +80,7 @@
 						class="gallery-cats__card"
 						:to="`/gallery/${item.slug}`"
 					>
-						<img :src="item.image" :alt="item.title">
+						<img v-if="item.image" :src="item.image" :alt="item.title">
 						<span class="gallery-cats__caption">{{ item.title }}</span>
 						<span class="gallery-cats__add">
 							<UiIcon name="arrow-up" :size="24" />
@@ -95,14 +95,51 @@
 </template>
 
 <script setup>
-import { galleryCategories, gallerySlides } from '~/data/gallery'
+import { newsImage } from '~/utils/news'
 
-const slides = gallerySlides
-const categories = galleryCategories
+const config = useRuntimeConfig()
+const strapiUrl = String(config.public.strapiUrl || '').replace(/\/$/, '')
+
+const galleryQuery = {
+	populate: '*',
+	'pagination[pageSize]': 100,
+}
+
+const { data: pageData } = await useFetch('/api/gallery-page', {
+	baseURL: strapiUrl,
+	key: 'gallery-page',
+	query: {
+		'populate[slider_photo][populate]': '*',
+	},
+})
+
+const { data: galleriesData } = await useFetch('/api/galleries', {
+	baseURL: strapiUrl,
+	key: 'galleries',
+	query: galleryQuery,
+})
+
+const page = computed(() => pageData.value?.data || null)
+const heroTitle = computed(() => page.value?.top_slider_title || '')
+
+const slides = computed(() => (page.value?.slider_photo || [])
+	.map((item) => ({
+		title: String(item.title || '').trim(),
+		image: newsImage(strapiUrl, item.img),
+	}))
+	.filter((item) => item.image))
+
+const categories = computed(() => (galleriesData.value?.data || [])
+	.map((item) => ({
+		slug: item.slug || item.documentId,
+		title: item.title || '',
+		image: newsImage(strapiUrl, item.images?.[0]),
+	}))
+	.filter((item) => item.slug && item.title))
 
 const heroSwiper = ref(null)
 const activeIndex = ref(0)
-const slideIndex = computed(() => activeIndex.value + 1)
+const slideIndex = computed(() => (slides.value.length ? activeIndex.value + 1 : 0))
 
 function bootSwiper() {
 	const el = heroSwiper.value
@@ -112,7 +149,7 @@ function bootSwiper() {
 		slidesPerView: 'auto',
 		spaceBetween: 10,
 		speed: 650,
-		loop: true,
+		loop: slides.value.length > 1,
 		breakpoints: {
 			0: {
 				slidesPerView: 1,

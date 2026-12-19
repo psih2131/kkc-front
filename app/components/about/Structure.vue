@@ -47,7 +47,7 @@
 							<div class="about-structure__label-frame">
 								<h3 class="about-structure__label">{{ item.label }}</h3>
 							</div>
-							<div class="about-structure__photos">
+							<div v-if="item.photos?.length" class="about-structure__photos">
 								<a
 									v-for="(photo, photoIndex) in item.photos"
 									:key="`${item.id}-${photoIndex}`"
@@ -64,14 +64,23 @@
 									<span class="sr-only">Открыть фото {{ photoIndex + 1 }}</span>
 								</a>
 							</div>
-							<ul class="about-structure__facts">
-								<li><b>12</b> сотрудников</li>
-								<li><b>256</b> станков и лазеров</li>
-								<li><b>7</b> цехов</li>
+							<ul v-if="itemFacts(item).length" class="about-structure__facts">
+								<li v-for="(fact, factIndex) in itemFacts(item)" :key="factIndex">
+									<b>{{ fact.value }}</b> {{ fact.label }}
+								</li>
 							</ul>
-							<p v-for="(paragraph, paragraphIndex) in data.paragraphs" :key="paragraphIndex">{{ paragraph }}</p>
+							<MarkdownText v-if="item.text" :text="item.text" />
+							<template v-else>
+								<p v-for="(paragraph, paragraphIndex) in data.paragraphs || []" :key="paragraphIndex">{{ paragraph }}</p>
+							</template>
 							<ProductBtn
-								v-if="index === data.items.length - 1 && data.button"
+								v-if="item.button?.href"
+								:text="item.button.label"
+								:to="item.button.href"
+								icon="arrow-up"
+							/>
+							<ProductBtn
+								v-else-if="index === data.items.length - 1 && data.button"
 								:text="data.button.label"
 								:to="data.button.href"
 								icon="arrow-up"
@@ -88,6 +97,17 @@
 const props = defineProps({
 	data: { type: Object, required: true },
 })
+
+const legacyFacts = [
+	{ value: '12', label: 'сотрудников' },
+	{ value: '256', label: 'станков и лазеров' },
+	{ value: '7', label: 'цехов' },
+]
+
+function itemFacts(item) {
+	if (Array.isArray(item.facts)) return item.facts
+	return legacyFacts
+}
 
 const active = ref(props.data.items[0]?.id || '')
 

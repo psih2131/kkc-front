@@ -15,11 +15,16 @@
 </template>
 
 <script setup>
-const stats = [
-	{ value: '30 лет', label: 'На рынке' },
-	{ value: '7', label: 'Цехов', accent: true },
-	{ value: '>150', label: 'Сотрудников' },
-	{ value: '1000+', label: 'Реализованных проектов', accent: true },
-	{ value: '120', label: 'Партнеров' },
-]
+const props = defineProps({
+	stats: {
+		type: Array,
+		default: () => [],
+	},
+})
+
+const stats = computed(() => (props.stats || []).map((item) => ({
+	value: item.value_text || '',
+	label: item.description || '',
+	accent: !!item.is_accent,
+})))
 </script>

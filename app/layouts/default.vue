@@ -5,6 +5,7 @@
 		<AppFooter />
 		<ModalsRoot />
 		<CookieBanner />
+		<CookieSettings />
 		<ContactDock />
 		<AppIntro />
 		<AppPreloader />

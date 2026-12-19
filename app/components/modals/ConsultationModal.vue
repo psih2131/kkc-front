@@ -23,10 +23,11 @@
 				<p class="modal__lead">Оставьте контакты — подберём решение под задачу производства и свяжемся в рабочее время.</p>
 			</div>
 
-			<div class="modal__form">
-				<label class="modal__field">
+			<form class="modal__form" novalidate @submit.prevent="submit">
+				<label class="modal__field" :class="{ 'is-error': errors.name }">
 					<span>Имя</span>
 					<input v-model.trim="form.name" type="text" name="name" autocomplete="name" placeholder="Как к вам обращаться">
+					<small v-if="errors.name">{{ errors.name }}</small>
 				</label>
 
 				<label class="modal__field">
@@ -34,7 +35,7 @@
 					<input v-model.trim="form.company" type="text" name="company" autocomplete="organization" placeholder="Название организации">
 				</label>
 
-				<label class="modal__field">
+				<label class="modal__field" :class="{ 'is-error': errors.phone }">
 					<span>Телефон</span>
 					<input
 						v-model="form.phone"
@@ -45,11 +46,13 @@
 						autocomplete="tel"
 						placeholder="+7 (___) ___-__-__"
 					>
+					<small v-if="errors.phone">{{ errors.phone }}</small>
 				</label>
 
-				<label class="modal__field">
+				<label class="modal__field" :class="{ 'is-error': errors.email }">
 					<span>Email</span>
 					<input v-model.trim="form.email" type="email" name="email" autocomplete="email" placeholder="name@company.ru">
+					<small v-if="errors.email">{{ errors.email }}</small>
 				</label>
 
 				<label class="modal__field modal__field--full">
@@ -57,15 +60,22 @@
 					<textarea v-model.trim="form.message" name="message" rows="4" placeholder="Тип оборудования, объём, сроки или вопрос"></textarea>
 				</label>
 
-				<label class="modal__consent">
-					<input v-model="form.consent" type="checkbox" name="consent">
-					<span>Согласен на <NuxtLink to="/docs/obrabotka-personalnyh-dannyh" @click.stop="modal.closeModal()">обработку персональных данных</NuxtLink></span>
-				</label>
+				<div class="modal__consent" :class="{ 'is-error': errors.consent }">
+					<input id="consultation-consent" v-model="form.consent" type="checkbox" name="consent">
+					<p>
+						<label for="consultation-consent">Я даю согласие на обработку моих персональных данных в соответствии с</label>
+						<NuxtLink to="/docs/privacy-policy" target="_blank" rel="noopener noreferrer">Политикой обработки персональных данных</NuxtLink>
+						и
+						<NuxtLink to="/docs/soglasie-na-obrabotku-personalnyh-dannyh" target="_blank" rel="noopener noreferrer">Согласием на обработку персональных данных</NuxtLink>.
+					</p>
+				</div>
+				<p v-if="errors.consent" class="modal__error">{{ errors.consent }}</p>
+				<p v-if="errors.form" class="modal__error">{{ errors.form }}</p>
 
 				<div class="modal__actions">
-					<CutBtn text="Отправить заявку" @click="modal.openModal('success')" />
+					<CutBtn type="submit" :text="pending ? 'Отправка...' : 'Отправить заявку'" />
 				</div>
-			</div>
+			</form>
 		</div>
 	</div>
 </template>
@@ -74,6 +84,8 @@
 import { vMaska } from 'maska/vue'
 
 const modal = useModalStore()
+const config = useRuntimeConfig()
+const strapiUrl = String(config.public.strapiUrl || '').replace(/\/$/, '')
 
 const form = reactive({
 	name: '',
@@ -83,6 +95,61 @@ const form = reactive({
 	message: '',
 	consent: false,
 })
+
+const errors = reactive({
+	name: '',
+	phone: '',
+	email: '',
+	consent: '',
+	form: '',
+})
+
+const pending = ref(false)
+
+const phonePattern = /^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$/
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+function validate() {
+	errors.name = form.name ? '' : 'Укажите имя'
+	errors.phone = phonePattern.test(form.phone) ? '' : 'Укажите телефон полностью'
+	errors.email = !form.email || emailPattern.test(form.email) ? '' : 'Укажите корректный email'
+	errors.consent = form.consent ? '' : 'Нужно согласие на обработку персональных данных'
+	errors.form = ''
+	return !errors.name && !errors.phone && !errors.email && !errors.consent
+}
+
+async function submit() {
+	if (pending.value || !validate()) return
+
+	pending.value = true
+	try {
+		await $fetch('/api/form-request-modals', {
+			baseURL: strapiUrl,
+			method: 'POST',
+			body: {
+				data: {
+					name: form.name,
+					company: form.company || null,
+					phone: form.phone,
+					email: form.email || null,
+					text: form.message || null,
+					page_url: window.location.href,
+				},
+			},
+		})
+		form.name = ''
+		form.company = ''
+		form.phone = ''
+		form.email = ''
+		form.message = ''
+		form.consent = false
+		modal.openModal('success')
+	} catch {
+		errors.form = 'Не удалось отправить заявку. Попробуйте ещё раз.'
+	} finally {
+		pending.value = false
+	}
+}
 
 const phoneMask = {
 	mask: '+7 (###) ###-##-##',

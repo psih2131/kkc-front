@@ -2,10 +2,10 @@
 	<section class="about-certs" id="certificates">
 		<div class="container">
 			<div class="about-certs__head">
-				<h2>Сертификаты и лицензии</h2>
+				<h2>{{ title }}</h2>
 				<div class="about-certs__count">
-					<p><b>12</b> сертификатов соотвествия</p>
-					<p><b>22</b> лицензии на производство</p>
+					<p v-html="text1"></p>
+					<p v-html="text2"></p>
 				</div>
 			</div>
 		</div>
@@ -13,7 +13,7 @@
 		<div class="container about-certs__row">
 			<ClientOnly>
 				<swiper-container ref="certSwiper" class="about-certs__swiper" :init="false">
-					<swiper-slide v-for="(item, index) in certSlides" :key="`${item.num}-${index}`">
+					<swiper-slide v-for="(item, index) in certSlides" :key="`${item.id}-${index}`">
 						<a
 							class="about-cert"
 							:href="item.image"
@@ -46,7 +46,7 @@
 				<div class="about-certs__segments" aria-hidden="true">
 					<i
 						v-for="(item, index) in certificates"
-						:key="item.num"
+						:key="item.id"
 						:class="{ 'is-active': activeIndex === index }"
 					/>
 				</div>
@@ -66,21 +66,32 @@
 </template>
 
 <script setup>
-import sr1 from '~/assets/images/secteficats/sr1.jpg'
-import sr2 from '~/assets/images/secteficats/sr2.jpg'
-import sr3 from '~/assets/images/secteficats/sr3.jpg'
-import sr4 from '~/assets/images/secteficats/sr4.jpg'
-import sr5 from '~/assets/images/secteficats/sr5.jpg'
+import { newsImage } from '~/utils/news'
 
-const certificates = [
-	{ num: '001', title: 'Сертификат соответствия', image: sr1 },
-	{ num: '002', title: 'Лицензия на производство', image: sr2 },
-	{ num: '003', title: 'ГОСТ 25015 ЕМ-5', image: sr3 },
-	{ num: '004', title: 'Сертификат соответствия', image: sr4 },
-	{ num: '005', title: 'Сертификат соответствия', image: sr5 },
-]
+const config = useRuntimeConfig()
+const strapiUrl = String(config.public.strapiUrl || '').replace(/\/$/, '')
 
-const certSlides = computed(() => [...certificates, ...certificates])
+const { data } = await useFetch('/api/certificate-sec-component', {
+	baseURL: strapiUrl,
+	key: 'certificate-sec-component',
+	query: {
+		'populate[certeficat_items_slider][populate]': '*',
+	},
+})
+
+const section = computed(() => data.value?.data || null)
+const title = computed(() => section.value?.title_section || '')
+const text1 = computed(() => section.value?.text_1 || '')
+const text2 = computed(() => section.value?.text_2 || '')
+
+const certificates = computed(() => (section.value?.certeficat_items_slider || []).map((item, index) => ({
+	id: item.id || index,
+	num: String(index + 1).padStart(3, '0'),
+	title: item.title || '',
+	image: newsImage(strapiUrl, item.image),
+})))
+
+const certSlides = computed(() => [...certificates.value, ...certificates.value])
 const certSwiper = ref(null)
 const activeIndex = ref(0)
 
@@ -96,7 +107,7 @@ async function openCertificate(index) {
 	const { Fancybox } = await import('@fancyapps/ui/dist/fancybox/')
 	await import('@fancyapps/ui/dist/fancybox/fancybox.css')
 	Fancybox.show(
-		certificates.map(item => ({ src: item.image, caption: item.title })),
+		certificates.value.map(item => ({ src: item.image, caption: item.title })),
 		{ startIndex: index },
 	)
 }
@@ -121,7 +132,7 @@ onMounted(async () => {
 
 	const swiper = el.swiper
 	if (!swiper) return
-	const count = certificates.length || 1
+	const count = certificates.value.length || 1
 	activeIndex.value = swiper.realIndex % count
 	swiper.on('slideChange', () => {
 		activeIndex.value = swiper.realIndex % count

@@ -1,25 +1,22 @@
 <template>
 	<Transition name="cookie-banner">
 		<div
-			v-if="isOpen"
+			v-if="bannerOpen && cookie"
 			class="cookie-banner"
 			role="dialog"
 			aria-live="polite"
-			aria-label="Согласие на обработку данных"
+			:aria-label="cookie.title"
 		>
 			<div class="cookie-banner__frame">
 				<div class="cookie-banner__inner">
 					<div class="cookie-banner__copy">
-						<p class="cookie-banner__eyebrow">Конфиденциальность</p>
-						<p class="cookie-banner__text">
-							Мы используем <NuxtLink to="/docs/cookie-policy">cookies</NuxtLink> и обрабатываем персональные данные, чтобы сайт работал корректно и заявки доходили до нас.
-							Продолжая пользоваться сайтом, вы соглашаетесь с <NuxtLink to="/docs/privacy-policy">политикой конфиденциальности</NuxtLink>.
-						</p>
+						<p class="cookie-banner__eyebrow">{{ cookie.title }}</p>
+						<MarkdownText class="cookie-banner__text" :text="cookie.text" />
 					</div>
 
 					<div class="cookie-banner__actions">
-						<button type="button" class="cookie-banner__decline" @click="close">
-							Отклонить
+						<button type="button" class="cookie-banner__settings" @click="openSettings">
+							Настроить
 						</button>
 						<button type="button" class="cookie-banner__accept" @click="close">
 							Принять
@@ -32,9 +29,18 @@
 </template>
 
 <script setup>
-const isOpen = ref(true)
+const config = useRuntimeConfig()
+const strapiUrl = String(config.public.strapiUrl || '').replace(/\/$/, '')
+
+const { data } = await useFetch('/api/cookie-component', {
+	baseURL: strapiUrl,
+	key: 'cookie-component',
+})
+
+const cookie = computed(() => data.value?.data || null)
+const { bannerOpen, openSettings, closeBanner } = useCookieSettings()
 
 function close() {
-	isOpen.value = false
+	closeBanner()
 }
 </script>
