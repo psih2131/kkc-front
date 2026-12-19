@@ -1,5 +1,5 @@
 <template>
-	<header
+	<!-- <header
 		class="app-header"
 		:class="{
 			'app-header--down': isDown && !isMenuOpen,
@@ -108,7 +108,7 @@
 				</ul>
 			</nav>
 		</div>
-	</header>
+	</header> -->
 </template>
 
 <script setup>
