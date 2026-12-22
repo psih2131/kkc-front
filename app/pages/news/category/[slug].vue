@@ -31,7 +31,7 @@
 
 <script setup>
 import newsFallback from '~/assets/images/news/post-1.jpg'
-import { mapNewsCard, newsListQuery, newsPage } from '~/utils/news'
+import { mapNewsCard, newsCategoriesQuery, newsListQuery, newsPage } from '~/utils/news'
 
 const route = useRoute()
 const config = useRuntimeConfig()
@@ -43,9 +43,7 @@ const page = computed(() => newsPage(route.query.page))
 const { data: categoriesData } = await useFetch('/api/news-categories', {
 	baseURL: strapiUrl,
 	key: 'news-categories',
-	query: {
-		'pagination[pageSize]': 100,
-	},
+	query: newsCategoriesQuery,
 })
 
 const category = computed(() => (categoriesData.value?.data || [])
@@ -74,8 +72,5 @@ const posts = computed(() => (newsData.value?.data || [])
 const total = computed(() => newsData.value?.meta?.pagination?.total || 0)
 const pageCount = computed(() => newsData.value?.meta?.pagination?.pageCount || 1)
 
-useSeoMeta({
-	title: () => category.value ? `${category.value.title} — Новости ККС` : 'Новости ККС',
-	description: () => category.value ? `Новости категории ${category.value.title}` : 'Новости компании',
-})
+useSeoMeta(useStrapiSeo(category))
 </script>

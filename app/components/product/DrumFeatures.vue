@@ -16,8 +16,8 @@
 		<div class="container">
 			<div class="drum-features__top">
 				<div class="drum-features__copy">
-					<h2>Особенности нашего конструктива</h2>
-					<p>Конвейерный барабан работает под постоянной нагрузкой, и от его надёжности зависит работа всей линии. Поэтому мы усилили каждый узел: обечайку, вал, втулки и внутренние ребра жесткости. Футеровка резиной или резинокерамикой улучшает сцепление с лентой и уменьшает её проскальзывание.</p>
+					<h2>{{ data.sec_title }}</h2>
+					<p>{{ data.sec_text }}</p>
 				</div>
 				<div class="drum-features__view">
 					<img src="~/assets/images/products/baraban/features.png" alt="Разрез конвейерного барабана">
@@ -56,43 +56,23 @@
 </template>
 
 <script setup>
-const active = ref('1')
+const props = defineProps({
+	data: { type: Object, required: true },
+})
 
-const points = [
-	{
-		num: '1',
-		title: 'Увеличенная толщина обечайки',
-		text: 'повышенный ресурс и большие нагрузки.',
-		x: '27.145%',
-		y: '11.561%',
-	},
-	{
-		num: '2',
-		title: 'Футеровка резиной или резинокерамикой',
-		text: 'для увеличения сцепления ленты с барабаном.',
-		x: '80.282%',
-		y: '0',
-	},
-	{
-		num: '3',
-		title: 'Увеличенный диаметр вала',
-		text: 'передача большего крутящего момента.',
-		x: '29.449%',
-		y: '86.994%',
-	},
-	{
-		num: '4',
-		title: 'Усиленная конструкция втулки',
-		text: 'для передачи большего момента.',
-		x: '80.282%',
-		y: '39.595%',
-	},
-	{
-		num: '5',
-		title: 'Несколько ребер жесткости',
-		text: 'для увеличения жесткости конструкции.',
-		x: '83.611%',
-		y: '71.387%',
-	},
+const positions = [
+	{ x: '27.145%', y: '11.561%' },
+	{ x: '80.282%', y: '0' },
+	{ x: '29.449%', y: '86.994%' },
+	{ x: '80.282%', y: '39.595%' },
+	{ x: '83.611%', y: '71.387%' },
 ]
+
+const points = computed(() => positions.map((position, index) => {
+	const num = index + 1
+	const item = props.data[`features_item_${num}`]
+	return item && { ...position, num, title: item.title, text: item.text }
+}).filter(Boolean))
+
+const active = ref(points.value[0]?.num)
 </script>

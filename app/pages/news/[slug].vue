@@ -100,6 +100,7 @@ const { data: newsData } = await useFetch('/api/news', {
 	key: computed(() => `news-post-${slug.value}`),
 	query: computed(() => ({
 		'filters[slug][$eq]': slug.value,
+		'populate[Seo][populate]': '*',
 		'populate[preview_image]': true,
 		'populate[news_categories]': true,
 		'populate[news][populate][0]': 'preview_image',
@@ -207,8 +208,5 @@ function relatedNext() {
 	relatedSwiper.value?.swiper?.slideNext()
 }
 
-useSeoMeta({
-	title: () => post.value ? `${post.value.title} — Новости ККС` : 'Новости ККС',
-	description: () => post.value?.small_descriotion || post.value?.title || '',
-})
+useSeoMeta(useStrapiSeo(post, { ogType: 'article' }))
 </script>

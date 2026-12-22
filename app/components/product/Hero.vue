@@ -17,30 +17,37 @@
 		</div>
 		<div class="container product-hero__grid">
 			<div class="product-hero__copy">
-				<h1>
+				<h1 v-if="data.lines">
 					<span>{{ data.lines[0] }}</span>
 					<span class="product-hero__accent">{{ data.lines[1] }}</span>
 					<span>{{ data.lines[2] }}</span>
 				</h1>
+				<h1 v-else v-html="data.title"></h1>
 				<p>{{ data.text }}</p>
 				<div class="product-hero__actions">
-					<CutBtn text="Оставить заявку" @click="modal.openModal('consultation')" />
-					<DownloadBtn text="Скачать каталог" :href="catalogFile" download="katalog-rolik.png" />
+					<CutBtn v-if="actions.request" :text="actions.request" @click="modal.openModal('consultation')" />
+					<DownloadBtn
+						v-if="actions.download && actions.href"
+						:text="actions.download"
+						:href="actions.href"
+						:download="actions.filename || true"
+					/>
 				</div>
 			</div>
 
 			<div class="product-hero__stage">
-				<p class="product-hero__name">{{ data.name }} <b v-if="data.mark">{{ data.mark }}</b></p>
-				<ClientOnly>
+				<p v-if="data.name" class="product-hero__name">{{ data.name }} <b v-if="data.mark">{{ data.mark }}</b></p>
+				<p v-else class="product-hero__name" v-html="data.sliderTitle"></p>
+				<ClientOnly v-if="data.slides.length">
 					<swiper-container ref="heroSwiper" class="product-hero__swiper" :init="false">
 						<swiper-slide v-for="(slide, index) in data.slides" :key="index">
 							<div class="product-hero__media">
-								<img :src="slide" :alt="data.imageAlt">
+								<img :src="slide.src || slide" :alt="slide.alt || data.imageAlt">
 							</div>
 						</swiper-slide>
 					</swiper-container>
 				</ClientOnly>
-				<div class="product-hero__thumbs">
+				<div v-if="data.slides.length > 1" class="product-hero__thumbs">
 					<div class="product-hero__thumbs-list">
 						<button
 							v-for="(slide, index) in data.slides"
@@ -51,7 +58,7 @@
 							@click="go(index)"
 						>
 							<span class="product-hero__thumb">
-								<img :src="slide" alt="">
+								<img :src="slide.src || slide" alt="">
 							</span>
 						</button>
 					</div>
@@ -74,8 +81,15 @@
 <script setup>
 import catalogFile from '~/assets/images/products/rolik/characteristik-img.png'
 
-defineProps({
+const props = defineProps({
 	data: { type: Object, required: true },
+})
+
+const actions = computed(() => props.data.actions ?? {
+	request: 'Оставить заявку',
+	download: 'Скачать каталог',
+	href: catalogFile,
+	filename: 'katalog-rolik.png',
 })
 
 const modal = useModalStore()
@@ -97,7 +111,7 @@ onMounted(async () => {
 	Object.assign(el, {
 		slidesPerView: 1,
 		speed: 500,
-		loop: true,
+		loop: props.data.slides.length > 1,
 	})
 	el.initialize()
 	el.swiper?.on('slideChange', () => {

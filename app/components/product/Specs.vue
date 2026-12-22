@@ -28,72 +28,41 @@
 						</ul>
 					</article>
 					<article class="product-specs__cell product-specs__cell--price">
-						<p class="product-specs__price">
+						<p v-if="data.price" class="product-specs__price">
 							<small v-if="data.price.from">{{ data.price.from }}</small>
 							{{ data.price.amount }}
 							<span>{{ data.price.unit }}</span>
 							<small>{{ data.price.per }}</small>
 						</p>
+						<p v-else-if="data.priceHtml" class="product-specs__price" v-html="data.priceHtml"></p>
 						<ProductBtn :text="data.more.label" dark icon="arrow-up" @click="modal.openModal('consultation')" />
 					</article>
 				</div>
 
 				<div class="product-specs__view">
 					<h2 v-html="data.title"></h2>
-					<div class="product-specs__photo" :style="data.photo">
-						<img :src="data.image" :alt="data.imageAlt">
+					<div v-if="data.image" class="product-specs__media">
+						<div class="product-specs__photo" :style="{
+							'--photo-top': data.photo?.top,
+							'--photo-width': data.photo?.width,
+							'--photo-height': data.photo?.height,
+						}">
+							<img :src="data.image" :alt="data.imageAlt">
 
-						<button
-							v-if="data.hots?.[0]"
-							type="button"
-							class="product-specs__hot"
-							:class="{ 'is-open': openHot === 0 }"
-							:style="{ left: data.hots[0].left, top: data.hots[0].top }"
-							:aria-label="data.hots[0].label"
-							@click="toggleHot(0)"
-						>
-							<span class="product-specs__hot-name">{{ data.hots[0].label }}</span>
-							<i class="product-specs__hot-plus"><UiIcon name="plus" :size="12" /></i>
-						</button>
-
-						<button
-							v-if="data.hots?.[1]"
-							type="button"
-							class="product-specs__hot"
-							:class="{ 'is-open': openHot === 1 }"
-							:style="{ left: data.hots[1].left, top: data.hots[1].top }"
-							:aria-label="data.hots[1].label"
-							@click="toggleHot(1)"
-						>
-							<span class="product-specs__hot-name">{{ data.hots[1].label }}</span>
-							<i class="product-specs__hot-plus"><UiIcon name="plus" :size="12" /></i>
-						</button>
-
-						<button
-							v-if="data.hots?.[2]"
-							type="button"
-							class="product-specs__hot"
-							:class="{ 'is-open': openHot === 2 }"
-							:style="{ left: data.hots[2].left, top: data.hots[2].top }"
-							:aria-label="data.hots[2].label"
-							@click="toggleHot(2)"
-						>
-							<span class="product-specs__hot-name">{{ data.hots[2].label }}</span>
-							<i class="product-specs__hot-plus"><UiIcon name="plus" :size="12" /></i>
-						</button>
-
-						<button
-							v-if="data.hots?.[3]"
-							type="button"
-							class="product-specs__hot"
-							:class="{ 'is-open': openHot === 3 }"
-							:style="{ left: data.hots[3].left, top: data.hots[3].top }"
-							:aria-label="data.hots[3].label"
-							@click="toggleHot(3)"
-						>
-							<span class="product-specs__hot-name">{{ data.hots[3].label }}</span>
-							<i class="product-specs__hot-plus"><UiIcon name="plus" :size="12" /></i>
-						</button>
+							<button
+								v-for="(hot, index) in data.hots"
+								:key="hot.label"
+								type="button"
+								class="product-specs__hot"
+								:class="{ 'is-open': openHot === index }"
+								:style="{ left: hot.left, top: hot.top }"
+								:aria-label="hot.label"
+								@click="toggleHot(index)"
+							>
+								<span class="product-specs__hot-name">{{ hot.label }}</span>
+								<i class="product-specs__hot-plus"><UiIcon name="plus" :size="12" /></i>
+							</button>
+						</div>
 					</div>
 				</div>
 			</div>

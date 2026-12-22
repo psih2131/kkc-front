@@ -1,10 +1,10 @@
 <template>
 	<main class="main conveyer-baraban-page">
-		<ProductHero :data="hero" />
-		<ProductTrust :data="trust" />
-		<ProductSpecs :data="specs" />
-		<ProductDrumFeatures />
-		<ProductTypes :data="types" />
+		<ProductHero v-if="hero" :data="hero" />
+		<ProductTrust v-if="trust" :data="trust" />
+		<ProductSpecs v-if="specs" :data="specs" />
+		<ProductDrumFeatures v-if="page?.prod_features_sec" :data="page.prod_features_sec" />
+		<ProductTypes v-if="types" :data="types" />
 		<PartsSection />
 		<ProductPlant />
 		<ContactsSection />
@@ -12,93 +12,56 @@
 </template>
 
 <script setup>
-import slide1 from '~/assets/images/products/baraban/hero-slider-img.png'
-import slide2 from '~/assets/images/products/baraban/characteristik-img.png'
-import slide3 from '~/assets/images/products/baraban/features.png'
-import slide4 from '~/assets/images/products/pr-cart-2.png'
-import type1 from '~/assets/images/products/baraban/features.png'
-import type2 from '~/assets/images/products/baraban/characteristik-img.png'
-import type3 from '~/assets/images/products/baraban/hero-slider-img.png'
+import { mapProductHero, mapProductSpecs, mapProductTrust, mapProductTypes } from '~/utils/products'
 
-useSeoMeta({
-	title: 'Конвейерные барабаны с усиленным конструктивом — ККС',
-	description: 'Производим конвейерные барабаны с усиленным конструктивом. Диаметр 194–1200 мм, ширина ленты 500–1400 мм.',
+const config = useRuntimeConfig()
+const strapiUrl = String(config.public.strapiUrl || '').replace(/\/$/, '')
+
+const { data } = await useFetch('/api/konveernye-barabany', {
+	baseURL: strapiUrl,
+	key: 'konveernye-barabany',
+	query: {
+		'populate[Seo][populate]': '*',
+		'populate[hero_section][populate][slider_image][populate]': '*',
+		'populate[hero_section][populate][nav_tabs]': true,
+		'populate[hero_section][populate][btn_2_file]': true,
+		'populate[trust_sec]': true,
+		'populate[prod_specs_sec_v1][populate]': '*',
+		'populate[prod_features_sec][populate]': '*',
+		'populate[prod_types_sec][populate][prod_types_slider][populate]': '*',
+	},
 })
 
-const hero = {
-	lines: ['Производим', 'Конвейерные барабаны', 'с усиленным конструктивом'],
-	text: 'Усиленная конструкция конвейерных барабанов обеспечивает надёжную работу под высокими нагрузками и в тяжёлых условиях эксплуатации. Прочная обечайка, усиленные элементы и надёжные узлы крепления повышают устойчивость к деформациям, продлевают срок службы оборудования и снижают затраты на обслуживание',
-	name: 'Барабан',
-	imageAlt: 'Конвеерный барабан',
-	slides: [slide1, slide2, slide3, slide4],
-	tabs: [
-		{ href: '#specs', label: 'Технические характеристики', num: '01', tone: 'specs' },
-		{ href: '#features', label: 'Особенности конструктива', num: '02', tone: 'features' },
-		{ href: '#types', label: 'Виды изготавливаемых барабанов', num: '03', tone: 'types' },
-	],
-}
+const page = computed(() => data.value?.data)
+const hero = computed(() => mapProductHero(page.value?.hero_section, strapiUrl, 'features'))
+const types = computed(() => mapProductTypes(page.value?.prod_types_sec, strapiUrl))
 
-const trust = {
-	title: 'Усиленный конструктив — залог долгой работы',
-	text: 'Долговечность конвейерного барабана напрямую влияет на бесперебойность производственного процесса и общую стоимость эксплуатации оборудования. Надёжный барабан снижает риск внеплановых простоев, сокращает расходы на ремонт и замену комплектующих и помогает поддерживать стабильную работу конвейера даже при интенсивной эксплуатации.',
-	cards: [
-		{ value: 'на 40%', note: 'больше запас прочности' },
-		{ value: '30+ ', mark: 'лет опыта', note: 'В производстве конвейерного оборудования', accent: true, noteWidth: 283 },
-	],
-}
+const trust = computed(() => {
+	const section = mapProductTrust(page.value?.trust_sec)
+	if (!section) return null
 
-const specs = {
-	cream: true,
-	priceScale: 'drum',
-	metrics: [
-		{ value: '194-1200', unit: 'мм', label: 'диаметр барабана' },
-		{ value: '500-1400', unit: 'мм', label: 'ширина ленты' },
-	],
-	optionsTitle: 'Дополнительные опции',
-	points: [
-		'Подшипниковые опоры SNL',
-		'Соединение ступицы и вала с помощью зажимной втулки',
-		'Футеровка обечайки резинокерамикой',
-	],
-	price: { from: 'от', amount: '43 000', unit: 'руб', per: '/штука' },
-	more: { href: '#features', label: 'Подробнее о конструктиве' },
-	title: 'Конструкция и<br>характеристики',
-	image: slide2,
-	imageAlt: 'Конструкция конвейерного барабана',
-	photo: { top: '105px', left: '23px', width: '663px', height: '452px' },
-	hots: [
-		{ left: '3%', top: '67%' },
-		{ left: '36%', top: '57%' },
-		{ left: '39%', top: '31%' },
-	],
-	pillLabel: 'Стальная обечайка',
-}
+	const experience = section.cards[1]
+	experience.noteWidth = 283
+	const parts = experience.value?.match(/^(\d+\+?\s+)(.+)$/)
+	if (parts) {
+		experience.value = parts[1]
+		experience.mark = parts[2]
+	}
+	return section
+})
 
-const types = {
-	title: 'Виды изготавливаемых барабанов',
-	text: 'Конвейерный барабан является ключевым элементом ленточного конвейера, обеспечивающим передачу крутящего момента на ленту и стабильную работу конвейерной системы. Приводные, натяжные, отклоняющие и другие виды барабанов подбираются с учётом конструкции конвейера, рабочих нагрузок и условий эксплуатации',
-	items: [
-		{
-			num: '001',
-			title: 'Приводной барабан',
-			alt: 'Приводной барабан',
-			meta: 'Диаметр: до 1200 мм\nДлина: до 1500 мм',
-			image: type1,
-		},
-		{
-			num: '002',
-			title: 'Натяжной барабан',
-			alt: 'Натяжной барабан',
-			meta: 'Диаметр: до 1200 мм\nДлина: до 1500 мм',
-			image: type2,
-		},
-		{
-			num: '003',
-			title: 'Планчатый барабан',
-			alt: 'Планчатый барабан',
-			meta: 'Диаметр: до 600 мм\nИсполнение по чертежу заказчика',
-			image: type3,
-		},
-	],
-}
+const specs = computed(() => {
+	const section = mapProductSpecs(page.value?.prod_specs_sec_v1, strapiUrl)
+	if (!section) return null
+
+	return {
+		...section,
+		cream: true,
+		priceScale: 'drum',
+		optionsTitle: 'Дополнительные опции',
+		photo: { top: '105px', left: '23px', width: '663px', height: '452px' },
+	}
+})
+
+useSeoMeta(useStrapiSeo(page, { ogType: 'product' }))
 </script>

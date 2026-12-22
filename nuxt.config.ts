@@ -3,8 +3,8 @@ export default defineNuxtConfig({
   modules: [
     'nuxt-swiper', 
     '@pinia/nuxt', 
-    '@nuxtjs/sitemap', 
-    'vue-yandex-maps/nuxt'
+    'vue-yandex-maps/nuxt',
+    '@nuxtjs/seo'
   ],
   yandexMaps: {
     apikey: 'c2473aeb-08e4-4576-b19d-0224e4a9c6fc',
@@ -36,6 +36,7 @@ export default defineNuxtConfig({
       link: [
         { rel: 'icon', type: 'image/png', href: '/favicon-main.png' },
       ],
+      
       script: [
         {
           key: 'kkc-intro',
@@ -48,19 +49,11 @@ export default defineNuxtConfig({
 
   sitemap: {
     sitemaps: {
-      pages: {
-        includeAppSources: true,
-        sources: ['/api/__sitemap__/urls'],
-      },
-      directions: {
-        sources: ['/api/__sitemap__/directions'],
-      },
-      'blog-cat': {
-        sources: ['/api/__sitemap__/blog-cat'],
-      },
-      'blog-post': {
-        sources: ['/api/__sitemap__/blog-post'],
-      },
+      urls: { sources: ['/api/__sitemap__/urls'] },
+      products: { sources: ['/api/__sitemap__/products'] },
+      news: { sources: ['/api/__sitemap__/news'] },
+      'cat-news': { sources: ['/api/__sitemap__/cat-news'] },
+      gallery: { sources: ['/api/__sitemap__/gallery'] },
     },
   },
 

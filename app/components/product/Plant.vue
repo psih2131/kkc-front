@@ -1,5 +1,5 @@
 <template>
-	<section class="product-plant" id="production">
+	<section v-if="section" class="product-plant" id="production">
 		<div class="product-plant__line" aria-hidden="true"></div>
 		<div class="product-plant__line product-plant__line--bottom" aria-hidden="true"></div>
 		<div class="product-plant__rail" aria-hidden="true"></div>
@@ -11,29 +11,29 @@
 		<div class="container">
 			<div class="product-plant__layout">
 				<div class="product-plant__head">
-					<h2>Собственное производство</h2>
+					<h2>{{ section.title_sec }}</h2>
 					<div class="product-plant__split" aria-hidden="true"></div>
-					<p>Продукция KKC широко используется в теплоэнергетике, портах, на цементных заводах, в угольных шахтах и металлургии, а также в лёгкой конвейерной отрасли.</p>
+					<p>{{ section.text }}</p>
 					<div class="product-plant__action">
 						<CutBtn text="Получить консультацию" @click="modal.openModal('consultation')" />
 					</div>
 				</div>
 
-				<div class="product-plant__slider">
+				<div v-if="shots.length" class="product-plant__slider">
 					<ClientOnly>
 						<swiper-container ref="plantSwiper" class="product-plant__swiper" :init="false">
-							<swiper-slide v-for="item in shots" :key="item.title">
+							<swiper-slide v-for="item in shots" :key="item.id">
 								<NuxtLink class="product-plant__card" :to="item.to">
-									<img :src="item.image" :alt="item.title">
+									<img v-if="item.image" :src="item.image" :alt="item.alt">
 									<span class="product-plant__caption">{{ item.title }}</span>
-									<span class="product-plant__plus" aria-hidden="true">
+									<span v-if="item.to" class="product-plant__plus" aria-hidden="true">
 										<UiIcon name="plus" :size="24" />
 									</span>
 								</NuxtLink>
 							</swiper-slide>
 						</swiper-container>
 					</ClientOnly>
-					<div class="product-plant__controls">
+					<div v-if="shots.length > 1" class="product-plant__controls">
 						<button
 							type="button"
 							class="product-plant__nav product-plant__nav--prev"
@@ -47,7 +47,7 @@
 						<div class="product-plant__segments" aria-hidden="true">
 							<i
 								v-for="(item, index) in shots"
-								:key="item.title"
+								:key="item.id"
 								:class="{ 'is-active': activeIndex === index }"
 							/>
 						</div>
@@ -69,17 +69,28 @@
 </template>
 
 <script setup>
-import ceh1 from '~/assets/images/gallery/ceh-1.jpg'
-import ceh2 from '~/assets/images/gallery/ceh-2.jpg'
-import ceh3 from '~/assets/images/gallery/ceh-3.jpg'
+import { newsImage } from '~/utils/news'
 
 const modal = useModalStore()
+const config = useRuntimeConfig()
+const strapiUrl = String(config.public.strapiUrl || '').replace(/\/$/, '')
 
-const shots = [
-	{ title: 'Цех заготовок', image: ceh1, to: '/gallery' },
-	{ title: 'Производственный цех', image: ceh2, to: '/gallery' },
-	{ title: 'Реализованные проекты', image: ceh3, to: '/gallery' },
-]
+const { data } = await useFetch('/api/product-plant-sec-component', {
+	baseURL: strapiUrl,
+	key: 'product-plant-sec-component',
+	query: {
+		'populate[product_plant_item][populate]': '*',
+	},
+})
+
+const section = computed(() => data.value?.data)
+const shots = computed(() => (section.value?.product_plant_item || []).map(item => ({
+	id: item.id,
+	title: item.title,
+	to: item.link,
+	image: newsImage(strapiUrl, item.img),
+	alt: item.img?.alternativeText || item.title,
+})))
 
 const plantSwiper = ref(null)
 const activeIndex = ref(0)

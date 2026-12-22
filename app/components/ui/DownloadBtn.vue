@@ -2,8 +2,9 @@
 	<a
 		class="product-btn product-btn--dark download-btn"
 		:href="href"
-		:download="download || undefined"
+		:download="download === true ? '' : download || undefined"
 		:aria-label="text"
+		@click="downloadFile"
 		@mouseenter="scramble"
 		@mouseleave="scramble"
 		@focus="scramble"
@@ -39,6 +40,26 @@ const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789#$%
 
 const display = ref(props.text)
 let timer = null
+
+async function downloadFile(event) {
+	const link = event.currentTarget
+	if (!props.download || link.origin === window.location.origin) return
+	if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+
+	// Браузер игнорирует download для прямой ссылки на другой домен или порт Strapi.
+	event.preventDefault()
+	try {
+		const response = await fetch(link.href)
+		if (!response.ok) throw new Error(`HTTP ${response.status}`)
+		const file = document.createElement('a')
+		file.href = URL.createObjectURL(await response.blob())
+		file.download = link.download || link.pathname.split('/').pop()
+		file.click()
+		setTimeout(() => URL.revokeObjectURL(file.href), 60000)
+	} catch {
+		window.location.assign(link.href)
+	}
+}
 
 function scramble() {
 	if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return

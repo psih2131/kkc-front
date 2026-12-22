@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@fancyapps/ui": "^6.1.15",
+    "@nuxtjs/seo": "^6.2.1",
     "@nuxtjs/sitemap": "^9.2.0",
     "@pinia/nuxt": "^1.0.3",
     "marked": "^18.4.0",

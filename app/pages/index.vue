@@ -8,7 +8,7 @@
 
 		<HomeCycleSection :section="home?.home_cycle_sec || {}" />
 
-		<HomeProductsSection />
+		<HomeProductsSection :section="home?.products_sec || {}" />
 
 		<PartnersSection />
 
@@ -80,10 +80,12 @@ const { data: homeData } = await useFetch('/api/home-page', {
 	baseURL: strapiUrl,
 	key: 'home-page',
 	query: {
+		'populate[Seo][populate]': '*',
 		'populate[home_hero_sec][populate]': '*',
 		'populate[mission_sec][populate]': '*',
 		'populate[hero_about_sec][populate]': '*',
 		'populate[home_cycle_sec][populate][cycle_slider][populate]': '*',
+		'populate[products_sec][populate][prod_slider_items][populate]': '*',
 		'populate[home_faq_sec][populate]': '*',
 		'populate[home_news_sec][populate][news_slider][populate]': '*',
 	},
@@ -141,4 +143,6 @@ function newsPrev() {
 function newsNext() {
 	newsSwiper.value?.swiper?.slideNext()
 }
+
+useSeoMeta(useStrapiSeo(home))
 </script>

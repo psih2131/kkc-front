@@ -20,6 +20,8 @@
 </template>
 
 <script setup>
+import { newsCategoriesQuery } from '~/utils/news'
+
 defineProps({
 	active: {
 		type: String,
@@ -33,9 +35,7 @@ const strapiUrl = String(config.public.strapiUrl || '').replace(/\/$/, '')
 const { data } = await useFetch('/api/news-categories', {
 	baseURL: strapiUrl,
 	key: 'news-categories',
-	query: {
-		'pagination[pageSize]': 100,
-	},
+	query: newsCategoriesQuery,
 })
 
 const categories = computed(() => data.value?.data || [])

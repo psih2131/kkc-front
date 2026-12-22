@@ -15,9 +15,9 @@
 		<div class="container">
 			<div class="product-types__layout">
 				<div class="product-types__intro">
-					<div class="product-types__intro-text-wrapper">
-						<h2>{{ data.title }}</h2>
-					    <p v-html="data.text"></p>
+					<div v-if="data.title || data.text" class="product-types__intro-text-wrapper">
+						<h2 v-if="data.title">{{ data.title }}</h2>
+						<p v-if="data.text" v-html="data.text"></p>
 					</div>
 					
 					<div class="product-types__intro-btn-wrapper">
@@ -25,7 +25,7 @@
 					</div>
 					
 				</div>
-				<div class="product-types__slider-wrapper">
+				<div v-if="data.items.length" class="product-types__slider-wrapper">
 					<ClientOnly>
 						<swiper-container ref="typeSwiper" class="product-types__swiper" :init="false">
 							<swiper-slide v-for="(item, index) in slides" :key="`${item.num}-${index}`">
@@ -33,7 +33,7 @@
 									<div class="product-type__card">
 										<span class="product-type__num">{{ item.num }}</span>
 										<h3>{{ item.title }}</h3>
-										<div class="product-type__media">
+										<div v-if="item.image" class="product-type__media">
 											<img :src="item.image" :alt="item.alt">
 										</div>
 									</div>

@@ -1,4 +1,9 @@
-export const NEWS_PAGE_SIZE = 3
+import { NEWS_PAGE_SIZE } from '#shared/news'
+
+export const newsCategoriesQuery = {
+	'pagination[pageSize]': 100,
+	'populate[Seo][populate]': '*',
+}
 
 export function newsExcerpt(text, limit = 120) {
 	const value = String(text || '').replace(/\s+/g, ' ').trim()

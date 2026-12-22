@@ -1,9 +1,9 @@
 <template>
 	<main class="main role-roller-page">
-		<ProductHero :data="hero" />
-		<ProductTrust :data="trust" />
-		<ProductSpecs :data="specs" />
-		<ProductIdlerKinds />
+		<ProductHero v-if="hero" :data="hero" />
+		<ProductTrust v-if="trust" :data="trust" />
+		<ProductSpecs v-if="specs" :data="specs" />
+		<ProductIdlerKinds v-if="kinds" :data="kinds" />
 		<PartsSection />
 		<ProductPlant />
 		<ContactsSection />
@@ -11,66 +11,73 @@
 </template>
 
 <script setup>
-import slide1 from '~/assets/images/products/opory/hero-1.png'
-import slide2 from '~/assets/images/products/opory/hero-2.png'
-import slide3 from '~/assets/images/products/opory/hero-3.png'
-import slide4 from '~/assets/images/products/opory/hero-4.png'
-import cutaway from '~/assets/images/products/opory/characteristik.png'
+import { newsImage } from '~/utils/news'
+import { mapProductHero, mapProductSpecs, mapProductTrust } from '~/utils/products'
 
-useSeoMeta({
-	title: 'Конвейерные роликоопоры различных типов — ККС',
-	description: 'Производим конвейерные роликоопоры. Диаметр роликов 51–159 мм, ширина ленты 500–1400 мм.',
+const config = useRuntimeConfig()
+const strapiUrl = String(config.public.strapiUrl || '').replace(/\/$/, '')
+
+const { data } = await useFetch('/api/rolikoopory', {
+	baseURL: strapiUrl,
+	key: 'rolikoopory',
+	query: {
+		'populate[Seo][populate]': '*',
+		'populate[hero_section][populate][slider_image][populate]': '*',
+		'populate[hero_section][populate][nav_tabs]': true,
+		'populate[hero_section][populate][btn_2_file]': true,
+		'populate[trust_sec]': true,
+		'populate[prod_specs_sec_v1][populate]': '*',
+		'populate[prod_types_sec_v2][populate][slider_types_v2][populate]': '*',
+	},
 })
 
-const hero = {
-	wide: true,
-	lines: ['Производим', 'конвейерные роликоопоры', 'различных типов и исполнений'],
-	text: 'Роликоопоры обеспечивают правильное положение конвейерной ленты, равномерное распределение нагрузки и стабильное перемещение материала. Надёжная конструкция снижает провисание ленты, способствует её устойчивому движению и помогает сократить износ оборудования и затраты на обслуживание даже при интенсивной эксплуатации.',
-	name: 'Роликоопора',
-	imageAlt: 'Роликоопора',
-	slides: [slide1, slide2, slide3, slide4],
-	tabs: [
-		{ href: '#specs', label: 'Основные характеристики', num: '01', tone: 'specs' },
-		{ href: '#kinds', label: 'Изготавливаемые роликоопоры', num: '02', tone: 'features' },
-		{ href: '#production', label: 'Наши производственные мощности', num: '03', tone: 'types' },
-	],
-}
+const page = computed(() => data.value?.data)
 
-const trust = {
-	title: 'Подбираем решения под реальные условия эксплуатации',
-	text: 'Роликоопоры подбираются с учётом нагрузки, ширины ленты, характеристик транспортируемого материала и условий эксплуатации конвейера. Наши специалисты учитывают особенности каждого проекта, чтобы предложить оптимальное решение, обеспечивающее стабильную работу оборудования и длительный срок службы.',
-	cards: [
-		{ value: 'Индивидуальный подбор', note: 'Под задачи вашего производства', fit: true },
-		{ value: '30+ лет', note: 'опыт в производстве конвейерного оборудования', accent: true, noteWidth: 306 },
-	],
-}
+const hero = computed(() => {
+	const section = mapProductHero(page.value?.hero_section, strapiUrl, 'features')
+	return section && { ...section, wide: true }
+})
 
-const specs = {
-	cream: true,
-	wash: true,
-	priceScale: 'mid',
-	metrics: [
-		{ value: '51-159', unit: 'мм', label: 'Диаметр роликов' },
-		{ value: '500-1400', unit: 'мм', label: 'ширина ленты' },
-	],
-	points: [
-		'Ролики с лабиринтными уплотнениями',
-		'Усиленная конструкция',
-		'Изготовление по чертежам заказчика',
-		'Техническая консультация',
-	],
-	price: { from: 'от', amount: '1250', unit: 'руб', per: '/штука' },
-	more: { href: '#kinds', label: 'Подробнее о конструктиве' },
-	title: 'Конструкция и<br>характеристики',
-	image: cutaway,
-	imageAlt: 'Конструкция роликоопоры',
-	photo: { top: '41px', left: '131px', width: '554px', height: '508px' },
-	pill: { top: '476px', left: '55px' },
-	hots: [
-		{ left: '11%', top: '50%' },
-		{ left: '40%', top: '52%' },
-		{ left: '61%', top: '42%' },
-	],
-	pillLabel: 'Стальной корпус',
-}
+const trust = computed(() => {
+	const section = mapProductTrust(page.value?.trust_sec)
+	if (!section) return null
+
+	section.cards[0].fit = true
+	section.cards[1].noteWidth = 306
+	return section
+})
+
+const specs = computed(() => {
+	const section = mapProductSpecs(page.value?.prod_specs_sec_v1, strapiUrl)
+	if (!section) return null
+
+	return {
+		...section,
+		cream: true,
+		wash: true,
+		priceScale: 'mid',
+		photo: { top: '41px', left: '131px', width: '554px', height: '508px' },
+	}
+})
+
+const kinds = computed(() => {
+	const section = page.value?.prod_types_sec_v2
+	if (!section) return null
+
+	return {
+		title: section.title_sec,
+		text: section.text_sec,
+		items: (section.slider_types_v2 || []).map((item, index) => ({
+			id: item.id,
+			num: String(index + 1).padStart(3, '0'),
+			title: item.title?.trim(),
+			text: item.description,
+			image: newsImage(strapiUrl, item.img),
+			alt: item.img?.alternativeText || item.title?.trim(),
+			metrics: item.slider_types_v2_value_item || [],
+		})),
+	}
+})
+
+useSeoMeta(useStrapiSeo(page, { ogType: 'product' }))
 </script>

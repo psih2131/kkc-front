@@ -95,20 +95,17 @@
 </template>
 
 <script setup>
+import { galleryQuery } from '~/utils/gallery'
 import { newsImage } from '~/utils/news'
 
 const config = useRuntimeConfig()
 const strapiUrl = String(config.public.strapiUrl || '').replace(/\/$/, '')
 
-const galleryQuery = {
-	populate: '*',
-	'pagination[pageSize]': 100,
-}
-
 const { data: pageData } = await useFetch('/api/gallery-page', {
 	baseURL: strapiUrl,
 	key: 'gallery-page',
 	query: {
+		'populate[Seo][populate]': '*',
 		'populate[slider_photo][populate]': '*',
 	},
 })
@@ -199,8 +196,5 @@ onBeforeUnmount(() => {
 	window.removeEventListener('resize', onResize)
 })
 
-useSeoMeta({
-	title: 'Галерея — Калужские конвеерные системы',
-	description: 'Фотогалерея производства и продукции ККС',
-})
+useSeoMeta(useStrapiSeo(page))
 </script>

@@ -19,11 +19,11 @@
 
 		<div class="container">
 			<div class="parts__head">
-				<h2>Дополнительные комплектующие которые мы производим и продаем</h2>
+				<h2>{{ section?.section_title }}</h2>
 				<div class="parts__head-border"></div>
 				<div class="parts__stats">
-					<p><b>25</b> производимых деталей под заказ</p>
-					<p><b>17</b> деталей в свободной продаже</p>
+					<p v-html="section?.text_1"></p>
+					<p v-html="section?.text_2"></p>
 				</div>
 			</div>
 
@@ -70,23 +70,97 @@
 </template>
 
 <script setup>
+const config = useRuntimeConfig()
+const strapiUrl = String(config.public.strapiUrl || '').replace(/\/$/, '')
+
+const { data } = await useFetch('/api/parts-sec-component', {
+	baseURL: strapiUrl,
+	key: 'parts-sec-component',
+})
+
+const section = computed(() => data.value?.data || null)
+
 const items = [
 	'Конвейерные барабаны',
 	'Роликоопоры желобчатые',
 	'Стойка дефлектора',
-	'Гирляндные роликоопоры',
+	'Гирлядные роликоопоры',
 	'Центрирующая роликоопора',
 	'Роликоопора холостой ветви',
 ]
 
-const spots = [
-	{ x: '28%', y: '42%', label: 'Конвейерные барабаны' },
-	{ x: '39%', y: '30%', label: 'Роликоопоры желобчатые' },
-	{ x: '58%', y: '14%', label: 'Стойка дефлектора' },
-	{ x: '62%', y: '40%', label: 'Гирляндные роликоопоры' },
-	{ x: '68%', y: '8%', label: 'Центрирующая роликоопора' },
-	{ x: '57%', y: '78%', label: 'Роликоопора холостой ветви' },
+const spotsDesktop = [
+	{ x: '20%', y: '87%', label: 'Конвейерные барабаны' },
+	{ x: '27.5%', y: '42%', label: 'Роликоопоры желобчатые' },
+	{ x: '40.1%', y: '29.5%', label: 'Стойка дефлектора' },
+	{ x: '57.9%', y: '15.5%', label: 'Гирлядные роликоопоры' },
+	{ x: '68.4%', y: '12.5%', label: 'Центрирующая роликоопора' },
+	{ x: '69.6%', y: '49%', label: 'Роликоопора холостой ветви' },
 ]
 
+const spots1480 = [
+	{ x: '9.5%', y: '87%', label: 'Конвейерные барабаны' },
+	{ x: '18%', y: '42%', label: 'Роликоопоры желобчатые' },
+	{ x: '32.2%', y: '29.5%', label: 'Стойка дефлектора' },
+	{ x: '52.4%', y: '15.5%', label: 'Гирлядные роликоопоры' },
+	{ x: '64.2%', y: '12.5%', label: 'Центрирующая роликоопора' },
+	{ x: '65.6%', y: '49%', label: 'Роликоопора холостой ветви' },
+]
+
+const spots1250 = [
+	{ x: '-8.7%', y: '87%', label: 'Конвейерные барабаны' },
+	{ x: '1.5%', y: '42%', label: 'Роликоопоры желобчатые' },
+	{ x: '18.6%', y: '29.5%', label: 'Стойка дефлектора' },
+	{ x: '42.8%', y: '15.5%', label: 'Гирлядные роликоопоры' },
+	{ x: '57%', y: '12.5%', label: 'Центрирующая роликоопора' },
+	{ x: '58.7%', y: '49%', label: 'Роликоопора холостой ветви' },
+]
+
+const spots980 = [
+	{ x: '14.4%', y: '87%', label: 'Конвейерные барабаны' },
+	{ x: '22.5%', y: '42%', label: 'Роликоопоры желобчатые' },
+	{ x: '35.9%', y: '29.5%', label: 'Стойка дефлектора' },
+	{ x: '55%', y: '15.5%', label: 'Гирлядные роликоопоры' },
+	{ x: '66.2%', y: '12.5%', label: 'Центрирующая роликоопора' },
+	{ x: '67.5%', y: '49%', label: 'Роликоопора холостой ветви' },
+]
+
+const spots750 = [
+	{ x: '14.4%', y: '75.3%', label: 'Конвейерные барабаны' },
+	{ x: '22.5%', y: '36.3%', label: 'Роликоопоры желобчатые' },
+	{ x: '35.9%', y: '25.5%', label: 'Стойка дефлектора' },
+	{ x: '55%', y: '13.4%', label: 'Гирлядные роликоопоры' },
+	{ x: '66.2%', y: '10.8%', label: 'Центрирующая роликоопора' },
+	{ x: '67.5%', y: '42.4%', label: 'Роликоопора холостой ветви' },
+]
+
+const spots400 = [
+	{ x: '14.4%', y: '66.6%', label: 'Конвейерные барабаны' },
+	{ x: '22.5%', y: '32.2%', label: 'Роликоопоры желобчатые' },
+	{ x: '35.9%', y: '22.6%', label: 'Стойка дефлектора' },
+	{ x: '55%', y: '11.9%', label: 'Гирлядные роликоопоры' },
+	{ x: '66.2%', y: '9.6%', label: 'Центрирующая роликоопора' },
+	{ x: '67.5%', y: '37.5%', label: 'Роликоопора холостой ветви' },
+]
+
+const spots = ref(spotsDesktop)
 const active = ref(0)
+
+function syncSpots() {
+	if (window.matchMedia('(max-width: 400px)').matches) spots.value = spots400
+	else if (window.matchMedia('(max-width: 750px)').matches) spots.value = spots750
+	else if (window.matchMedia('(max-width: 980px)').matches) spots.value = spots980
+	else if (window.matchMedia('(max-width: 1250px)').matches) spots.value = spots1250
+	else if (window.matchMedia('(max-width: 1480px)').matches) spots.value = spots1480
+	else spots.value = spotsDesktop
+}
+
+onMounted(() => {
+	syncSpots()
+	window.addEventListener('resize', syncSpots)
+})
+
+onBeforeUnmount(() => {
+	window.removeEventListener('resize', syncSpots)
+})
 </script>

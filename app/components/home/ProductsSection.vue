@@ -3,7 +3,7 @@
 		<div class="container">
 			<div class="products__head">
 				<div class="products__head-info">
-					<h2>Виды изготавливаемых продукции</h2>
+					<h2>{{ section.title_section }}</h2>
 					<div class="products__split"></div>
 					<p>Продукция KKC широко используется в теплоэнергетике, портах, на цементных заводах, в угольных шахтах и металлургии, а также в лёгкой конвейерной отрасли.</p>
 				</div>
@@ -13,14 +13,14 @@
 			<div class="products__row">
 				<ClientOnly>
 					<swiper-container ref="productSwiper" class="products__swiper" :init="false">
-						<swiper-slide v-for="(item, index) in productSlides" :key="`${item.title}-${index}`">
+						<swiper-slide v-for="(item, index) in productSlides" :key="`${item.id}-${index}`">
 							<NuxtLink class="product-card" :to="item.to">
 								<div class="product-card__grid" aria-hidden="true"></div>
 								<span class="product-card__line product-card__line--top"></span>
 								<span class="product-card__line product-card__line--bottom"></span>
 								<span class="product-card__line product-card__line--left"></span>
 								<span class="product-card__line product-card__line--right"></span>
-								<img :src="item.image" :alt="item.title">
+								<img v-if="item.image" :src="item.image" :alt="item.title">
 								<div class="product-card__foot">
 									<h3>{{ item.title }}</h3>
 									<span class="product-card__go"><UiIcon name="arrow-up" :size="18" /></span>
@@ -45,7 +45,7 @@
 					<div class="products__segments" aria-hidden="true">
 						<i
 							v-for="(item, index) in products"
-							:key="item.title"
+							:key="item.id"
 							:class="{ 'is-active': productIndex === index }"
 						/>
 					</div>
@@ -67,33 +67,39 @@
 </template>
 
 <script setup>
-import roller from '~/assets/images/products/pr-cart-1.png'
-import drum from '~/assets/images/products/pr-cart-2.png'
-import idler from '~/assets/images/products/pr-cart-3.png'
-import screw from '~/assets/images/products/pr-cart-4.png'
+import { newsImage } from '~/utils/news'
+
+const props = defineProps({
+	section: {
+		type: Object,
+		default: () => ({}),
+	},
+})
 
 const modal = useModalStore()
+const config = useRuntimeConfig()
+const strapiUrl = String(config.public.strapiUrl || '').replace(/\/$/, '')
 
-const products = [
-	{ title: 'Конвеерные ролики', image: roller, to: '/products/konveernye-roliki' },
-	{ title: 'Конвеерные барабаны', image: drum, to: '/products/konveernye-barabany' },
-	{ title: 'Роликоопоры', image: idler, to: '/products/rolikoopory' },
-	{ title: 'Винтовые конвееры', image: screw, to: '/products/vintovye-konveery' },
-]
+const products = computed(() => (props.section.prod_slider_items || []).map((item, index) => ({
+	id: item.id || index,
+	title: item.title || '',
+	image: newsImage(strapiUrl, item.image),
+	to: item.link || '',
+})))
 
-const productSlides = [...products, ...products]
+const productSlides = computed(() => (products.value.length ? [...products.value, ...products.value] : []))
 const productSwiper = ref(null)
 const productIndex = ref(0)
 
 onMounted(async () => {
 	await nextTick()
 	const el = productSwiper.value
-	if (!el) return
+	if (!el || !products.value.length) return
 	Object.assign(el, {
 		slidesPerView: 1,
 		spaceBetween: 12,
 		speed: 600,
-		loop: true,
+		loop: products.value.length > 1,
 		breakpoints: {
 			601: { slidesPerView: 2, spaceBetween: 12 },
 			981: { slidesPerView: 3, spaceBetween: 10 },
@@ -105,9 +111,9 @@ onMounted(async () => {
 	const swiper = el.swiper
 	if (!swiper) return
 
-	productIndex.value = swiper.realIndex % products.length
+	productIndex.value = swiper.realIndex % products.value.length
 	swiper.on('slideChange', () => {
-		productIndex.value = swiper.realIndex % products.length
+		productIndex.value = swiper.realIndex % products.value.length
 	})
 })
 

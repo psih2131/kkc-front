@@ -162,16 +162,17 @@
 
 .product-specs__photo {
 	position: absolute;
-	top: 163px;
-	right: -60px;
-	width: 468px;
-	height: 366px;
+	top: var(--photo-top, 163px);
+	right: 0;
+	width: var(--photo-width, 468px);
+	height: var(--photo-height, 366px);
 
 	img {
 		display: block;
 		width: 100%;
 		height: 100%;
 		object-fit: contain;
+		object-position: right center;
 	}
 }
 
@@ -342,15 +343,36 @@
 		font-size: 14px;
 	}
 	.product-specs__view{
+		display: grid;
+		grid-template-rows: auto minmax(0, 1fr);
 		width: calc(100% - 600px - 20px);
 		height: 580px;
 	}
 	.product-specs__view h2{
+		position: static;
+		margin: 30px 0 0 30px;
 		width: auto;
 		font-size: 36px;
 		line-height: 1.2;
-		left: 30px;
-		top: 30px;
+	}
+	.product-specs__media {
+		container-type: size;
+		display: grid;
+		place-items: center end;
+		margin: 16px 0 25px;
+	}
+	.product-specs__photo {
+		position: relative;
+		inset: auto;
+		width: auto;
+		height: auto;
+
+		img {
+			width: auto;
+			height: auto;
+			max-width: min(100cqw, var(--photo-width, 468px));
+			max-height: 100cqh;
+		}
 	}
 
 }
@@ -366,10 +388,8 @@
 	.product-specs__view h2{
 		font-size: 30px;
 	}
-	.product-specs__photo {
-		position: absolute;
-		top: 140px;
-		right: -100px;
+	.product-specs__hot {
+		display: none;
 	}
 	.product-specs__value{
 		font-size: 28px;
@@ -443,15 +463,10 @@
 	}
 	.product-specs__price span{
 		font-size: 20px;
-	}.product-specs__view h2{
-		font-size: 26px;
-		left: 25px;
-		top: 25px;
 	}
-	.product-specs__photo{
-		transform: scale(0.8);
-		right: -120px;
-		top: 120px;
+	.product-specs__view h2{
+		font-size: 26px;
+		margin: 25px 0 0 25px;
 	}
 	.product-specs__view{
 		@include chamfer-tl-br(15px, 25px);
@@ -491,25 +506,11 @@
 		margin-bottom: 10px;
 		height: 400px;
 	}
-	.product-specs__photo {
-        transform: scale(0.8);
-        right: -61px;
-        top: 59px;
-    }
 }
 @media only screen and (max-width: 500px) {
-	.product-specs__photo {
-		right: -100px;
-	}
 	.product-specs__view h2{
 		font-size: 28px;
-		left: 20px;
-		top: 20px;
-	}
-	.product-specs__photo{
-		transform: scale(0.65);
-		right: -80px;
-		top: 40px;
+		margin: 20px 0 0 20px;
 	}
 	.product-specs__view{
 		height: 360px;

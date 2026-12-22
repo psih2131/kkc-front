@@ -19,11 +19,6 @@
 <script setup>
 import { newsImage } from '~/utils/news'
 
-useSeoMeta({
-	title: 'О компании — Калужские конвеерные системы',
-	description: 'Калужские конвейерные системы: 30 лет на рынке, собственное производство, сертификаты и лицензии.',
-})
-
 const config = useRuntimeConfig()
 const strapiUrl = String(config.public.strapiUrl || '').replace(/\/$/, '')
 
@@ -31,6 +26,7 @@ const { data: aboutData } = await useFetch('/api/about-page', {
 	baseURL: strapiUrl,
 	key: 'about-page',
 	query: {
+		'populate[Seo][populate]': '*',
 		'populate[about_hero_sec][populate]': '*',
 		'populate[about_stats_sec][populate]': '*',
 		'populate[about_story_sec][populate]': '*',
@@ -65,4 +61,6 @@ const structure = computed(() => {
 		})),
 	}
 })
+
+useSeoMeta(useStrapiSeo(about))
 </script>

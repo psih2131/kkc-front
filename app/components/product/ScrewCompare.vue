@@ -17,15 +17,15 @@
 		<i class="screw-compare__dot screw-compare__dot--1848 screw-compare__dot--bottom" aria-hidden="true"></i>
 		<div class="container">
 			<div class="screw-compare__layout">
-				<h2>Сравнение нашего винтового конвеера с другими производителями</h2>
+				<h2>{{ data.title }}</h2>
 				<div class="screw-compare__body">
-					<div class="screw-compare__shot">
-						<img src="~/assets/images/products/konveery/compare.png" alt="Винтовой конвеер в разрезе">
+					<div v-if="data.image" class="screw-compare__shot">
+						<img :src="data.image" :alt="data.alt">
 					</div>
 					<div class="screw-compare__table">
-						<div class="screw-compare__col screw-compare__col--ours">
+						<div v-if="data.ours" class="screw-compare__col screw-compare__col--ours">
 							<p class="screw-compare__head">
-								Винтовые конвееры
+								{{ data.ours.title }}
 								<svg class="screw-compare__mark" width="63" height="25" viewBox="0 0 63 25" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 									<path d="M6.25277 0.400938L0.224609 0.445677V11.3409H2.234L6.25277 7.76869V0.400938Z" fill="white"/>
 									<path d="M4.46665 11.3409L14.7368 0.400938H22.3279L12.0577 11.3409H4.46665Z" fill="white"/>
@@ -41,16 +41,16 @@
 									<path d="M48.21 12.7266L48.2253 12.9333C48.3211 14.2368 48.6866 15.19 49.3024 15.8972C49.9197 16.6061 50.8085 17.091 51.9938 17.4191C54.3789 18.0793 57.8711 18.0832 62.5147 18.0849H62.738V24.1026L62.5256 24.1127C55.5564 24.4512 50.571 24.1924 47.1962 22.5803C45.4998 21.7699 44.2099 20.6179 43.2803 19.0355C42.3531 17.4573 41.791 15.4622 41.5291 12.9734L41.5029 12.7266H48.21ZM42.0014 13.1731C42.2697 15.507 42.8111 17.3551 43.6654 18.8092C44.5472 20.3102 45.7679 21.4031 47.3889 22.1774C50.6161 23.7189 55.4269 23.9993 62.2914 23.6762V18.531C57.785 18.5292 54.2931 18.5188 51.8747 17.8495C50.6385 17.5073 49.6597 16.9875 48.9657 16.1907C48.3057 15.4327 47.9215 14.4446 47.798 13.1731H42.0014Z" fill="white"/>
 								</svg>
 							</p>
-							<article v-for="row in rows" :key="row" class="screw-compare__row">
-								<i>{{ row }}</i>
-								<p>{{ point }}</p>
+							<article v-for="(row, index) in data.ours.compare_list" :key="row.id" class="screw-compare__row">
+								<i>{{ index + 1 }}</i>
+								<p>{{ row.text }}</p>
 							</article>
 						</div>
-						<div class="screw-compare__col">
-							<p class="screw-compare__head">Другие производители винтовых конвееров</p>
-							<article v-for="row in rows" :key="row" class="screw-compare__row">
+						<div v-if="data.theirs" class="screw-compare__col">
+							<p class="screw-compare__head">{{ data.theirs.title }}</p>
+							<article v-for="row in data.theirs.compare_list" :key="row.id" class="screw-compare__row">
 								<i><svg width="15" height="2" viewBox="0 0 15 2" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="15" height="2" rx="1" fill="#E73D3D"/></svg></i>
-								<p>{{ point }}</p>
+								<p>{{ row.text }}</p>
 							</article>
 						</div>
 					</div>
@@ -61,6 +61,7 @@
 </template>
 
 <script setup>
-const point = 'Устанавливаем конический редуктор с высоким КПД и надежностью. Возможны разные исполнения приводов и компоновки для удобства размещения.'
-const rows = [1, 2, 3, 4, 5]
+defineProps({
+	data: { type: Object, required: true },
+})
 </script>

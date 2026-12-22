@@ -148,6 +148,7 @@ const { data: contactsData } = await useFetch('/api/contacts-page', {
 	baseURL: strapiUrl,
 	key: 'contacts-page',
 	query: {
+		'populate[Seo][populate]': '*',
 		'populate[image]': true,
 		'populate[contacts][populate]': '*',
 	},
@@ -177,8 +178,5 @@ const officeCoords = computed(() => {
 	return [36.25194, 54.54889]
 })
 
-useSeoMeta({
-	title: 'Контакты — Калужские конвеерные системы',
-	description: () => page.value?.text || 'Контакты предприятия Калужские конвеерные системы',
-})
+useSeoMeta(useStrapiSeo(page))
 </script>

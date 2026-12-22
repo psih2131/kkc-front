@@ -49,8 +49,8 @@ const posts = computed(() => (newsData.value?.data || [])
 const total = computed(() => newsData.value?.meta?.pagination?.total || 0)
 const pageCount = computed(() => newsData.value?.meta?.pagination?.pageCount || 1)
 
-useSeoMeta({
+useSeoMeta(useStrapiSeo(null, {
 	title: 'Новости — Калужские конвеерные системы',
 	description: 'Новости компании Калужские конвеерные системы',
-})
+}))
 </script>

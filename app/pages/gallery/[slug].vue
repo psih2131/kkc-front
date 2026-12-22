@@ -107,6 +107,7 @@
 </template>
 
 <script setup>
+import { galleryQuery } from '~/utils/gallery'
 import { newsImage } from '~/utils/news'
 
 const route = useRoute()
@@ -116,10 +117,7 @@ const strapiUrl = String(config.public.strapiUrl || '').replace(/\/$/, '')
 const { data: galleriesData } = await useFetch('/api/galleries', {
 	baseURL: strapiUrl,
 	key: 'galleries',
-	query: {
-		populate: '*',
-		'pagination[pageSize]': 100,
-	},
+	query: galleryQuery,
 })
 
 const galleries = computed(() => galleriesData.value?.data || [])
@@ -233,8 +231,5 @@ onMounted(async () => {
 	bootCatsSwiper()
 })
 
-useSeoMeta({
-	title: () => `${category.value.title} — Галерея ККС`,
-	description: () => `Фотографии категории ${category.value.title}`,
-})
+useSeoMeta(useStrapiSeo(current))
 </script>
