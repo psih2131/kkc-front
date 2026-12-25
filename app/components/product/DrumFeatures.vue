@@ -63,9 +63,9 @@ const props = defineProps({
 const positions = [
 	{ x: '27.145%', y: '11.561%' },
 	{ x: '80.282%', y: '0' },
-	{ x: '29.449%', y: '86.994%' },
+	{ x: '49.449%', y: '46.994%' },
 	{ x: '80.282%', y: '39.595%' },
-	{ x: '83.611%', y: '71.387%' },
+	{ x: '33.611%', y: '86.387%' },
 ]
 
 const points = computed(() => positions.map((position, index) => {
